@@ -294,7 +294,7 @@ export const demos = [
     id: "vitral",
     type: "Bodas",
     title: "La luz que compartimos",
-    names: "Sara & Eva",
+    names: "Sara & Mateo",
     concept: "Vitral que recompone la historia",
     invitation:
       "Cada persona que nos ha acompañado tiene un color en esta historia. Queremos verlos juntos ese día.",
