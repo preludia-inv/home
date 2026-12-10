@@ -3,6 +3,7 @@ import { hydrateRoot } from "react-dom/client";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 import "./experiences.css";
+import "./demo-routes.css";
 import App from "./App";
 
 const root = document.getElementById("root")!;

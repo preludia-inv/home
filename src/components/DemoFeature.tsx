@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import type { Demo } from "../demos";
 
-export function DemoFeature({ demo }: { demo: Demo }) {
+export function DemoFeature({
+  demo,
+  onProgress,
+}: {
+  demo: Demo;
+  onProgress?: (index: number) => void;
+}) {
   const [step, setStep] = useState(0);
   const [visited, setVisited] = useState<number[]>([]);
   const [light, setLight] = useState(20);
@@ -19,6 +25,7 @@ export function DemoFeature({ demo }: { demo: Demo }) {
 
   function select(index: number) {
     setStep(index);
+    onProgress?.(index);
     setVisited((current) =>
       current.includes(index) ? current : [...current, index],
     );
@@ -393,6 +400,7 @@ export function DemoFeature({ demo }: { demo: Demo }) {
               onClick={() => {
                 setVisited([]);
                 setStep(0);
+                onProgress?.(0);
               }}
             >
               Volver a empezar

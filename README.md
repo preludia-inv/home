@@ -29,7 +29,9 @@ public/                 Fotografía, favicon y tarjeta social
 .github/workflows/      Validación y GitHub Pages
 ```
 
-Una página con anclas, incluidos enlaces compartibles de demos como `/home/#demo-jardin`. Las demostraciones funcionan con estado temporal en el navegador. El RSVP de demo se reinicia al cerrar y los mapas abren lugares de referencia.
+Una página con anclas, incluidos enlaces compartibles de demos como `/home/#demo-jardin`. Los diez recorridos de boda están en `WeddingRoutes.tsx` y los diez de quince años en `QuinceRoutes.tsx`. Cada recorrido decide dónde ubicar la fecha, el mapa, el programa y la confirmación, e integra esas acciones con su propia navegación. El diálogo común aporta compartir y cerrar. Los componentes de fecha y respuesta son reutilizables. Las respuestas de prueba quedan en la pantalla y los mapas abren lugares de referencia.
+
+La [evaluación de regalos digitales](docs/regalos-digitales.md) recoge las referencias revisadas y una propuesta de validación comercial.
 
 ## Desarrollo y validación
 

@@ -145,7 +145,13 @@ test("complete portfolio demos, accessible dialog focus and grouped plan details
   await expect(dialog).toBeVisible();
   await expect(page).toHaveURL(/#demo-orbita$/);
   await dialog.getByRole("button", { name: "Sirio", exact: true }).click();
-  await expect(dialog).toContainText("empieza mi vals");
+  await expect(
+    dialog.getByRole("heading", { name: "Itinerario" }),
+  ).toBeVisible();
+  await expect(dialog.locator(".orbit-telescope")).toContainText(
+    "Coordenadas de Sirio",
+  );
+  await dialog.getByRole("button", { name: "Vega", exact: true }).click();
   await expect(
     dialog.getByRole("link", { name: "Ver ubicación de ejemplo" }),
   ).toHaveAttribute("href", /google\.com\/maps/);
@@ -256,15 +262,22 @@ test("all twenty catalog links open the correct demo from a fresh URL", async ({
   );
   const all = [...wedding, ...fifteen];
   expect(new Set(all.map(([href]) => href)).size).toBe(20);
+  const paths = new Set<string>();
   for (const [href, label] of all) {
     await page.goto(`./${href}`);
     const dialog = page.getByRole("dialog", {
       name: label!.replace("Abrir demo:", "Invitación demo:"),
     });
     await expect(dialog).toBeVisible();
-    await expect(
-      dialog.getByRole("heading", { name: "Itinerario" }),
-    ).toBeVisible();
+    const experience = dialog.locator(".demo-route");
+    await expect(experience.getByRole("heading", { level: 2 })).toHaveText(
+      label!.replace("Abrir demo: ", ""),
+    );
+    const signature = await experience.evaluate((element) => {
+      const route = element.firstElementChild!;
+      return [...route.children].map((child) => child.tagName).join("/");
+    });
+    paths.add(signature);
     expect(
       await dialog.evaluate(
         (element) => element.scrollWidth <= element.clientWidth,
@@ -272,6 +285,7 @@ test("all twenty catalog links open the correct demo from a fresh URL", async ({
       `The demo ${href} fits the viewport`,
     ).toBe(true);
   }
+  expect(paths.size).toBeGreaterThanOrEqual(14);
 });
 
 test("the arcade, comic and cake respond to guest input", async ({
@@ -284,6 +298,15 @@ test("the arcade, comic and cake respond to guest input", async ({
     await dialog.getByRole("button", { name }).click();
   }
   await expect(dialog.getByText("¡Nivel quince desbloqueado!")).toBeVisible();
+  await dialog.getByRole("button", { name: /Abrir pase desbloqueado/ }).click();
+  await dialog.getByRole("button", { name: "Me uno a la partida" }).click();
+  await expect(
+    dialog.getByText("Ejemplo de respuesta: asistiré."),
+  ).toBeVisible();
+  await dialog.getByRole("button", { name: "Datos de la fiesta" }).click();
+  await expect(
+    dialog.getByRole("heading", { name: "Itinerario" }),
+  ).toBeVisible();
   await page.goto("./#demo-manga");
   await dialog.getByRole("button", { name: "Viñeta 2" }).click();
   await expect(dialog.getByText(/La heroína la vence/)).toBeVisible();
@@ -292,6 +315,48 @@ test("the arcade, comic and cake respond to guest input", async ({
     await dialog.getByRole("button", { name: `Añadir ${layer}` }).click();
   }
   await expect(dialog.getByText("¡La torta está lista!")).toBeVisible();
+  await expect(
+    dialog.getByRole("button", { name: "Sí, quiero una porción" }),
+  ).toBeVisible();
+  await dialog.getByRole("button", { name: "Volver a empezar" }).click();
+  await expect(
+    dialog.getByRole("button", { name: "Sí, quiero una porción" }),
+  ).toHaveCount(0);
+});
+
+test("cinema, letters and origami use the theme to reach event information and RSVP", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "pages-390", "Tested at phone width.");
+  const dialog = page.getByRole("dialog");
+  await page.goto("./#demo-cine");
+  await dialog.getByRole("button", { name: "Estreno", exact: true }).click();
+  await expect(
+    dialog.getByRole("heading", { name: "Itinerario" }),
+  ).toBeVisible();
+  const download = page.waitForEvent("download");
+  await dialog
+    .getByRole("button", { name: "Guardar fecha de ejemplo" })
+    .click();
+  expect((await download).suggestedFilename()).toBe("preludia-demo-cine.ics");
+  await dialog.getByRole("button", { name: /Pasar a la taquilla/ }).click();
+  await expect(
+    dialog.getByRole("button", { name: "Reservar mi entrada" }),
+  ).toBeVisible();
+  await page.goto("./#demo-correo");
+  await dialog.getByRole("button", { name: "Romper el sello" }).click();
+  await dialog.locator("summary").filter({ hasText: "De Paula" }).click();
+  await expect(dialog.getByText(/todavía guardo la carta/)).toBeVisible();
+  await page.goto("./#demo-origami");
+  const next = dialog.getByRole("button", { name: "Desdoblar", exact: true });
+  await next.click();
+  await expect(
+    dialog.getByRole("group", { name: "Cuenta regresiva" }),
+  ).toBeVisible();
+  await next.click();
+  await expect(
+    dialog.getByRole("button", { name: "Dejo mi grulla" }),
+  ).toBeVisible();
 });
 
 test("future portal and privacy are honest and keyboard accessible", async ({
