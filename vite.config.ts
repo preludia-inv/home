@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
+import { planPrices } from "./src/pricing";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
@@ -21,7 +22,9 @@ export default defineConfig(({ mode }) => {
       {
         name: "preludia-metadata",
         transformIndexHtml(html) {
-          return html.replaceAll("__SITE_URL__", site.href);
+          return html
+            .replaceAll("__SITE_URL__", site.href)
+            .replaceAll("__STARTING_PRICE__", planPrices.Esencial);
         },
         generateBundle() {
           this.emitFile({

@@ -20,6 +20,7 @@ React 19 + TypeScript + Vite. HTML prerenderizado en build para SEO y carga inic
 src/App.tsx             Secciones de la landing
 src/components/         Formulario, demos completas, diálogo accesible e iconos
 src/config.ts           WhatsApp, portal futuro y helper de assets
+src/pricing.ts          Precios para los planes, el formulario y los metadatos
 src/data.ts             Planes, eventos, FAQ y conceptos
 src/lib/request.ts      Contrato del brief y mensaje de WhatsApp
 src/styles.css          Identidad y responsive
@@ -74,8 +75,8 @@ Fotografías y música se coordinan después por WhatsApp. Evitamos subir archiv
 
 ## Planes y futuras invitaciones
 
-- **Esencial — $99.000 COP:** diseño personalizado, enlace general, fotos/música, cuenta regresiva, mapas, detalles del evento, animaciones suaves y confirmación por WhatsApp al anfitrión. Hasta **2 rondas** de cambios agrupados.
-- **Premium — $199.000 COP:** todo Esencial, dirección visual y narrativa a medida, una interacción especial acordada y QR del enlace general. Hasta **3 rondas**. Panel, cupos y enlaces individuales están en desarrollo y quedan fuera del precio actual.
+- **Esencial — $49.000 COP:** diseño personalizado, enlace general, fotos/música, cuenta regresiva, mapas, detalles del evento, animaciones suaves y confirmación por WhatsApp al anfitrión. Hasta **2 rondas** de cambios agrupados.
+- **Premium — $99.000 COP:** todo Esencial, dirección visual y narrativa a medida, una interacción especial acordada y QR del enlace general. Hasta **3 rondas**. Panel, cupos y enlaces individuales están en desarrollo y quedan fuera del precio actual.
 
 Estos son los planes del servicio; **RSVP y backend Premium no están implementados en este Home**. Disponibilidad, entrega, publicación y alcance se acuerdan con el cliente antes de confirmar el pedido. El enlace “Acceso anfitriones” muestra honestamente el estado próximo; puede apuntar luego a un portal externo con la variable indicada.
 

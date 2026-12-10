@@ -8,7 +8,7 @@ Cada invitación debe vivir posteriormente en su propio repositorio.
 - Mantener una experiencia comercial en español, premium y mobile-first. Portafolio conceptual identificado; no inventar testimonios.
 - `src/config.ts` centraliza WhatsApp, assets y el futuro portal Premium. Todo `VITE_*` es público: nunca introducir secrets.
 - Solicitudes: formulario → mensaje estructurado → WhatsApp. No almacenar pedidos ni fotografías, ni afirmar que un mensaje preparado fue enviado.
-- Esencial: $99.000 COP, 2 rondas de ajustes. Premium: $199.000 COP, 3 rondas. Una ronda agrupa varios cambios.
+- Esencial: $49.000 COP, 2 rondas de ajustes. Premium: $99.000 COP, 3 rondas. Una ronda agrupa varios cambios.
 - Las funciones RSVP/Premium pertenecen al servicio futuro, no al Home. No agregar autenticación ficticia ni datos de clientes en el frontend.
 - El futuro `preludia-invitation-starter` será independiente y compartirá utilidades, sin imponer un renderer o diseño único.
 - Assets y fuentes locales; respetar `import.meta.env.BASE_URL`. Navegación mediante anclas, sin rutas SPA que produzcan 404 en Pages.

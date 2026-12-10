@@ -45,6 +45,7 @@ test("static HTML, metadata and assets work at the configured base path", async 
   const html = await response.text();
   expect(html).toContain("Todo gran momento");
   expect(html).toContain("<main");
+  expect(html).toContain('Desde $49.000 COP."');
   const prefix = info.project.name === "root" ? "/" : "/home/";
   expect(html).toContain(`src="${prefix}assets/`);
   await page.goto("./");
@@ -52,6 +53,15 @@ test("static HTML, metadata and assets work at the configured base path", async 
     "bodas y quince años",
   );
   await expect(page.locator("html")).toHaveAttribute("lang", "es-CO");
+  await expect(page.locator("#planes .price")).toHaveText([
+    "$49.000 COP / evento",
+    "$99.000 COP / evento",
+  ]);
+  await expect(page.getByLabel("Tu plan").locator("option")).toHaveText([
+    "Quiero asesoría",
+    "Esencial · $49.000 COP",
+    "Premium · $99.000 COP",
+  ]);
   await page.evaluate(() => document.fonts.ready);
   const assets = await page
     .locator("img")

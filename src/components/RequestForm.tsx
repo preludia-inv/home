@@ -2,6 +2,7 @@ import { useState, useSyncExternalStore } from "react";
 import type { FormEvent } from "react";
 import { config } from "../config";
 import { events } from "../data";
+import { planPrices } from "../pricing";
 import { buildRequestMessage, localDate, whatsAppUrl } from "../lib/request";
 import type { InvitationRequest, Plan } from "../lib/request";
 import { Icon } from "./Icon";
@@ -116,8 +117,12 @@ export function RequestForm({
                 }
               >
                 <option>Quiero asesoría</option>
-                <option value="Esencial">Esencial · $99.000 COP</option>
-                <option value="Premium">Premium · $199.000 COP</option>
+                <option value="Esencial">
+                  Esencial · {planPrices.Esencial} COP
+                </option>
+                <option value="Premium">
+                  Premium · {planPrices.Premium} COP
+                </option>
               </select>
             </label>
             <label className="full-width">

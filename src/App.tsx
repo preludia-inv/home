@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { config } from "./config";
 import { essentialFeatures, events, faqs, premiumFeatures } from "./data";
 import { demos } from "./demos";
+import { planPrices } from "./pricing";
 import type { Demo } from "./demos";
 import type { Plan } from "./lib/request";
 import { whatsAppUrl } from "./lib/request";
@@ -298,7 +299,7 @@ function App() {
                   moderna y completa.
                 </p>
                 <div className="price">
-                  $99.000 <span>COP / evento</span>
+                  {planPrices.Esencial} <span>COP / evento</span>
                 </div>
                 <a
                   href="#solicitud"
@@ -337,7 +338,7 @@ function App() {
                   inspirado en tu celebración.
                 </p>
                 <div className="price">
-                  $199.000 <span>COP / evento</span>
+                  {planPrices.Premium} <span>COP / evento</span>
                 </div>
                 <a
                   href="#solicitud"
