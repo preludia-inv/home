@@ -9,6 +9,9 @@ test("la ficha de Renata permite consultar el horario y ensayar una confirmació
   const details = page.getByRole("region", { name: "Datos del evento" });
   await page.getByRole("link", { name: "Datos", exact: true }).press("Enter");
   await expect(details).toBeFocused();
+  await expect(page.locator(".runway-issue-cover time")).toHaveText(
+    await details.locator(".guest-datetime time").innerText(),
+  );
   await expect(
     details.getByRole("listitem").filter({ hasText: "Alfombra de llegada" }),
   ).toContainText(/6:30/);

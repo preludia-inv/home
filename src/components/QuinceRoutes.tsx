@@ -208,7 +208,7 @@ export function Runway({ demo }: DemoProps) {
         <div className="runway-index">
           <p>Invitación de quince años</p>
           <h2>{demo.title}</h2>
-          <DateText demo={demo} />
+          <DateText demo={{ ...demo, date: sites[0].arrival.toISOString() }} />
           <nav aria-label="Índice de la revista">
             <Jump to="looks">Pasarela ↘</Jump>
             <Jump to="backstage">Backstage ↘</Jump>
