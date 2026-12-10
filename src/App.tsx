@@ -1,16 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { config } from "./config";
-import {
-  essentialFeatures,
-  events,
-  faqs,
-  portfolio,
-  premiumFeatures,
-} from "./data";
-import type { PortfolioItem } from "./data";
+import { essentialFeatures, events, faqs, premiumFeatures } from "./data";
+import { demos } from "./demos";
+import type { Demo } from "./demos";
 import type { Plan } from "./lib/request";
 import { whatsAppUrl } from "./lib/request";
-import { Concept } from "./components/Concept";
+import { DemoArt } from "./components/DemoArt";
+import { Portfolio } from "./components/Portfolio";
 import { Icon } from "./components/Icon";
 import { Modal } from "./components/Modal";
 import { RequestForm } from "./components/RequestForm";
@@ -20,15 +16,14 @@ function WhatsAppLink({
   className = "",
   text = "Hablemos por WhatsApp",
   onUnavailable,
+  message = "¡Hola, Preludia! Quiero consultar por una invitación. Tipo de evento: ___. Fecha aproximada: ___.",
 }: {
   className?: string;
   text?: string;
   onUnavailable: () => void;
+  message?: string;
 }) {
-  const whatsapp = whatsAppUrl(
-    config.whatsappNumber,
-    "¡Hola, Preludia! Me gustaría conocer más sobre las invitaciones para mi celebración.",
-  );
+  const whatsapp = whatsAppUrl(config.whatsappNumber, message);
   return whatsapp ? (
     <a
       className={className}
@@ -50,15 +45,28 @@ function WhatsAppLink({
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<Plan>("Quiero asesoría");
-  const [preview, setPreview] = useState<PortfolioItem | null>(null);
+  const [demoHash, setDemoHash] = useState("");
   const [notice, setNotice] = useState<
     "whatsapp" | "premium" | "privacy" | null
   >(null);
-  const [activeEvent, setActiveEvent] = useState("Todos");
-  const shownConcepts =
-    activeEvent === "Todos"
-      ? portfolio
-      : portfolio.filter((item) => item.type === activeEvent);
+  const preview = demos.find((demo) => demoHash === `#demo-${demo.id}`);
+  useEffect(() => {
+    const sync = () => setDemoHash(window.location.hash);
+    window.addEventListener("hashchange", sync);
+    sync();
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  function openDemo(demo: Demo) {
+    const hash = `#demo-${demo.id}`;
+    window.history.pushState(null, "", hash);
+    setDemoHash(hash);
+  }
+
+  function closeDemo() {
+    window.history.replaceState(null, "", "#inspiracion");
+    setDemoHash("");
+  }
 
   function choosePlan(plan: Plan) {
     setSelectedPlan(plan);
@@ -115,37 +123,35 @@ function App() {
         <section id="inicio" className="hero section-shell">
           <div className="hero-copy">
             <span className="eyebrow">
-              <span className="little-line" /> INVITACIONES WEB, TAN ÚNICAS COMO
-              TÚ
+              <span className="little-line" /> DISEÑO PERSONALIZADO
             </span>
             <h1>
-              Todo gran momento
+              Invitaciones web
               <br />
-              tiene un <em>comienzo.</em>
+              para <em>bodas y quince años.</em>
               <span className="title-sparkle" aria-hidden="true">
                 ✳
               </span>
             </h1>
             <p>
-              Creamos invitaciones digitales diseñadas especialmente para tu
-              celebración. Un primer detalle que dice mucho de lo que está por
-              venir.
+              Cuéntanos cómo imaginas ese día. Diseñamos tu invitación y te
+              entregamos un enlace listo para compartir con tus invitados.
             </p>
             <div className="hero-actions">
-              <a href="#solicitud" className="button button-dark">
-                Crear mi invitación <Icon name="arrow" />
-              </a>
               <WhatsAppLink
                 onUnavailable={() => setNotice("whatsapp")}
-                className="text-link"
-                text="Hablar por WhatsApp"
+                className="button button-dark"
+                text="Consultar por WhatsApp"
               />
+              <a href="#inspiracion" className="text-link">
+                Explorar las demos <Icon name="arrow" />
+              </a>
             </div>
             <div className="hero-footnote">
               <span className="tiny-star" aria-hidden="true">
                 ✧
               </span>{" "}
-              Tu historia. Tu estilo. Tu invitación.
+              Todo gran momento tiene un comienzo.
             </div>
           </div>
           <div className="hero-art">
@@ -154,10 +160,10 @@ function App() {
               UNA VENTANA A LO QUE VAS A CELEBRAR
             </span>
             <div className="hero-small-card hero-small-birthday">
-              <Concept item={portfolio[2]} hero />
+              <DemoArt demo={demos[2]} />
             </div>
             <div className="hero-small-card hero-small-fifteen">
-              <Concept item={portfolio[1]} hero />
+              <DemoArt demo={demos[10]} />
             </div>
             <div className="hero-main-card">
               <div className="browser-dots" aria-hidden="true">
@@ -167,7 +173,7 @@ function App() {
                 <span>un momento para recordar</span>
                 <Icon name="link" />
               </div>
-              <Concept item={portfolio[0]} hero />
+              <DemoArt demo={demos[0]} eager />
             </div>
             <div className="handwritten-note">
               El comienzo de algo bonito <span aria-hidden="true">⤴</span>
@@ -187,7 +193,7 @@ function App() {
         </section>
 
         <div className="event-ribbon" aria-label="Celebraciones que diseñamos">
-          {events.map((event) => (
+          {events.slice(0, 2).map((event) => (
             <span key={event}>
               {event}
               <i aria-hidden="true">✧</i>
@@ -220,82 +226,7 @@ function App() {
           </div>
         </section>
 
-        <section id="inspiracion" className="inspiration section-spacing">
-          <div className="section-shell">
-            <div className="section-heading">
-              <div>
-                <span className="eyebrow">UN POCO DE INSPIRACIÓN</span>
-                <h2>
-                  Distintas historias.
-                  <br />
-                  <em>Infinitas posibilidades.</em>
-                </h2>
-              </div>
-              <p>
-                Una mirada a lo que tu celebración puede ser.
-                <br />
-                El siguiente comienzo podría ser el tuyo.
-              </p>
-            </div>
-            <div
-              className="portfolio-filters"
-              role="group"
-              aria-label="Filtrar inspiración"
-            >
-              {["Todos", "Bodas", "15 años", "Cumpleaños"].map((event) => (
-                <button
-                  key={event}
-                  className={activeEvent === event ? "filter active" : "filter"}
-                  aria-pressed={activeEvent === event}
-                  onClick={() => setActiveEvent(event)}
-                >
-                  {event}
-                </button>
-              ))}
-              <span className="concepts-label">
-                INVITACIONES DEMO COMPLETAS · NO EVENTOS REALES
-              </span>
-            </div>
-            <div className="portfolio-grid">
-              {shownConcepts.map((item) => (
-                <article
-                  className={`portfolio-item portfolio-${item.id}`}
-                  key={item.id}
-                >
-                  <button
-                    className="portfolio-image-button"
-                    onClick={() => setPreview(item)}
-                    aria-label={`Ver concepto de ${item.type}`}
-                  >
-                    <Concept item={item} />
-                    <span className="preview-pill">
-                      Ver invitación completa <Icon name="arrow" />
-                    </span>
-                  </button>
-                  <div className="portfolio-info">
-                    <div>
-                      <span className="eyebrow">{item.type}</span>
-                      <h3>{item.title}</h3>
-                      <p>{item.style}</p>
-                    </div>
-                    <button
-                      className="round-button"
-                      onClick={() => setPreview(item)}
-                      aria-label={`Ver invitación completa de ${item.type}`}
-                    >
-                      <Icon name="arrow" />
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <p className="portfolio-note">
-              <Icon name="sparkle" /> ¿Tu celebración es diferente?
-              Aniversarios, grados, baby showers… nos encantará imaginarla
-              contigo.
-            </p>
-          </div>
-        </section>
+        <Portfolio onOpen={openDemo} />
 
         <section
           id="como-funciona"
@@ -389,11 +320,9 @@ function App() {
                     Ver todo lo que incluye <Icon name="plus" />
                   </summary>
                   <p>
-                    Itinerario cuando aplique, dress code, información de
-                    regalos y secciones especiales. RSVP con “Asistiré” y “No
-                    podré asistir”, número de asistentes y notificación por
-                    correo al anfitrión. Transiciones suaves, galerías y
-                    animaciones al desplazarse.
+                    Un enlace general para tu evento. Podemos incluir
+                    itinerario, vestuario y regalos. La confirmación abre un
+                    mensaje de WhatsApp dirigido al anfitrión.
                   </p>
                 </details>
               </article>
@@ -404,9 +333,8 @@ function App() {
                 <span className="eyebrow">PARA IR UN POCO MÁS ALLÁ</span>
                 <h3>Premium</h3>
                 <p className="plan-description">
-                  Más libertad creativa.
-                  <br />
-                  Cada invitado, cada detalle, en tus manos.
+                  Una experiencia creativa a medida, con un detalle interactivo
+                  inspirado en tu celebración.
                 </p>
                 <div className="price">
                   $199.000 <span>COP / evento</span>
@@ -431,11 +359,10 @@ function App() {
                     Ver todo lo que incluye <Icon name="plus" />
                   </summary>
                   <p>
-                    Panel privado con confirmados, pendientes y personas que no
-                    asistirán; estadísticas, personas confirmadas y control de
-                    cupos. Posibilidad de actualizar respuestas, saludos y
-                    enlaces personalizados. Acordamos los efectos especiales y
-                    el alcance creativo antes de empezar.
+                    Acordamos una interacción principal, como una entrada
+                    animada, un recorrido por capítulos o una galería especial.
+                    El panel privado, los cupos y los enlaces individuales están
+                    en desarrollo y quedan fuera del precio actual.
                   </p>
                 </details>
               </article>
@@ -473,13 +400,16 @@ function App() {
               <br />
               con una conversación.
             </h3>
-            <p>
-              Si prefieres, hablemos directamente y pensemos juntos en tu
-              invitación.
-            </p>
+            <p>Escríbenos con el tipo de evento y la fecha aproximada.</p>
             <WhatsAppLink
               onUnavailable={() => setNotice("whatsapp")}
-              className="underlined-link"
+              className="button button-dark"
+              text="Consultar por WhatsApp"
+              message={
+                selectedPlan === "Quiero asesoría"
+                  ? undefined
+                  : `¡Hola, Preludia! Quiero consultar por el plan ${selectedPlan}. Tipo de evento: ___. Fecha aproximada: ___.`
+              }
             />
             <div className="request-reassurance">
               <Icon name="check" />
@@ -490,10 +420,15 @@ function App() {
               </span>
             </div>
           </div>
-          <RequestForm
-            selectedPlan={selectedPlan}
-            setSelectedPlan={setSelectedPlan}
-          />
+          <details className="request-optional">
+            <summary>
+              Ya tengo los detalles de mi evento <Icon name="plus" />
+            </summary>
+            <RequestForm
+              selectedPlan={selectedPlan}
+              setSelectedPlan={setSelectedPlan}
+            />
+          </details>
         </section>
 
         <section
@@ -575,11 +510,12 @@ function App() {
 
       {preview && (
         <Modal
-          title={`Invitación demo de ${preview.type}`}
-          onClose={() => setPreview(null)}
+          key={preview.id}
+          title={`Invitación demo: ${preview.title}`}
+          onClose={closeDemo}
           className="demo-modal"
         >
-          <InvitationDemo item={preview} onStart={() => setPreview(null)} />
+          <InvitationDemo demo={preview} onStart={closeDemo} />
         </Modal>
       )}
       {notice && (

@@ -454,10 +454,6 @@ ul {
   height: 8px;
   flex-basis: 8px;
 }
-.hero-main-card .concept {
-  aspect-ratio: 0.68;
-  border-radius: 3px;
-}
 .hero-small-card {
   position: absolute;
   width: 176px;
@@ -465,9 +461,6 @@ ul {
   overflow: hidden;
   border: 6px solid white;
   box-shadow: 0 12px 28px #35412b14;
-}
-.hero-small-card .concept {
-  aspect-ratio: 0.72;
 }
 .hero-small-fifteen {
   right: -3px;
@@ -633,412 +626,10 @@ ul {
   color: white;
   border-color: #3a503e;
 }
-.concepts-label {
-  font-size: 7px;
-  letter-spacing: 1.35px;
-  margin-left: auto;
-  color: #717b67;
-}
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
-}
-.portfolio-image-button {
-  width: 100%;
-  padding: 23px 31px;
-  background: #dce1d1;
-  position: relative;
-  overflow: hidden;
-  border-radius: 8px;
-  display: block;
-}
-.portfolio-fifteen .portfolio-image-button {
-  background: #e1dce8;
-}
-.portfolio-birthday .portfolio-image-button {
-  background: #e4cdb8;
-}
-.portfolio-image-button .concept {
-  box-shadow: 0 10px 20px #00000012;
-  transition: transform 0.4s;
-}
-.portfolio-image-button:hover .concept {
-  transform: translateY(-4px) rotate(-1deg);
-}
-.preview-pill {
-  position: absolute;
-  bottom: 34px;
-  left: 50%;
-  transform: translateX(-50%) translateY(6px);
-  border-radius: 22px;
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: #fffffff0;
-  padding: 10px 16px;
-  color: #354632;
-  font-size: 9px;
-  opacity: 0;
-  transition:
-    opacity 0.2s,
-    transform 0.2s;
-}
-.preview-pill .icon {
-  width: 14px;
-  height: 14px;
-  flex-basis: 14px;
-}
-.portfolio-image-button:hover .preview-pill,
-.portfolio-image-button:focus-visible .preview-pill {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-.portfolio-info {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 23px;
-}
-.portfolio-info .eyebrow {
-  font-size: 8px;
-  letter-spacing: 1.5px;
-  color: #727d69;
-}
-.portfolio-info h3 {
-  font-size: 27px;
-  margin-top: 5px;
-  letter-spacing: -0.5px;
-}
-.portfolio-info p {
-  font-size: 9px;
-  color: #70786b;
-  margin-top: 6px;
-}
-.round-button {
-  width: 36px;
-  height: 36px;
-  border: 1px solid #b4bda8;
-  border-radius: 50%;
-  background: transparent;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.round-button:hover {
-  background: #d9dfcc;
-}
-.round-button .icon {
-  width: 16px;
-  height: 16px;
-}
-.portfolio-note {
-  font-size: 10px;
-  text-align: center;
-  margin-top: 36px;
-  color: #68715f;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  justify-content: center;
-}
-.portfolio-note .icon {
-  width: 16px;
-  height: 16px;
-  flex-basis: 16px;
-}
-
-.concept {
-  aspect-ratio: 0.76;
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-  isolation: isolate;
-}
-.concept-content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  height: 100%;
-  padding: 28px 14px;
-}
-.concept-eyebrow {
-  font-size: 7px;
-  letter-spacing: 2.2px;
-  line-height: 1.8;
-}
-.concept-name {
-  font-family: var(--serif);
-  font-size: 42px;
-  line-height: 1.05;
-  display: block;
-  letter-spacing: -1.5px;
-}
-.concept-date {
-  font-size: 7px;
-  letter-spacing: 1.8px;
-  line-height: 1.8;
-}
-.concept-footer {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 12px;
-  letter-spacing: 0.1px;
-}
-.concept-wedding {
-  background: #3e533a;
-  color: white;
-}
-.concept-wedding > img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 48% center;
-  z-index: -2;
-}
-.concept-wedding:after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: linear-gradient(
-    180deg,
-    #11261719,
-    #10261220 25%,
-    #1e352177 65%,
-    #152918d9
-  );
-  z-index: -1;
-}
-.concept-wedding .concept-content {
-  justify-content: flex-end;
-}
-.concept-wedding .concept-eyebrow {
-  margin-bottom: 17px;
-  font-size: 6px;
-}
-.concept-wedding .concept-name {
-  max-width: 180px;
-  margin-bottom: 25px;
-  font-style: italic;
-}
-.concept-wedding .concept-date {
-  border-top: 1px solid #ffffff66;
-  border-bottom: 1px solid #ffffff66;
-  padding: 10px 0;
-}
-.concept-wedding .concept-footer {
-  margin-top: 18px;
-  font-size: 11px;
-}
-.concept-fifteen {
-  background: radial-gradient(
-    ellipse at 50% 35%,
-    #eee8f6,
-    #d4c4e3 75%,
-    #b6a0d0
-  );
-  color: #66507c;
-}
-.concept-fifteen:after {
-  content: "";
-  position: absolute;
-  inset: 14px;
-  border: 1px solid #9475b159;
-  border-radius: 48% 48% 0 0;
-  z-index: 0;
-}
-.concept-fifteen .concept-content {
-  padding-top: 44px;
-}
-.concept-fifteen .concept-eyebrow {
-  font-size: 6px;
-  margin-bottom: 21px;
-}
-.concept-fifteen .concept-name {
-  font-style: italic;
-  font-size: 45px;
-  margin-bottom: 29px;
-}
-.concept-fifteen .concept-date {
-  font-size: 6px;
-  border-top: 1px solid #9475b16b;
-  padding-top: 14px;
-}
-.concept-fifteen .concept-footer {
-  position: absolute;
-  bottom: 29px;
-  font-size: 10px;
-}
-.celestial-art {
-  position: absolute;
-  inset: 0;
-}
-.celestial-art > i {
-  position: absolute;
-  width: 84px;
-  height: 84px;
-  top: 26px;
-  left: calc(50% - 42px);
-  border: 1px solid #aa89b8;
-  border-radius: 50%;
-  box-shadow: inset 12px 0 0 -4px #bb9dca6b;
-  transform: rotate(-20deg);
-}
-.celestial-art > span {
-  position: absolute;
-  color: #9d80ad;
-  font-size: 31px;
-  top: 14%;
-  left: 16%;
-}
-.celestial-art > span:nth-of-type(2) {
-  left: auto;
-  right: 12%;
-  top: 26%;
-  font-size: 19px;
-}
-.celestial-art > span:nth-of-type(3) {
-  top: 73%;
-  left: 20%;
-  font-size: 19px;
-}
-.celestial-art > span:nth-of-type(4) {
-  top: 57%;
-  left: 84%;
-  font-size: 25px;
-}
-.concept-birthday {
-  background: #e67d4c;
-  color: #482d24;
-}
-.concept-birthday .concept-content {
-  padding: 25px 10px 20px;
-  justify-content: space-between;
-}
-.concept-birthday .concept-eyebrow {
-  font-size: 5px;
-  letter-spacing: 1.1px;
-  border-bottom: 1px solid #643d3266;
-  padding-bottom: 10px;
-  width: 83%;
-}
-.concept-birthday .concept-name {
-  font-family: "Manrope Variable", sans-serif;
-  font-size: 110px;
-  line-height: 1;
-  font-weight: 750;
-  letter-spacing: -9px;
-  position: relative;
-  left: -4px;
-}
-.concept-birthday .concept-name small {
-  font-family: "Manrope Variable", sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 5px;
-  display: block;
-  position: relative;
-  left: 4px;
-  margin-bottom: 3px;
-}
-.concept-birthday .concept-name small:last-child {
-  font-size: 16px;
-  letter-spacing: 1.7px;
-  line-height: 1.9;
-}
-.concept-birthday .concept-date {
-  font-size: 6px;
-  font-weight: 650;
-  margin-top: 13px;
-}
-.concept-birthday .concept-footer {
-  font-family: "Manrope Variable", sans-serif;
-  font-size: 5px;
-  letter-spacing: 2px;
-  font-style: normal;
-  margin-top: 12px;
-}
-.birthday-art {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-.sunburst {
-  font-size: 113px;
-  position: absolute;
-  top: 20%;
-  right: -34px;
-  color: #fbbd69;
-  transform: rotate(15deg);
-}
-.orb {
-  position: absolute;
-  border: 1px solid #743f2c70;
-  height: 160px;
-  width: 160px;
-  border-radius: 50%;
-  left: -102px;
-  bottom: 4%;
-}
-.birthday-line {
-  position: absolute;
-  inset: 10px;
-  border: 1px solid #63362338;
-}
-.hero-small-card .concept-content {
-  padding: 18px 8px;
-}
-.hero-small-card .concept-name {
-  font-size: 31px;
-}
-.hero-small-card .concept-eyebrow {
-  font-size: 4px;
-  letter-spacing: 1px;
-}
-.hero-small-card .concept-date {
-  font-size: 4px;
-  letter-spacing: 1px;
-}
-.hero-small-card .concept-footer {
-  font-size: 7px;
-  bottom: 15px;
-}
-.hero-small-card .concept-birthday .concept-name {
-  font-size: 78px;
-  letter-spacing: -6px;
-}
-.hero-small-card .concept-birthday .concept-name small {
-  font-size: 8px;
-  letter-spacing: 2px;
-}
-.hero-small-card .concept-birthday .concept-name small:last-child {
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-.hero-small-card .concept-birthday .concept-footer {
-  font-size: 4px;
-}
-.hero-small-card .celestial-art > i {
-  width: 58px;
-  height: 58px;
-  left: calc(50% - 29px);
-  top: 20px;
-}
-.hero-small-card .concept-fifteen .concept-name {
-  margin-bottom: 14px;
-}
-.hero-small-card .concept-fifteen .concept-eyebrow {
-  margin-top: 34px;
-  margin-bottom: 14px;
-}
-.hero-main-card .concept-name {
-  font-size: 46px;
 }
 
 .how .section-heading {
@@ -1589,8 +1180,7 @@ details[open] > summary .icon {
   margin-top: 17px;
   margin-bottom: 20px;
 }
-.modal > p,
-.concept-modal-copy > p {
+.modal > p {
   font-size: 12px;
   line-height: 1.9;
   margin-bottom: 22px;
@@ -1601,32 +1191,6 @@ details[open] > summary .icon {
 .modal > p[role="status"] {
   font-size: 11px;
   margin: 15px 0 0;
-}
-.concept-modal {
-  width: min(850px, calc(100% - 32px));
-  display: grid;
-  grid-template-columns: 0.85fr 1fr;
-  gap: 38px;
-  align-items: center;
-  padding: 45px;
-}
-.concept-modal:not([open]) {
-  display: none;
-}
-.concept-modal .concept {
-  width: 100%;
-  border-radius: 3px;
-}
-.concept-modal-copy .muted {
-  font-size: 10px;
-  color: #728066;
-}
-.concept-modal-copy h2 {
-  font-size: 43px;
-}
-.concept-modal-copy .button {
-  font-size: 10px;
-  gap: 12px;
 }
 
 @media (min-width: 1440px) {
@@ -1717,21 +1281,6 @@ details[open] > summary .icon {
   .essence h2 {
     font-size: 39px;
   }
-  .portfolio-image-button {
-    padding: 20px;
-  }
-  .concept-name {
-    font-size: 37px;
-  }
-  .concept-fifteen .concept-name {
-    font-size: 39px;
-  }
-  .concept-birthday .concept-name {
-    font-size: 96px;
-  }
-  .portfolio-info h3 {
-    font-size: 24px;
-  }
   .steps {
     gap: 34px;
   }
@@ -1812,15 +1361,9 @@ details[open] > summary .icon {
     width: 190px;
     left: 20%;
   }
-  .hero-main-card .concept-name {
-    font-size: 38px;
-  }
   .hero-small-card {
     width: 126px;
     border-width: 4px;
-  }
-  .hero-small-card .concept-birthday .concept-name {
-    font-size: 64px;
   }
   .hero-small-birthday {
     top: 100px;
@@ -1829,12 +1372,6 @@ details[open] > summary .icon {
   .hero-small-fifteen {
     top: 135px;
     right: -4px;
-  }
-  .hero-small-card .concept-fifteen .concept-name {
-    font-size: 24px;
-  }
-  .hero-small-card .concept-fifteen .concept-eyebrow {
-    margin-top: 20px;
   }
   .art-orbit {
     width: 260px;
@@ -1896,91 +1433,6 @@ details[open] > summary .icon {
   }
   .portfolio-grid {
     gap: 18px;
-  }
-  .portfolio-image-button {
-    padding: 16px;
-  }
-  .concepts-label {
-    font-size: 6px;
-    letter-spacing: 0.7px;
-  }
-  .concept-content {
-    padding: 22px 10px;
-  }
-  .concept-name {
-    font-size: 30px;
-  }
-  .concept-wedding .concept-name {
-    margin-bottom: 15px;
-  }
-  .concept-wedding .concept-eyebrow {
-    margin-bottom: 12px;
-    font-size: 5px;
-  }
-  .concept-wedding .concept-footer {
-    font-size: 8px;
-    margin-top: 10px;
-  }
-  .concept-date {
-    font-size: 5px;
-  }
-  .concept-fifteen .concept-name {
-    font-size: 31px;
-    margin-bottom: 16px;
-  }
-  .concept-fifteen .concept-eyebrow {
-    font-size: 4px;
-    margin-bottom: 16px;
-  }
-  .concept-fifteen .concept-date {
-    font-size: 4px;
-    letter-spacing: 1px;
-  }
-  .concept-fifteen .concept-footer {
-    font-size: 8px;
-    bottom: 18px;
-  }
-  .celestial-art > i {
-    width: 62px;
-    height: 62px;
-    left: calc(50% - 31px);
-    top: 18px;
-  }
-  .concept-birthday .concept-name {
-    font-size: 74px;
-    letter-spacing: -5px;
-  }
-  .concept-birthday .concept-name small {
-    font-size: 8px;
-    letter-spacing: 3px;
-  }
-  .concept-birthday .concept-name small:last-child {
-    font-size: 12px;
-  }
-  .concept-birthday .concept-eyebrow {
-    font-size: 4px;
-    letter-spacing: 0.6px;
-  }
-  .concept-birthday .concept-date {
-    font-size: 4px;
-    letter-spacing: 1px;
-    margin-top: 7px;
-  }
-  .concept-birthday .concept-footer {
-    font-size: 4px;
-    letter-spacing: 1px;
-    margin-top: 7px;
-  }
-  .portfolio-info h3 {
-    font-size: 21px;
-  }
-  .portfolio-info p {
-    font-size: 8px;
-    max-width: 135px;
-  }
-  .round-button {
-    width: 32px;
-    height: 32px;
   }
   .steps {
     gap: 25px;
@@ -2159,22 +1611,6 @@ details[open] > summary .icon {
     left: 23%;
     top: 12px;
   }
-  .hero-main-card .concept-name {
-    font-size: 41px;
-  }
-  .hero-main-card .concept-content {
-    padding-bottom: 23px;
-  }
-  .hero-main-card .concept-eyebrow {
-    font-size: 5px;
-  }
-  .hero-main-card .concept-date {
-    font-size: 6px;
-  }
-  .hero-main-card .concept-footer {
-    font-size: 10px;
-    margin-top: 16px;
-  }
   .hero-small-card {
     width: 139px;
   }
@@ -2185,15 +1621,6 @@ details[open] > summary .icon {
   .hero-small-fifteen {
     right: -8px;
     top: 135px;
-  }
-  .hero-small-card .concept-birthday .concept-name {
-    font-size: 65px;
-  }
-  .hero-small-card .concept-fifteen .concept-name {
-    font-size: 27px;
-  }
-  .hero-small-card .concept-date {
-    font-size: 4px;
   }
   .art-orbit {
     width: 295px;
@@ -2282,128 +1709,9 @@ details[open] > summary .icon {
     padding: 8px 15px;
     min-height: 38px;
   }
-  .concepts-label {
-    flex-basis: 100%;
-    margin-top: 10px;
-    font-size: 6px;
-    letter-spacing: 1px;
-  }
   .portfolio-grid {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-  .portfolio-image-button {
-    padding: 25px 44px;
-    max-width: 100%;
-  }
-  .portfolio-image-button .concept {
-    aspect-ratio: 0.83;
-  }
-  .concept-content {
-    padding: 32px 14px;
-  }
-  .concept-wedding .concept-name {
-    font-size: 48px;
-    margin-bottom: 24px;
-  }
-  .concept-wedding .concept-eyebrow {
-    font-size: 7px;
-    margin-bottom: 17px;
-  }
-  .concept-wedding .concept-date {
-    font-size: 7px;
-    letter-spacing: 2px;
-    padding-block: 12px;
-  }
-  .concept-wedding .concept-footer {
-    font-size: 12px;
-    margin-top: 19px;
-  }
-  .concept-fifteen .concept-name {
-    font-size: 49px;
-    margin-bottom: 25px;
-  }
-  .concept-fifteen .concept-eyebrow {
-    font-size: 7px;
-    margin-top: 15px;
-    margin-bottom: 21px;
-  }
-  .concept-fifteen .concept-date {
-    font-size: 6px;
-    letter-spacing: 2px;
-  }
-  .concept-fifteen .concept-footer {
-    font-size: 11px;
-    bottom: 30px;
-  }
-  .celestial-art > i {
-    width: 80px;
-    height: 80px;
-    top: 23px;
-    left: calc(50% - 40px);
-  }
-  .concept-birthday .concept-content {
-    padding: 30px 12px;
-  }
-  .concept-birthday .concept-name {
-    font-size: 113px;
-    letter-spacing: -8px;
-  }
-  .concept-birthday .concept-name small {
-    font-size: 10px;
-    letter-spacing: 4px;
-  }
-  .concept-birthday .concept-name small:last-child {
-    font-size: 17px;
-    letter-spacing: 2px;
-  }
-  .concept-birthday .concept-eyebrow {
-    font-size: 5px;
-    letter-spacing: 1px;
-  }
-  .concept-birthday .concept-date {
-    font-size: 6px;
-    letter-spacing: 1.5px;
-    margin-top: 15px;
-  }
-  .concept-birthday .concept-footer {
-    font-size: 5px;
-    letter-spacing: 2px;
-  }
-  .portfolio-info {
-    padding-top: 16px;
-  }
-  .portfolio-info h3 {
-    font-size: 30px;
-  }
-  .portfolio-info p {
-    font-size: 9px;
-    max-width: none;
-  }
-  .portfolio-info .eyebrow {
-    font-size: 8px;
-  }
-  .round-button {
-    width: 44px;
-    height: 44px;
-  }
-  .preview-pill {
-    opacity: 1;
-    bottom: 36px;
-    transform: translateX(-50%);
-    font-size: 8px;
-    min-height: 34px;
-    padding-block: 8px;
-  }
-  .portfolio-note {
-    font-size: 10px;
-    align-items: flex-start;
-    text-align: left;
-    line-height: 1.8;
-    margin-top: 29px;
-  }
-  .portfolio-note .icon {
-    margin-top: 2px;
   }
   .how .section-heading {
     margin-bottom: 31px;
@@ -2624,29 +1932,6 @@ details[open] > summary .icon {
   .modal > p {
     font-size: 12px;
   }
-  .concept-modal {
-    grid-template-columns: 1fr;
-    gap: 23px;
-    padding: 48px 28px 30px;
-    max-width: 440px;
-  }
-  .concept-modal .concept {
-    max-width: 260px;
-    margin-inline: auto;
-    aspect-ratio: 0.85;
-  }
-  .concept-modal-copy h2 {
-    font-size: 36px;
-  }
-  .concept-modal .concept-name {
-    font-size: 43px;
-  }
-  .concept-modal .concept-birthday .concept-name {
-    font-size: 98px;
-  }
-  .concept-modal-copy .button {
-    width: 100%;
-  }
   .message-preview {
     font-size: 11px;
   }
@@ -2709,21 +1994,6 @@ details[open] > summary .icon {
     left: 23%;
     top: 9px;
   }
-  .hero-main-card .concept-content {
-    padding-bottom: 15px;
-  }
-  .hero-main-card .concept-name {
-    font-size: 35px;
-    margin-bottom: 15px;
-  }
-  .hero-main-card .concept-date {
-    font-size: 5px;
-    padding-block: 8px;
-  }
-  .hero-main-card .concept-footer {
-    font-size: 9px;
-    margin-top: 12px;
-  }
   .hero-small-card {
     width: 116px;
   }
@@ -2733,28 +2003,6 @@ details[open] > summary .icon {
   }
   .hero-small-birthday {
     top: 94px;
-  }
-  .hero-small-card .concept-birthday .concept-name {
-    font-size: 57px;
-  }
-  .hero-small-card .concept-fifteen .concept-name {
-    font-size: 23px;
-  }
-  .hero-small-card .concept-fifteen .concept-eyebrow {
-    margin-top: 18px;
-    margin-bottom: 10px;
-  }
-  .hero-small-card .concept-fifteen .concept-footer {
-    font-size: 6px;
-  }
-  .hero-small-card .concept-content {
-    padding: 15px 7px;
-  }
-  .hero-small-card .concept-birthday .concept-date {
-    margin-top: 4px;
-  }
-  .hero-small-card .concept-birthday .concept-name small:last-child {
-    font-size: 9px;
   }
   .custom-stamp {
     padding: 8px;
@@ -2792,30 +2040,6 @@ details[open] > summary .icon {
   .section-heading h2,
   .center-heading h2 {
     font-size: 40px;
-  }
-  .portfolio-image-button {
-    padding: 20px 30px;
-  }
-  .portfolio-image-button .concept-name {
-    font-size: 39px;
-  }
-  .portfolio-image-button .concept-birthday .concept-name {
-    font-size: 93px;
-  }
-  .portfolio-image-button .concept-fifteen .concept-eyebrow {
-    font-size: 5px;
-  }
-  .portfolio-image-button .concept-wedding .concept-eyebrow {
-    font-size: 5px;
-  }
-  .portfolio-image-button .concept-wedding .concept-date {
-    font-size: 5px;
-  }
-  .portfolio-image-button .concept-wedding .concept-footer {
-    font-size: 9px;
-  }
-  .portfolio-info h3 {
-    font-size: 26px;
   }
   .filter {
     padding-inline: 12px;
@@ -2859,419 +2083,6 @@ details[open] > summary .icon {
     font-size: 11px;
     padding-inline: 16px;
     gap: 12px;
-  }
-}
-
-/* Full portfolio demonstrations live inside the Home; they are fictional examples, not client sites. */
-.demo-modal {
-  width: min(780px, calc(100% - 24px));
-  padding: 0;
-  max-height: 94dvh;
-  background: #f6f3eb;
-  overflow-x: hidden;
-}
-.demo-modal:not([open]) {
-  display: none;
-}
-.demo-modal .modal-close {
-  position: fixed;
-  top: max(22px, calc((100dvh - 94dvh) / 2 + 12px));
-  right: max(22px, calc((100vw - min(780px, 100vw - 24px)) / 2 + 12px));
-  background: #fffef0e8;
-  border: 1px solid #ffffff80;
-  box-shadow: 0 4px 16px #18291f20;
-  backdrop-filter: blur(8px);
-}
-.invitation-demo {
-  color: var(--demo-ink);
-  background: var(--demo-bg);
-}
-.demo-wedding {
-  --demo-ink: #29412f;
-  --demo-accent: #758467;
-  --demo-bg: #f3f0e7;
-  --demo-soft: #dfe4d5;
-  --demo-dark: #29412f;
-}
-.demo-fifteen {
-  --demo-ink: #614b78;
-  --demo-accent: #9672ac;
-  --demo-bg: #f5eff8;
-  --demo-soft: #e4d8ec;
-  --demo-dark: #5a416f;
-}
-.demo-birthday {
-  --demo-ink: #462c26;
-  --demo-accent: #e46f3f;
-  --demo-bg: #fae8d1;
-  --demo-soft: #f5bc75;
-  --demo-dark: #462c26;
-}
-.demo-cover {
-  min-height: 88dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 60px 24px 28px;
-  position: relative;
-  overflow: hidden;
-}
-.demo-cover:before,
-.demo-cover:after {
-  content: "";
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  border: 1px solid color-mix(in srgb, var(--demo-accent), transparent 65%);
-  border-radius: 50%;
-}
-.demo-cover:before {
-  left: -170px;
-  top: 8%;
-}
-.demo-cover:after {
-  right: -190px;
-  bottom: 5%;
-}
-.demo-cover .concept {
-  width: min(390px, 78%);
-  aspect-ratio: 0.76;
-  border-radius: 6px;
-  box-shadow: 0 28px 55px #22312626;
-  z-index: 1;
-}
-.demo-label,
-.demo-kicker {
-  font:
-    700 9px/1.5 "Manrope Variable",
-    sans-serif;
-  letter-spacing: 2.2px;
-  text-align: center;
-  position: relative;
-  z-index: 1;
-}
-.demo-scroll {
-  font-size: 8px;
-  letter-spacing: 1.7px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  z-index: 1;
-}
-.demo-scroll span {
-  font-size: 17px;
-}
-.demo-panel {
-  min-height: 400px;
-  padding: 72px 64px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  position: relative;
-}
-.demo-panel h3 {
-  font-size: 46px;
-  line-height: 1.05;
-  margin: 15px 0 25px;
-  color: inherit;
-}
-.demo-panel p {
-  max-width: 510px;
-  font:
-    400 15px/1.9 "Manrope Variable",
-    sans-serif;
-}
-.demo-ornament {
-  font: 400 40px/1 var(--serif);
-  color: var(--demo-accent);
-  margin-bottom: 25px;
-}
-.demo-welcome {
-  background: var(--demo-bg);
-}
-.demo-welcome > p {
-  font: italic 400 27px/1.5 var(--serif);
-  max-width: 540px;
-}
-.demo-countdown {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 48px;
-  border-block: 1px solid
-    color-mix(in srgb, var(--demo-accent), transparent 50%);
-  width: min(510px, 100%);
-  padding: 20px 0;
-}
-.demo-countdown > span {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  border-right: 1px solid
-    color-mix(in srgb, var(--demo-accent), transparent 60%);
-}
-.demo-countdown > span:last-child {
-  border: 0;
-}
-.demo-countdown strong {
-  font: 400 31px/1 var(--serif);
-}
-.demo-countdown small {
-  font-size: 7px;
-  letter-spacing: 1.5px;
-}
-.demo-quote {
-  background: var(--demo-dark);
-  color: #fffaf0;
-  min-height: 480px;
-}
-.demo-quote > span {
-  font: italic 80px/1 var(--serif);
-  color: var(--demo-soft);
-  height: 55px;
-}
-.demo-quote blockquote {
-  font: italic 400 39px/1.35 var(--serif);
-  max-width: 570px;
-  margin: 20px 0;
-}
-.demo-details {
-  background: color-mix(in srgb, var(--demo-soft), white 45%);
-}
-.demo-location {
-  display: flex;
-  gap: 15px;
-  align-items: center;
-  text-align: left;
-  margin: 5px 0 28px;
-}
-.demo-location .icon {
-  color: var(--demo-accent);
-}
-.demo-location strong {
-  font: 400 22px/1.3 var(--serif);
-}
-.demo-location p {
-  font-size: 11px;
-}
-.demo-outline-button {
-  min-height: 44px;
-  padding: 10px 20px;
-  background: transparent;
-  border: 1px solid currentColor;
-  border-radius: 30px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font-size: 10px;
-}
-.demo-outline-button .icon {
-  width: 15px;
-  height: 15px;
-}
-.demo-itinerary {
-  background: var(--demo-bg);
-}
-.demo-timeline {
-  width: min(530px, 100%);
-  margin-top: 18px;
-  border-top: 1px solid color-mix(in srgb, var(--demo-accent), transparent 55%);
-}
-.demo-timeline > div {
-  display: grid;
-  grid-template-columns: 45px 110px 1fr;
-  gap: 12px;
-  align-items: center;
-  text-align: left;
-  padding: 18px 5px;
-  border-bottom: 1px solid
-    color-mix(in srgb, var(--demo-accent), transparent 55%);
-}
-.demo-timeline span {
-  font: italic 20px/1 var(--serif);
-  color: var(--demo-accent);
-}
-.demo-timeline time {
-  font-size: 10px;
-  letter-spacing: 0.6px;
-}
-.demo-timeline strong {
-  font: 400 21px/1.2 var(--serif);
-}
-.demo-dress {
-  background: var(--demo-soft);
-}
-.demo-dress h3 {
-  max-width: 520px;
-  font-size: 38px;
-}
-.demo-palette {
-  display: flex;
-  margin-top: 16px;
-}
-.demo-palette i {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  border: 3px solid var(--demo-soft);
-  margin-left: -9px;
-  box-shadow: 0 2px 6px #0001;
-}
-.demo-palette i:first-child {
-  margin-left: 0;
-}
-.demo-gift {
-  background: var(--demo-bg);
-}
-.demo-gift p {
-  font: italic 400 28px/1.5 var(--serif);
-  margin-top: 20px;
-}
-.demo-rsvp {
-  background: #fffdf8;
-}
-.demo-rsvp > p {
-  font-size: 12px;
-  color: color-mix(in srgb, var(--demo-ink), transparent 25%);
-}
-.demo-rsvp-options {
-  display: flex;
-  gap: 12px;
-  width: min(490px, 100%);
-  margin-top: 30px;
-}
-.demo-rsvp-options span {
-  flex: 1;
-  min-height: 50px;
-  border: 1px solid var(--demo-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 4px;
-  font-size: 11px;
-}
-.demo-rsvp-options span:first-child {
-  background: var(--demo-dark);
-  color: white;
-}
-.demo-rsvp-options .icon {
-  width: 15px;
-  height: 15px;
-}
-.demo-disclaimer {
-  font-size: 8px;
-  letter-spacing: 1px;
-  margin-top: 16px;
-  opacity: 0.65;
-}
-.demo-ending {
-  min-height: 520px;
-  background: var(--demo-dark);
-  color: #fffdf6;
-}
-.demo-ending > span {
-  font-size: 36px;
-  color: var(--demo-soft);
-}
-.demo-ending h3 {
-  font-style: italic;
-  font-size: 55px;
-}
-.demo-ending > p {
-  font: italic 400 20px/1.5 var(--serif);
-  margin-bottom: 30px;
-}
-.demo-start-button {
-  background: var(--demo-soft);
-  color: var(--demo-dark);
-  gap: 20px;
-}
-.demo-ending small {
-  margin-top: 25px;
-  font-size: 8px;
-  opacity: 0.7;
-  letter-spacing: 0.5px;
-}
-.demo-birthday .demo-cover .concept {
-  transform: rotate(-2deg);
-}
-.demo-fifteen .demo-cover:before,
-.demo-fifteen .demo-cover:after {
-  border-radius: 45% 45% 0 0;
-}
-.demo-birthday .demo-quote blockquote {
-  font-family: "Manrope Variable", sans-serif;
-  font-style: normal;
-  font-weight: 700;
-  text-transform: uppercase;
-  font-size: 34px;
-  letter-spacing: -1px;
-}
-@media (max-width: 650px) {
-  .demo-modal {
-    width: 100%;
-    max-width: none;
-    max-height: 100dvh;
-    height: 100dvh;
-    border-radius: 0;
-    border: 0;
-  }
-  .demo-modal .modal-close {
-    top: 12px;
-    right: 12px;
-  }
-  .demo-cover {
-    min-height: 88dvh;
-    padding: 70px 18px 25px;
-  }
-  .demo-cover .concept {
-    width: min(310px, 87%);
-  }
-  .demo-panel {
-    min-height: 380px;
-    padding: 60px 24px;
-  }
-  .demo-panel h3 {
-    font-size: 38px;
-  }
-  .demo-welcome > p,
-  .demo-gift p {
-    font-size: 24px;
-  }
-  .demo-quote blockquote {
-    font-size: 32px;
-  }
-  .demo-countdown strong {
-    font-size: 27px;
-  }
-  .demo-countdown small {
-    font-size: 6px;
-    letter-spacing: 1px;
-  }
-  .demo-timeline > div {
-    grid-template-columns: 35px 85px 1fr;
-    gap: 8px;
-  }
-  .demo-timeline strong {
-    font-size: 18px;
-  }
-  .demo-timeline time {
-    font-size: 9px;
-  }
-  .demo-palette i {
-    width: 48px;
-    height: 48px;
-  }
-  .demo-rsvp-options {
-    flex-direction: column;
-  }
-  .demo-ending h3 {
-    font-size: 45px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -3319,8 +2130,7 @@ details[open] > summary .icon {
 }
 .plan-card li,
 .plan-details p,
-.faq-list summary,
-.portfolio-note {
+.faq-list summary {
   font-size: 12px;
 }
 .desktop-nav a,

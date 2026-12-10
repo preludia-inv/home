@@ -8,57 +8,19 @@ export const events = [
   "Otros eventos",
 ];
 
-export const portfolio = [
-  {
-    id: "wedding",
-    type: "Bodas",
-    title: "Un sí, mil comienzos.",
-    style: "Natural · Romántico · Atemporal",
-    names: "Lucía & Martín",
-    subtitle: "NOS VAMOS A CASAR",
-    date: "18 · OCTUBRE · 2027",
-    description:
-      "Tonos oliva, fotografía protagonista y detalles botánicos para una celebración al aire libre.",
-  },
-  {
-    id: "fifteen",
-    type: "15 años",
-    title: "Una noche para brillar.",
-    style: "Celestial · Delicado · Mágico",
-    names: "Valentina",
-    subtitle: "MIS QUINCE AÑOS",
-    date: "21 · NOVIEMBRE · 2027",
-    description:
-      "Un universo en tonos lavanda, destellos sutiles y una entrada llena de personalidad.",
-  },
-  {
-    id: "birthday",
-    type: "Cumpleaños",
-    title: "Que empiece lo bueno.",
-    style: "Editorial · Vibrante · Divertido",
-    names: "LOS 30 DE MATEO",
-    subtitle: "BUENA MÚSICA. MEJOR COMPAÑÍA.",
-    date: "12 · DICIEMBRE · 2027",
-    description:
-      "Tipografía con carácter, colores cálidos y una composición gráfica para celebrar a tu manera.",
-  },
-] as const;
-export type PortfolioItem = (typeof portfolio)[number];
-
 export const essentialFeatures = [
   "Diseño personalizado para tu celebración",
   "Fotografías, música y cuenta regresiva",
   "Ubicación, mapas y detalles del evento",
-  "Confirmación de asistencia por tus invitados",
+  "Confirmación de asistencia por WhatsApp al anfitrión",
   "Animaciones elegantes y diseño para móvil",
   "Hasta 2 rondas de ajustes",
 ];
 export const premiumFeatures = [
   "Todo lo incluido en el plan Esencial",
-  "Animaciones especiales y mayor libertad creativa",
-  "Invitados privados y cupos por persona o familia",
-  "Enlaces y saludos personalizados + QR",
-  "Panel de anfitriones y estadísticas",
+  "Dirección visual y narrativa a medida",
+  "Una interacción especial acordada contigo",
+  "Código QR para compartir el enlace general",
   "Hasta 3 rondas de ajustes",
 ];
 
@@ -86,7 +48,7 @@ export const faqs = [
   {
     question: "¿Cómo funciona la confirmación de asistencia?",
     answer:
-      "En Esencial, tus invitados pueden responder “Asistiré” o “No podré asistir”, indicar el número de asistentes y dejar un comentario. El anfitrión recibe la respuesta por correo. Premium añade lista privada, cupos, enlaces personalizados y un panel con confirmados, pendientes y personas que no asistirán.",
+      "En ambos planes, el invitado puede abrir WhatsApp con un mensaje para avisar al anfitrión si asistirá. El panel privado, los cupos y los enlaces individuales están en desarrollo.",
   },
   {
     question: "¿Cuánto tarda y por cuánto tiempo estará disponible?",

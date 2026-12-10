@@ -2,7 +2,7 @@
 
 **Todo gran momento tiene un comienzo.** Invitaciones web personalizadas para bodas, 15 años, aniversarios, cumpleaños, grados, baby showers y otros eventos.
 
-Este repositorio es exclusivamente el **Home oficial y punto central de Preludia**. Presenta el servicio, tres invitaciones demostrativas completas, planes y un formulario que prepara un brief en WhatsApp. Las demos son ejemplos ficticios integrados en el portafolio; no son invitaciones de clientes. El Home no genera plantillas ni guarda solicitudes.
+Este repositorio es el **Home oficial de Preludia**, enfocado en bodas y quince años. El portafolio reúne 20 experiencias ficticias con arte, historias e interacciones propias. WhatsApp es el contacto inicial y el formulario detallado es opcional.
 
 ## Arquitectura
 
@@ -29,7 +29,7 @@ public/                 Fotografía, favicon y tarjeta social
 .github/workflows/      Validación y GitHub Pages
 ```
 
-Una página con anclas: `#inicio`, `#esencia`, `#inspiracion`, `#como-funciona`, `#planes`, `#solicitud`, `#preguntas`. No hay rutas de invitaciones ni rutas SPA. Recargar un enlace como `/home/#planes` funciona en Pages.
+Una página con anclas, incluidos enlaces compartibles de demos como `/home/#demo-jardin`. Las demostraciones funcionan con estado temporal en el navegador. El RSVP de demo se reinicia al cerrar y los mapas abren lugares de referencia.
 
 ## Desarrollo y validación
 
@@ -72,8 +72,8 @@ Fotografías y música se coordinan después por WhatsApp. Evitamos subir archiv
 
 ## Planes y futuras invitaciones
 
-- **Esencial — $99.000 COP:** diseño personalizado, fotos/música, cuenta regresiva, mapas, itinerario/dress code/regalos y secciones necesarias, animaciones elegantes, RSVP sí/no con asistentes y correo al anfitrión; hasta **2 rondas** de cambios agrupados.
-- **Premium — $199.000 COP:** todo Esencial, animaciones especiales, mayor libertad creativa, invitados privados, cupos, enlaces/saludos, QR, panel, estados y estadísticas; hasta **3 rondas**.
+- **Esencial — $99.000 COP:** diseño personalizado, enlace general, fotos/música, cuenta regresiva, mapas, detalles del evento, animaciones suaves y confirmación por WhatsApp al anfitrión. Hasta **2 rondas** de cambios agrupados.
+- **Premium — $199.000 COP:** todo Esencial, dirección visual y narrativa a medida, una interacción especial acordada y QR del enlace general. Hasta **3 rondas**. Panel, cupos y enlaces individuales están en desarrollo y quedan fuera del precio actual.
 
 Estos son los planes del servicio; **RSVP y backend Premium no están implementados en este Home**. Disponibilidad, entrega, publicación y alcance se acuerdan con el cliente antes de confirmar el pedido. El enlace “Acceso anfitriones” muestra honestamente el estado próximo; puede apuntar luego a un portal externo con la variable indicada.
 

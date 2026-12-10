@@ -9,6 +9,7 @@ test("without JavaScript the brief cannot leak through native form submission", 
   const page = await context.newPage();
   await page.goto(baseURL!);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.getByText("Ya tengo los detalles de mi evento").click();
   await expect(page.getByLabel("Nombres protagonistas")).toBeDisabled();
   await expect(
     page.getByRole("button", {
@@ -48,7 +49,7 @@ test("static HTML, metadata and assets work at the configured base path", async 
   expect(html).toContain(`src="${prefix}assets/`);
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Todo gran momento",
+    "bodas y quince años",
   );
   await expect(page.locator("html")).toHaveAttribute("lang", "es-CO");
   await page.evaluate(() => document.fonts.ready);
@@ -97,7 +98,16 @@ test("no horizontal overflow, readable form and responsive navigation", async ({
     await expect(page).toHaveURL(/#planes$/);
   }
   await page.getByRole("link", { name: "Elegir Premium", exact: true }).click();
+  await page.getByText("Ya tengo los detalles de mi evento").click();
   await expect(page.getByLabel("Tu plan")).toHaveValue("Premium");
+  const contact = new URL(
+    (await page
+      .locator("#solicitud")
+      .getByRole("link", { name: "Consultar por WhatsApp" })
+      .getAttribute("href"))!,
+  );
+  expect(contact.origin).toBe("https://wa.me");
+  expect(contact.searchParams.get("text")).toContain("plan Premium");
   await expect(page).toHaveURL(/#solicitud$/);
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -119,21 +129,30 @@ test("complete portfolio demos, accessible dialog focus and grouped plan details
   page,
 }) => {
   await page.goto("./");
+  await expect(page.getByRole("link", { name: /^Abrir demo:/ })).toHaveCount(
+    10,
+  );
   await page.getByRole("button", { name: "15 años", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: /^Ver concepto de/ }),
-  ).toHaveCount(1);
-  const trigger = page.getByRole("button", {
-    name: "Ver concepto de 15 años",
+  await expect(page.getByRole("link", { name: /^Abrir demo:/ })).toHaveCount(
+    10,
+  );
+  const trigger = page.getByRole("link", {
+    name: "Abrir demo: Órbita de Valentina",
     exact: true,
   });
   await trigger.click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(page.getByRole("dialog")).toContainText("184");
-  await expect(page.getByRole("dialog")).toContainText("Itinerario");
-  await expect(page.getByRole("dialog")).toContainText("CÓDIGO DE VESTUARIO");
-  await expect(page.getByRole("dialog")).toContainText("¿Nos acompañas?");
-  await expect(page.getByRole("dialog")).toContainText("No envía respuestas");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/#demo-orbita$/);
+  await dialog.getByRole("button", { name: "Sirio", exact: true }).click();
+  await expect(dialog).toContainText("empieza mi vals");
+  await expect(
+    dialog.getByRole("link", { name: "Ver ubicación de ejemplo" }),
+  ).toHaveAttribute("href", /google\.com\/maps/);
+  await dialog.getByRole("button", { name: "No podré asistir" }).click();
+  await expect(dialog.getByRole("status")).toHaveText(
+    "Ejemplo de respuesta: no asistiré.",
+  );
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(trigger).toBeFocused();
@@ -142,7 +161,7 @@ test("complete portfolio demos, accessible dialog focus and grouped plan details
     .first()
     .click();
   await expect(
-    page.getByText(/RSVP con “Asistiré” y “No podré asistir”/),
+    page.getByText(/confirmación abre un mensaje de WhatsApp/),
   ).toBeVisible();
   await page
     .getByText("¿Qué es una ronda de ajustes?", { exact: true })
@@ -162,6 +181,7 @@ test("validates brief and prepares WhatsApp without claiming delivery", async ({
     };
   });
   await page.goto("./");
+  await page.getByText("Ya tengo los detalles de mi evento").click();
   await page
     .getByRole("button", {
       name: "Preparar solicitud por WhatsApp",
@@ -210,6 +230,68 @@ test("validates brief and prepares WhatsApp without claiming delivery", async ({
   await expect(page.getByLabel("Nombres protagonistas")).toHaveValue(
     "Laura & Andrés",
   );
+});
+
+test("all twenty catalog links open the correct demo from a fresh URL", async ({
+  page,
+}, info) => {
+  test.skip(
+    !["pages-390", "pages-1440"].includes(info.project.name),
+    "The full catalog is covered at phone and desktop sizes.",
+  );
+  await page.goto("./");
+  const links = page.getByRole("link", { name: /^Abrir demo:/ });
+  const wedding = await links.evaluateAll((items) =>
+    items.map((item) => [
+      item.getAttribute("href"),
+      item.getAttribute("aria-label"),
+    ]),
+  );
+  await page.getByRole("button", { name: "15 años", exact: true }).click();
+  const fifteen = await links.evaluateAll((items) =>
+    items.map((item) => [
+      item.getAttribute("href"),
+      item.getAttribute("aria-label"),
+    ]),
+  );
+  const all = [...wedding, ...fifteen];
+  expect(new Set(all.map(([href]) => href)).size).toBe(20);
+  for (const [href, label] of all) {
+    await page.goto(`./${href}`);
+    const dialog = page.getByRole("dialog", {
+      name: label!.replace("Abrir demo:", "Invitación demo:"),
+    });
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.getByRole("heading", { name: "Itinerario" }),
+    ).toBeVisible();
+    expect(
+      await dialog.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth,
+      ),
+      `The demo ${href} fits the viewport`,
+    ).toBe(true);
+  }
+});
+
+test("the arcade, comic and cake respond to guest input", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "pages-390", "Tested at phone width.");
+  await page.goto("./#demo-arcade");
+  const dialog = page.getByRole("dialog");
+  for (const name of ["▲ Arriba", "◆ Centro", "● Abajo"]) {
+    await dialog.getByRole("button", { name }).click();
+  }
+  await expect(dialog.getByText("¡Nivel quince desbloqueado!")).toBeVisible();
+  await page.goto("./#demo-manga");
+  await dialog.getByRole("button", { name: "Viñeta 2" }).click();
+  await expect(dialog.getByText(/La heroína la vence/)).toBeVisible();
+  await page.goto("./#demo-glaseado");
+  for (const layer of ["bizcocho", "relleno", "glaseado"]) {
+    await dialog.getByRole("button", { name: `Añadir ${layer}` }).click();
+  }
+  await expect(dialog.getByText("¡La torta está lista!")).toBeVisible();
 });
 
 test("future portal and privacy are honest and keyboard accessible", async ({
