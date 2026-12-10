@@ -26,10 +26,11 @@ export const premiumFeatures = [
   "Hasta 3 rondas de ajustes",
 ];
 
-export const premiumPlannedFeatures = [
+export const premiumPortalFeatures = [
   "Pase privado por familia con cupos y mesa asignada",
   "Panel para consultar confirmaciones y pendientes",
   "Control de ingreso para el día del evento",
+  "Álbum privado con fotos enviadas por tus invitados",
 ];
 
 export const faqs = [
@@ -56,12 +57,12 @@ export const faqs = [
   {
     question: "¿Cómo funciona la confirmación de asistencia?",
     answer:
-      "En ambos planes, el invitado puede abrir WhatsApp con un mensaje para avisar al anfitrión si asistirá.",
+      "Esencial prepara un mensaje de WhatsApp para el anfitrión. En eventos Premium con el portal activado, cada familia responde desde su pase privado.",
   },
   {
-    question: "¿El pase familiar y el panel se pueden contratar hoy?",
+    question: "¿Cómo se activa el portal Premium?",
     answer:
-      "Son funciones previstas para Premium. Puedes ensayarlas con datos ficticios en el portafolio. El Premium que se contrata hoy incluye la experiencia creativa y la confirmación por WhatsApp.",
+      "Consulta la disponibilidad para tu fecha antes de contratar. Si se activa el portal, el anfitrión reparte los pases privados, consulta las respuestas y decide qué fotos se comparten con los invitados. Puedes ensayar el pase y el panel con datos ficticios en el portafolio.",
   },
   {
     question: "¿Cuánto tarda y por cuánto tiempo estará disponible?",

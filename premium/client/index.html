@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f8f4eb" />
+    <title>Preludia · Acceso privado</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="portal-header">
+      <span class="wordmark">Preludia<span aria-hidden="true">✦</span></span>
+      <span class="portal-label">Acceso privado</span>
+      <button class="quiet-button" id="logout" type="button" hidden>
+        Cerrar sesión
+      </button>
+    </header>
+    <main id="contenido" tabindex="-1"></main>
+    <p class="sr-only" id="notice" role="status"></p>
+    <noscript
+      ><p class="fallback">
+        Activa JavaScript para abrir el acceso privado de tu evento.
+      </p></noscript
+    >
+    <script type="module" src="./src.ts"></script>
+  </body>
+</html>

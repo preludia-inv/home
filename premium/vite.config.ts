@@ -1,0 +1,6 @@
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  envPrefix: "PRELUDIA_PORTAL_PUBLIC_",
+  build: { target: "es2022", sourcemap: false },
+});

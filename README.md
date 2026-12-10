@@ -19,7 +19,7 @@ React 19 + TypeScript + Vite. HTML prerenderizado en build para SEO y carga inic
 ```text
 src/App.tsx             Secciones de la landing
 src/components/         Formulario, demos completas, diálogo accesible e iconos
-src/config.ts           WhatsApp, portal futuro y helper de assets
+src/config.ts           WhatsApp, enlace al portal y helper de assets
 src/pricing.ts          Precios para los planes, el formulario y los metadatos
 src/data.ts             Planes, eventos, FAQ y conceptos
 src/lib/request.ts      Contrato del brief y mensaje de WhatsApp
@@ -28,6 +28,7 @@ scripts/                Prerender y servidores aislados de pruebas
 tests/                  Unitarias y navegador
 public/                 Fotografía, favicon y tarjeta social
 .github/workflows/      Validación y GitHub Pages
+premium/                Portal de eventos desplegado aparte en Cloudflare
 ```
 
 El Home usa anclas. Cada demo también tiene una página estática, por ejemplo `/home/demos/orbita/`, con metadatos y portada propios para compartir. Los enlaces anteriores como `/home/#demo-jardin` siguen abriendo la vista de portafolio. Cada recorrido conserva su navegación y ofrece un acceso directo a fecha, mapa, calendario, programa con horas y vista previa de confirmación por WhatsApp. Cuando hay varias sedes, la demo muestra el horario y acceso de cada una. Las respuestas de prueba quedan en pantalla y los mapas abren lugares de referencia.
@@ -65,7 +66,7 @@ Las pruebas de navegador compilan dos sitios aislados: raíz sin número y `/hom
 | `VITE_WHATSAPP_NUMBER`    | Número comercial internacional, solo dígitos: indicativo + número, sin `+`, espacios ni cero inicial. Obligatorio para recibir clientes. |
 | `VITE_BASE_PATH`          | `/` local o dominio propio; `/home/` en este repositorio de Pages.                                                                       |
 | `VITE_SITE_URL`           | URL HTTPS completa publicada, con subruta y `/` final. Canonical, Open Graph, robots y sitemap.                                          |
-| `VITE_PREMIUM_PORTAL_URL` | URL HTTPS del futuro panel autenticado; dejar vacía por ahora.                                                                           |
+| `VITE_PREMIUM_PORTAL_URL` | URL HTTPS pública del portal. Comparte los pases de cada evento por un canal privado.                                                   |
 
 `src/config.ts` lee estas variables una vez; no duplicar el número en componentes. Se integran durante el build: cualquier cambio requiere recompilar/desplegar. **Son públicas y no pueden contener secretos.**
 
@@ -78,11 +79,11 @@ Fotografías y música se coordinan después por WhatsApp. Evitamos subir archiv
 - **Esencial — $49.000 COP:** diseño personalizado, enlace general, fotos/música, cuenta regresiva, mapas, detalles del evento, animaciones suaves y confirmación por WhatsApp al anfitrión. Hasta **2 rondas** de cambios agrupados.
 - **Premium — $99.000 COP:** todo Esencial, dirección visual y narrativa a medida, una interacción especial acordada, portada para compartir, QR del enlace general e itinerario con mapas por sede cuando aplica. Hasta **3 rondas**.
 
-El pase privado con cupos y mesa, el panel y el control de ingreso son funciones previstas para Premium. El portafolio permite ensayarlas con familias ficticias y estado en memoria. La oferta actual usa confirmaciones por WhatsApp. Disponibilidad, entrega, publicación y alcance se acuerdan antes de confirmar el pedido. “Acceso anfitriones” puede apuntar a un futuro portal externo con la variable indicada.
+El piloto Premium añade pases familiares, cupos, mesas, panel, registro de ingreso y álbum moderado. Disponibilidad, plazo y alcance se acuerdan antes del pedido. El portafolio público conserva su simulación con datos ficticios. “Acceso anfitriones” enlaza el portal independiente cuando se configura su URL.
 
 El futuro `preludia-invitation-starter` reunirá utilidades en otro repositorio. Cada invitación tendrá libertad de estructura, layout, tipografía, animación y experiencia, sin renderer obligatorio.
 
-Arquitectura futura: RSVP Esencial desde cada invitación → función serverless → correo al anfitrión, sin lista de invitados obligatoria. Premium → backend común con `events`, `guests`, `rsvp_responses`, usuarios y pertenencia a evento. Autenticación real, autorización por evento y RLS si se elige Supabase; claves de servicio y correo solo en servidor. No integrar datos privados en builds estáticos. El Home podrá enlazar el portal o albergar su frontend general cuando exista el backend.
+El [manual de operación de Premium](docs/portal-premium.md) describe el backend, la activación, la atención el día del evento y la política de fotos. El operador crea un evento y entrega el acceso del anfitrión por un canal privado. Cada invitación personalizada puede enlazar al portal, y cada pase individual se distribuye directamente a su familia.
 
 ## GitHub Pages
 
@@ -102,7 +103,7 @@ El proyecto no requiere servicios de pago: dependencias libres, almacenamiento e
 
 **Revisar antes del lanzamiento comercial:** [las limitaciones de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) prohíben usarlo como hosting gratuito para operar un negocio online o sitios principalmente dirigidos a facilitar transacciones comerciales. Este Home promociona planes y capta solicitudes; la compatibilidad técnica con Pages no implica permiso de uso comercial. Evaluar esos términos antes de publicarlo para clientes. El mismo `dist/` puede publicarse en otro hosting estático compatible con uso comercial, sin cambiar la aplicación (ajustando base y URL).
 
-Límites publicados de Pages: sitio de hasta 1 GB, ancho de banda blando de 100 GB/mes y despliegues con límite de 10 minutos. Las políticas y cuotas pueden cambiar; consultar la documentación oficial. Backend Premium, envío de correo, almacenamiento de fotos y mayor tráfico serían los siguientes costos a evaluar; no se contratan ni se implementan aquí.
+Límites publicados de Pages: sitio de hasta 1 GB, ancho de banda blando de 100 GB/mes y despliegues con límite de 10 minutos. El portal privado usa Workers y D1 con cuotas gratuitas y límites propios. Consulta el manual antes de activar eventos reales.
 
 ## Antes de recibir clientes
 

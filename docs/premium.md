@@ -1,13 +1,13 @@
 # Preludia Premium a $99.000 COP
 
-Premium es una invitación web diseñada a partir de las fotos, la historia y el evento. El precio cubre una interacción principal acordada, una portada para compartir, un QR que abre el enlace general, itinerario con mapas por sede cuando aplica y hasta tres rondas de cambios agrupados. La confirmación se prepara para el WhatsApp del anfitrión. El alcance lo acuerda una persona antes de empezar.
+Premium es una invitación web diseñada a partir de las fotos, la historia y el evento. El precio cubre una interacción principal acordada, una portada para compartir, un QR que abre el enlace general, itinerario con mapas por sede cuando aplica y hasta tres rondas de cambios agrupados. El operador acuerda el alcance y la disponibilidad del portal piloto antes de empezar.
 
 ## Qué podemos entregar
 
 - Crear un recorrido propio a partir de una idea concreta. Por ejemplo una carta estelar, una taquilla, un herbario o una exposición de fotos.
 - Preparar las fotos que entrega el cliente, integrar música autorizada, diseñar la vista previa para WhatsApp y probar mapa, calendario, lectura y confirmación en móvil.
 - Automatizar comprobaciones y build con Codex. Una persona valida el brief, los nombres, la coherencia visual, las fechas y el mensaje de confirmación.
-- Cotizar aparte interacciones adicionales, edición extensa de fotos o vídeo, idiomas y un modo de recuerdo después de la fiesta. Pase familiar, mesas, panel y control de ingreso son funciones futuras de Premium. La demo las enseña con datos ficticios. Su lanzamiento requiere cuentas, almacenamiento privado y un costo operativo validado.
+- Cotizar aparte interacciones adicionales, edición extensa de fotos o vídeo, idiomas y un modo de recuerdo después de la fiesta. El [piloto del portal Premium](portal-premium.md) habilita pase familiar, mesas, panel, ingreso y álbum privado para eventos activados. La demo del portafolio usa datos ficticios.
 
 ## Capacidad para un ejecutante
 

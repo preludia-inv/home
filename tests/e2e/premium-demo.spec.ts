@@ -35,7 +35,7 @@ test("the sample family pass respects capacity and updates the host view only wh
     name: "Pase familiar y panel de anfitriones",
   });
   await expect(
-    preview.getByText(/Funciones previstas para Premium/),
+    preview.getByText(/Ensaya el portal de Premium con familias ficticias/),
   ).toBeVisible();
   await preview.getByLabel("Familia de ejemplo").selectOption("1");
   await expect(
@@ -77,10 +77,10 @@ test("the Premium plan links to the simulation and describes its availability", 
   test.skip(info.project.name !== "pages-390");
   await page.goto("./#planes");
   const planned = page.getByRole("complementary", {
-    name: "Funciones previstas para Premium",
+    name: "Portal privado de Premium",
   });
   await expect(
-    planned.getByText(/El plan actual usa confirmación por WhatsApp/),
+    planned.getByText(/Consulta la disponibilidad del piloto para tu fecha/),
   ).toBeVisible();
   await planned
     .getByRole("link", { name: "Probar pase familiar y panel" })

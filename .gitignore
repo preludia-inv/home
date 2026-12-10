@@ -10,3 +10,6 @@ test-results/
 .e2e-dist-*/
 .e2e-ssr-*/
 *.local
+premium/.wrangler/
+premium/wrangler.production.json
+.wrangler/

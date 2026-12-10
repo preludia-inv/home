@@ -5,7 +5,7 @@ import {
   events,
   faqs,
   premiumFeatures,
-  premiumPlannedFeatures,
+  premiumPortalFeatures,
 } from "./data";
 import { demos } from "./demos";
 import { planPrices } from "./pricing";
@@ -371,7 +371,8 @@ function App() {
                     experiencia con una interacción principal, como una
                     constelación para explorar o una galería por capítulos.
                     También cuidamos la portada que aparece al compartir el
-                    enlace. Los invitados confirman por WhatsApp.
+                    enlace. Si activamos el portal para tu evento, cada familia
+                    confirma desde su pase privado.
                   </p>
                   <a href={demoPagePath("orbita")}>
                     Ver Órbita de Valentina <Icon name="arrow" />
@@ -381,17 +382,18 @@ function App() {
             </div>
             <aside
               className="plan-roadmap"
-              aria-label="Funciones previstas para Premium"
+              aria-label="Portal privado de Premium"
             >
               <div>
-                <h3>Próximas funciones de Premium</h3>
+                <h3>Portal privado de Premium</h3>
                 <p>
-                  Ensaya el flujo con datos ficticios. El plan actual usa
-                  confirmación por WhatsApp.
+                  Consulta la disponibilidad del piloto para tu fecha. En el
+                  portafolio puedes ensayar el pase familiar y el panel con
+                  datos ficticios.
                 </p>
               </div>
               <ul>
-                {premiumPlannedFeatures.map((feature) => (
+                {premiumPortalFeatures.map((feature) => (
                   <li key={feature}>{feature}</li>
                 ))}
               </ul>
@@ -588,7 +590,7 @@ function App() {
           </h2>
           <p>
             {notice === "premium"
-              ? "El acceso al panel de anfitriones estará disponible próximamente. Si te interesa Premium, cuéntanos sobre tu celebración y revisamos contigo el alcance y la disponibilidad antes de confirmar el pedido."
+              ? "Para abrir el panel, usa el acceso privado que recibiste al activar tu evento. Si te interesa Premium, cuéntanos sobre tu celebración y revisamos disponibilidad."
               : notice === "privacy"
                 ? "Este sitio no almacena tu solicitud ni utiliza cookies de seguimiento. El formulario prepara un mensaje en tu navegador: solo se comparte cuando decides enviarlo en WhatsApp. Las fotografías se coordinan después por ese canal. WhatsApp y el proveedor de alojamiento aplican sus propias políticas de privacidad."
                 : "Estamos preparando nuestro canal de WhatsApp. Mientras tanto, puedes completar el formulario y copiar tu idea para conservarla. Ninguna solicitud se enviará hasta que el canal esté disponible."}

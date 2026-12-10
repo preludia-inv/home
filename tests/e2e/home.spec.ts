@@ -443,7 +443,7 @@ test("future portal and privacy are honest and keyboard accessible", async ({
   await page.goto("./");
   await page.getByRole("button", { name: "Acceso anfitriones" }).click();
   await expect(page.getByRole("dialog")).toContainText(
-    "disponible próximamente",
+    "usa el acceso privado que recibiste",
   );
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Privacidad", exact: true }).click();

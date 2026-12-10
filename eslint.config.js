@@ -7,6 +7,8 @@ export default tseslint.config(
   {
     ignores: [
       "dist/**",
+      "premium/client/dist/**",
+      "premium/.wrangler/**",
       ".prerender/**",
       ".e2e-dist-*/**",
       ".e2e-ssr-*/**",

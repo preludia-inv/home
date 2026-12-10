@@ -63,8 +63,8 @@ export function PremiumDemo({ demo }: DemoProps) {
             Pase familiar y panel de anfitriones
           </h3>
           <p>
-            Funciones previstas para Premium. Ensaya con familias ficticias. Las
-            respuestas solo existen mientras tienes abierta esta demo.
+            Ensaya el portal de Premium con familias ficticias. Las respuestas
+            solo existen mientras tienes abierta esta demo.
           </p>
         </header>
         <div
