@@ -981,7 +981,7 @@ async function compressPhoto(file: File) {
         canvas.toBlob(resolve, "image/webp", quality),
       );
       if (encoded?.type === "image/webp" && encoded.size <= maxUploadBytes)
-        return encoded;
+        return withoutColorProfile(encoded);
     }
     throw new Error(
       "No pudimos preparar esta foto para el álbum. Elige una imagen más pequeña.",
@@ -991,6 +991,36 @@ async function compressPhoto(file: File) {
     canvas.width = 0;
     canvas.height = 0;
   }
+}
+
+async function withoutColorProfile(image: Blob) {
+  const bytes = new Uint8Array(await image.arrayBuffer());
+  const view = new DataView(bytes.buffer);
+  const extended = view.byteLength >= 38 && view.getUint32(12) === 0x56503858;
+  if (!extended || (bytes[20] & 0x20) === 0) return image;
+
+  // A canvas uses sRGB here. Chromium may still append an ICCP chunk.
+  const header = bytes.slice(0, 12);
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  let size = header.length;
+  for (let offset = 12; offset + 8 <= bytes.length;) {
+    const type = view.getUint32(offset);
+    const length = view.getUint32(offset + 4, true);
+    const end = offset + 8 + length + (length % 2);
+    if (end > bytes.length) return image;
+    if (type !== 0x49434350) {
+      const chunk = bytes.slice(offset, end);
+      if (type === 0x56503858) chunk[8] &= ~0x20;
+      chunks.push(chunk);
+      size += chunk.length;
+    }
+    if (end === bytes.length) {
+      new DataView(header.buffer).setUint32(4, size - 8, true);
+      return new Blob([header, ...chunks], { type: image.type });
+    }
+    offset = end;
+  }
+  return image;
 }
 
 async function imageDimensions(file: File): Promise<[number, number] | null> {

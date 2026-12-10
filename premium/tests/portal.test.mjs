@@ -15,7 +15,7 @@ const token = () => randomBytes(32).toString("base64url");
 
 before(async () => {
   platform = await getPlatformProxy({
-    configPath: "premium/wrangler.jsonc",
+    configPath: "premium/wrangler.json",
     persist: false,
     remoteBindings: false,
     envFiles: [],

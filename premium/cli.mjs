@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 export const root = fileURLToPath(new URL("../", import.meta.url));
-export const localConfig = "premium/wrangler.jsonc";
+export const localConfig = "premium/wrangler.json";
 export const productionConfig = "premium/wrangler.production.json";
 export const database = "preludia-premium";
 

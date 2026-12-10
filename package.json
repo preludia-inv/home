@@ -15,8 +15,8 @@
     "build": "tsc --noEmit && vite build && vite build --ssr src/prerender.tsx --outDir .prerender && node scripts/prerender.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "premium:build": "vite build premium/client --config premium/vite.config.ts",
-    "premium:dev": "wrangler dev --config premium/wrangler.jsonc --ip 127.0.0.1 --port 8787",
-    "premium:db:local": "wrangler d1 migrations apply DB --local --config premium/wrangler.jsonc",
+    "premium:dev": "wrangler dev --config premium/wrangler.json --ip 127.0.0.1 --port 8787",
+    "premium:db:local": "wrangler d1 migrations apply DB --local --config premium/wrangler.json",
     "premium:event": "node premium/operator.mjs",
     "premium:deploy": "node premium/deploy.mjs",
     "premium:test": "node --test premium/tests/*.test.mjs"
