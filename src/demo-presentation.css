@@ -28,7 +28,8 @@
   border: 0;
   box-shadow: none;
 }
-.demo-modal .experience-top {
+.demo-modal .experience-top,
+.standalone-invitation .experience-top {
   position: sticky;
   top: 0;
   z-index: 12;
@@ -38,14 +39,40 @@
   background: #171611;
   color: #f9f3e7;
 }
+
+.standalone-invitation .experience-top {
+  padding-right: max(18px, env(safe-area-inset-right));
+}
+
+.standalone-invitation .demo-route h2 {
+  overflow-wrap: anywhere;
+}
+
+.cinema-story-frames {
+  display: grid;
+  gap: clamp(15px, 3vw, 36px);
+}
+.cinema-story-frames .cinema-story-still {
+  max-height: min(52svh, 490px);
+}
+.cinema-story-frames .cinema-story-still img {
+  object-position: center 38%;
+}
+.demo-route-arcade .arcade-window .quince-scene {
+  max-width: 530px;
+  margin: 1.5rem auto;
+}
 .experience-label {
   display: flex;
   align-items: baseline;
   gap: 12px;
 }
-.experience-label > span {
+.experience-label > span,
+.experience-label > a {
   font: 600 1.5rem/0.9 var(--serif);
   letter-spacing: -0.035em;
+  color: inherit;
+  text-decoration: none;
 }
 .experience-label small {
   color: #dfd2bd;
@@ -68,6 +95,13 @@
 .experience-tools > a:hover,
 .experience-tools > button:hover {
   color: #f5c38d;
+}
+.experience-tools .experience-audio {
+  display: inline-grid;
+  min-width: 40px;
+  justify-items: center;
+  font-size: 1.25rem;
+  line-height: 1;
 }
 .album-sr {
   position: absolute;
@@ -116,6 +150,7 @@
 }
 .album-choices {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 14px;
 }
@@ -139,6 +174,11 @@
   background: #fff4dc;
   color: #221d15;
   border-color: #fff4dc;
+}
+.standalone-disclosure {
+  color: #ded1ba;
+  font-size: 0.76rem;
+  margin: 0 auto 14px;
 }
 @keyframes album-fade {
   from {
@@ -195,11 +235,18 @@
   aspect-ratio: 1.12;
   border-radius: 9px;
 }
+.portfolio-highlight {
+  color: #435e42;
+  font-size: 0.7rem;
+  font-weight: 750;
+  margin-bottom: 0.3rem;
+  display: block;
+}
 @media (max-width: 550px) {
   .experience-tools {
     gap: 11px;
   }
-  .experience-tools > button > span {
+  .experience-tools > button:not(.experience-audio) > span {
     display: none;
   }
   .experience-tools > button {
@@ -211,6 +258,40 @@
   }
   .experience-label small {
     font-size: 0.61rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .demo-modal .experience-top {
+    padding-left: 11px;
+    padding-right: max(57px, calc(env(safe-area-inset-right) + 57px));
+  }
+  .experience-tools {
+    gap: 7px;
+  }
+  .standalone-invitation .experience-top {
+    gap: 5px;
+    padding-inline: max(9px, env(safe-area-inset-left))
+      max(9px, env(safe-area-inset-right));
+  }
+  .demo-modal .experience-label > span,
+  .standalone-invitation .experience-label small {
+    display: none;
+  }
+  .demo-modal .experience-label small {
+    font-size: 0.61rem;
+    line-height: 1.12;
+    max-width: 36px;
+  }
+  .experience-tools .experience-audio,
+  .experience-tools > button:not(.experience-audio) {
+    min-width: 34px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .demo-route-runway .runway-model .quince-portrait {
+    object-position: 50% 12%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

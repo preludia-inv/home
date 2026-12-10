@@ -6,17 +6,19 @@ export function WeddingPortrait({
   className = "",
   eager = false,
   detail = false,
+  suffix = "",
 }: {
   demo: Demo;
   className?: string;
   eager?: boolean;
   detail?: boolean;
+  suffix?: string;
 }) {
   return (
     <figure className={`wedding-portrait ${className}`}>
       <img
         src={asset(
-          `images/portraits/${demo.id}${detail ? "-detail" : ""}.webp`,
+          `images/portraits/${demo.id}${detail ? "-detail" : suffix}.webp`,
         )}
         alt={detail ? "" : `Retrato ficticio de ${demo.names}`}
         width={768}

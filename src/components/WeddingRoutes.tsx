@@ -45,7 +45,7 @@ export function Cinema({ demo }: DemoProps) {
         {scene === 0 && (
           <>
             <p className="cinema-logline">{demo.invitation}</p>
-            <Feature demo={demo} />
+            <CinemaStory demo={demo} />
             <button type="button" onClick={() => setScene(1)}>
               Ver la fecha del estreno →
             </button>
@@ -83,6 +83,21 @@ export function Cinema({ demo }: DemoProps) {
           </>
         )}
       </div>
+    </div>
+  );
+}
+
+function CinemaStory({ demo }: DemoProps) {
+  const [chapter, setChapter] = useState(0);
+  const shot = ["-story-1", "-story-2", ""][chapter];
+  return (
+    <div className="cinema-story-frames">
+      <WeddingPortrait
+        demo={demo}
+        suffix={shot}
+        className="cinema-story-still"
+      />
+      <Feature demo={demo} onProgress={setChapter} />
     </div>
   );
 }

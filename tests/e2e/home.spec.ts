@@ -165,10 +165,17 @@ test("complete portfolio demos, accessible dialog focus and grouped plan details
   await expect(
     dialog.getByRole("link", { name: "Ver ubicación de ejemplo" }),
   ).toHaveAttribute("href", /google\.com\/maps/);
-  await dialog.getByRole("button", { name: "No podré asistir" }).click();
+  await dialog
+    .getByRole("link", { name: "Confirmar asistencia" })
+    .last()
+    .click();
   await expect(
-    dialog.getByText("Ejemplo de respuesta: no asistiré.", { exact: true }),
-  ).toBeVisible();
+    dialog.getByRole("region", { name: "Prueba la confirmación" }),
+  ).toBeFocused();
+  await dialog.getByRole("radio", { name: "No asistiré" }).check();
+  await expect(dialog.getByLabel("Mensaje de ejemplo")).toContainText(
+    "No podré asistir",
+  );
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(trigger).toBeFocused();
@@ -274,7 +281,8 @@ test("all twenty catalog links open the correct demo from a fresh URL", async ({
   expect(new Set(all.map(([href]) => href)).size).toBe(20);
   const paths = new Set<string>();
   for (const [href, label] of all) {
-    await page.goto(`./${href}`);
+    const id = href!.split("/").filter(Boolean).at(-1);
+    await page.goto(`./#demo-${id}`);
     const dialog = page.getByRole("dialog", {
       name: label!.replace("Abrir demo:", "Invitación demo:"),
     });
@@ -380,12 +388,14 @@ test("every demo has a distinct local portrait and scene, and the album loads bo
   await page.goto("./");
   const cards = page.getByRole("link", { name: /^Abrir demo:/ });
   const ids = await cards.evaluateAll((els) =>
-    els.map((el) => el.getAttribute("href")!.slice(6)),
+    els.map((el) => el.getAttribute("href")!.split("/").filter(Boolean).at(-1)),
   );
   await page.getByRole("button", { name: "15 años", exact: true }).click();
   ids.push(
     ...(await cards.evaluateAll((els) =>
-      els.map((el) => el.getAttribute("href")!.slice(6)),
+      els.map((el) =>
+        el.getAttribute("href")!.split("/").filter(Boolean).at(-1),
+      ),
     )),
   );
   expect(ids).toHaveLength(20);

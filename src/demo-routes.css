@@ -571,29 +571,6 @@
   --route-ink: #faf0ff;
   --route-line: #c5a9e380;
 }
-.orbit-observatory {
-  padding: clamp(16px, 4vw, 36px);
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 10px;
-}
-.orbit-observatory header,
-.orbit-observatory > details,
-.orbit-observatory > .route-reply {
-  grid-column: 1/-1;
-}
-.orbit-telescope {
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid #b199d1;
-  border-radius: 6px 28px 6px 6px;
-}
-.orbit-sky {
-  min-width: 0;
-}
-.orbit-sky .route-feature {
-  border-radius: 45% 30% 24% 36%;
-}
 
 .demo-route-arcade {
   --route-paper: #1d1731;
@@ -890,7 +867,6 @@
   .map-logbook,
   .vinyl-liner,
   .chapel-bottom,
-  .orbit-observatory,
   .wing-layout,
   .tape-spread,
   .forest-explorer {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import { demoMapUrl } from "../demos";
 import type { Demo } from "../demos";
@@ -18,13 +18,22 @@ export function DateText({ demo }: DemoProps) {
   );
 }
 
+function subscribeToClock(update: () => void) {
+  const timer = window.setInterval(update, 1000);
+  return () => window.clearInterval(timer);
+}
+
+const getClockSeconds = () => Math.floor(Date.now() / 1000);
+const getServerClock = () => null;
+
 export function Countdown({ demo }: DemoProps) {
-  const [now, setNow] = useState(Date.now);
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-  const seconds = Math.max(0, Math.floor((Date.parse(demo.date) - now) / 1000));
+  const now = useSyncExternalStore(
+    subscribeToClock,
+    getClockSeconds,
+    getServerClock,
+  );
+  if (now === null) return null;
+  const seconds = Math.max(0, Math.floor(Date.parse(demo.date) / 1000) - now);
   if (!seconds) return <small>La fecha de esta demo ya pasó.</small>;
   return (
     <div className="route-clock" role="group" aria-label="Cuenta regresiva">
@@ -57,7 +66,10 @@ export function Place({
   );
 }
 
-export function Calendar({ demo }: DemoProps) {
+export function Calendar({
+  demo,
+  label = "Guardar fecha de ejemplo",
+}: DemoProps & { label?: string }) {
   function download() {
     const time = (millis: number) =>
       new Date(millis).toISOString().replace(/[-:]|\.\d{3}/g, "");
@@ -94,7 +106,7 @@ export function Calendar({ demo }: DemoProps) {
   }
   return (
     <button type="button" onClick={download}>
-      Guardar fecha de ejemplo
+      {label}
     </button>
   );
 }
@@ -200,7 +212,7 @@ export function Jump({ to, children }: { to: string; children: ReactNode }) {
       onClick={(event) => {
         event.preventDefault();
         const target = event.currentTarget
-          .closest(".demo-route")
+          .closest(".experience")
           ?.querySelector<HTMLElement>(`[id="${to}"]`);
         target?.focus({ preventScroll: true });
         target?.scrollIntoView({ block: "start" });

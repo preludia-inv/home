@@ -5,6 +5,7 @@ import type { DemoProps } from "./demo-parts";
 import "./garden-wedding.css";
 
 const leaves = ["romero", "olivo", "lavanda"] as const;
+const gardenPhotos = ["-story-1", "-story-2", "-detail"] as const;
 
 function Branch({ className = "" }: { className?: string }) {
   return (
@@ -85,10 +86,10 @@ export function Garden({ demo }: DemoProps) {
       <section className="garden-story" id="garden-story" tabIndex={-1}>
         <div className="garden-story-photo">
           <img
-            src={asset("images/portraits/jardin.webp")}
+            src={asset(`images/portraits/jardin${gardenPhotos[chapter]}.webp`)}
             alt=""
-            width="1200"
-            height="1600"
+            width="960"
+            height="641"
             loading="lazy"
           />
           <span aria-hidden="true">

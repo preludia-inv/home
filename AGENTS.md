@@ -11,7 +11,7 @@ Cada invitación debe vivir posteriormente en su propio repositorio.
 - Esencial: $49.000 COP, 2 rondas de ajustes. Premium: $99.000 COP, 3 rondas. Una ronda agrupa varios cambios.
 - Las funciones RSVP/Premium pertenecen al servicio futuro, no al Home. No agregar autenticación ficticia ni datos de clientes en el frontend.
 - El futuro `preludia-invitation-starter` será independiente y compartirá utilidades, sin imponer un renderer o diseño único.
-- Assets y fuentes locales; respetar `import.meta.env.BASE_URL`. Navegación mediante anclas, sin rutas SPA que produzcan 404 en Pages.
+- Assets y fuentes locales; respetar `import.meta.env.BASE_URL`. Navegación por anclas y páginas de demo prerenderizadas, sin fallback SPA.
 - Verificar `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`, `npm run build`. Las pruebas usan builds aislados en `/` y `/home/` y una configuración ficticia solo dentro del test.
 - Probar 320, 390, 768 y 1440 px, teclado, estados sin WhatsApp y recuperación de ventanas bloqueadas. Respetar movimiento reducido.
 - Deployment: `.github/workflows/deploy.yml`, GitHub Pages desde Actions, variables públicas en Settings. No publicar sin número comercial y revisión de los términos del hosting.

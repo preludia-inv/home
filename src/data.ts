@@ -20,6 +20,7 @@ export const premiumFeatures = [
   "Todo lo incluido en el plan Esencial",
   "Dirección visual y narrativa a medida",
   "Una interacción especial acordada contigo",
+  "Portada personalizada para compartir el enlace",
   "Código QR para compartir el enlace general",
   "Hasta 3 rondas de ajustes",
 ];

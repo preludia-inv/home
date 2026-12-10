@@ -5,12 +5,14 @@ import "./styles.css";
 import "./experiences.css";
 import "./demo-routes.css";
 import "./demo-presentation.css";
-import App from "./App";
+import App, { StandaloneInvitation } from "./App";
+import { demoIdFromPath } from "./lib/demo-pages";
 
 const root = document.getElementById("root")!;
+const demoId = demoIdFromPath(window.location.pathname);
 const app = (
   <StrictMode>
-    <App />
+    {demoId ? <StandaloneInvitation demoId={demoId} /> : <App />}
   </StrictMode>
 );
 if (root.querySelector("main")) hydrateRoot(root, app);

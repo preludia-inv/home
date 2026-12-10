@@ -3,6 +3,9 @@ import { demos } from "../demos";
 import type { Demo, DemoCategory } from "../demos";
 import { DemoArt } from "./DemoArt";
 import { Icon } from "./Icon";
+import { demoPagePath } from "../lib/demo-pages";
+
+const highlights = new Set(["jardin", "cine", "orbita", "arcade"]);
 
 export function Portfolio({ onOpen }: { onOpen: (demo: Demo) => void }) {
   const [category, setCategory] = useState<DemoCategory>("Bodas");
@@ -44,7 +47,7 @@ export function Portfolio({ onOpen }: { onOpen: (demo: Demo) => void }) {
           {shown.map((demo) => (
             <article key={demo.id} className="new-portfolio-tile">
               <a
-                href={`#demo-${demo.id}`}
+                href={demoPagePath(demo.id)}
                 onClick={(event) => {
                   if (
                     event.ctrlKey ||
@@ -61,6 +64,9 @@ export function Portfolio({ onOpen }: { onOpen: (demo: Demo) => void }) {
                 <DemoArt demo={demo} />
                 <div className="new-portfolio-caption">
                   <div>
+                    {highlights.has(demo.id) && (
+                      <span className="portfolio-highlight">Demo Premium</span>
+                    )}
                     <h3>{demo.title}</h3>
                     <p>{demo.concept}</p>
                   </div>

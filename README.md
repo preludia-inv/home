@@ -30,9 +30,9 @@ public/                 Fotografía, favicon y tarjeta social
 .github/workflows/      Validación y GitHub Pages
 ```
 
-Una página con anclas, incluidos enlaces compartibles de demos como `/home/#demo-jardin`. Los diez recorridos de boda están en `WeddingRoutes.tsx` y los diez de quince años en `QuinceRoutes.tsx`. Cada recorrido decide dónde ubicar la fecha, el mapa, el programa y la confirmación, e integra esas acciones con su propia navegación. El diálogo común aporta compartir y cerrar. Los componentes de fecha y respuesta son reutilizables. Las respuestas de prueba quedan en la pantalla y los mapas abren lugares de referencia.
+El Home usa anclas. Cada demo también tiene una página estática, por ejemplo `/home/demos/orbita/`, con metadatos y portada propios para compartir. Los enlaces anteriores como `/home/#demo-jardin` siguen abriendo la vista de portafolio. Cada recorrido conserva su navegación y ofrece un acceso directo a fecha, mapa, calendario, programa con horas y vista previa de confirmación por WhatsApp. Las respuestas de prueba quedan en pantalla y los mapas abren lugares de referencia.
 
-La [evaluación de regalos digitales](docs/regalos-digitales.md) recoge las referencias revisadas y una propuesta de validación comercial. La [dirección fotográfica de las demos](docs/fotografia-demos.md) identifica el origen y los encargos de las imágenes ficticias.
+La [dirección fotográfica de las demos](docs/fotografia-demos.md) identifica el origen de las imágenes ficticias. Las pistas instrumentales de Jardín, Cine, Órbita y Arcade son originales y se reproducen a petición. Los [escenarios de capacidad de Premium](docs/premium.md) documentan el alcance de la oferta y el tiempo que requiere cada pedido. La [evaluación de regalos digitales](docs/regalos-digitales.md) recoge esa línea de trabajo.
 
 ## Desarrollo y validación
 
@@ -76,7 +76,7 @@ Fotografías y música se coordinan después por WhatsApp. Evitamos subir archiv
 ## Planes y futuras invitaciones
 
 - **Esencial — $49.000 COP:** diseño personalizado, enlace general, fotos/música, cuenta regresiva, mapas, detalles del evento, animaciones suaves y confirmación por WhatsApp al anfitrión. Hasta **2 rondas** de cambios agrupados.
-- **Premium — $99.000 COP:** todo Esencial, dirección visual y narrativa a medida, una interacción especial acordada y QR del enlace general. Hasta **3 rondas**. Panel, cupos y enlaces individuales están en desarrollo y quedan fuera del precio actual.
+- **Premium — $99.000 COP:** todo Esencial, dirección visual y narrativa a medida, una interacción especial acordada, portada para compartir y QR del enlace general. Hasta **3 rondas**. Panel, cupos y enlaces individuales están en desarrollo y quedan fuera del precio actual.
 
 Estos son los planes del servicio; **RSVP y backend Premium no están implementados en este Home**. Disponibilidad, entrega, publicación y alcance se acuerdan con el cliente antes de confirmar el pedido. El enlace “Acceso anfitriones” muestra honestamente el estado próximo; puede apuntar luego a un portal externo con la variable indicada.
 
@@ -92,7 +92,7 @@ Arquitectura futura: RSVP Esencial desde cada invitación → función serverles
 4. El workflow deduce `/home/` y `https://preludia-inv.github.io/home/`. Para otro destino, definir `VITE_BASE_PATH` y `VITE_SITE_URL` juntas.
 5. Push a `main` o ejecutar **Validate and deploy Preludia**. Pull requests solo validan, nunca publican.
 
-El workflow ejecuta lint, TypeScript, tests unitarios, navegador, build y publicación de `dist/`. Para dominio propio, configurar el dominio en Pages, verificar DNS y usar base `/` + URL canónica real. Repositorios `usuario.github.io` también deben configurar explícitamente base `/` y URL raíz. No se necesita `404.html` de fallback porque toda la navegación es por anclas. Fuentes, imágenes, scripts, favicon y metadatos respetan la subruta.
+El workflow ejecuta lint, TypeScript, tests unitarios, navegador, build y publicación de `dist/`. Para dominio propio, configurar el dominio en Pages, verificar DNS y usar base `/` + URL canónica real. Repositorios `usuario.github.io` también deben configurar explícitamente base `/` y URL raíz. Las demos profundas tienen su propio `index.html` y no necesitan un fallback de rutas. Fuentes, imágenes, scripts, favicon y metadatos respetan la subruta.
 
 Referencia: [deploy estático de Vite](https://vite.dev/guide/static-deploy#github-pages).
 

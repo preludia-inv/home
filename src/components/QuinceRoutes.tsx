@@ -15,6 +15,8 @@ import {
 import type { DemoProps } from "./demo-parts";
 import "../quince-editorial.css";
 
+export { Orbit } from "./OrbitInvitation";
+
 function Portrait({ demo }: DemoProps) {
   return (
     <img
@@ -34,15 +36,17 @@ function Scene({
   alt,
   caption,
   className = "",
+  suffix = "-detail",
 }: DemoProps & {
   alt: string;
   caption: string;
   className?: string;
+  suffix?: string;
 }) {
   return (
     <figure className={`quince-scene ${className}`}>
       <img
-        src={asset(`images/portraits/${demo.id}-detail.webp`)}
+        src={asset(`images/portraits/${demo.id}${suffix}.webp`)}
         alt={alt}
         width="768"
         height="768"
@@ -51,62 +55,6 @@ function Scene({
       />
       <figcaption>{caption}</figcaption>
     </figure>
-  );
-}
-
-export function Orbit({ demo }: DemoProps) {
-  const [star, setStar] = useState(0);
-  return (
-    <div className="orbit-observatory">
-      <header className="orbit-cinematic">
-        <Portrait demo={demo} />
-        <span className="orbit-halo" aria-hidden="true" />
-        <div className="quince-hero-copy">
-          <p>Mis quince años</p>
-          <h2>{demo.title}</h2>
-          <DateText demo={demo} />
-          <Jump to="carta-astral">
-            Abrir carta astral <span aria-hidden="true">↓</span>
-          </Jump>
-        </div>
-      </header>
-      <div id="carta-astral" tabIndex={-1} className="orbit-sky">
-        <h3>El cielo de esa noche</h3>
-        <p>
-          {demo.invitation} Elige una estrella para descubrir la fecha, el vals
-          o el vestuario.
-        </p>
-        <Feature demo={demo} onProgress={setStar} />
-      </div>
-      <aside className="orbit-telescope" aria-live="polite">
-        <p>Coordenadas de {demo.moments[star][0]}</p>
-        {star === 0 && (
-          <>
-            <DateText demo={demo} />
-            <Countdown demo={demo} />
-            <Place demo={demo} />
-          </>
-        )}
-        {star === 1 && (
-          <>
-            <Scene
-              demo={demo}
-              alt="Mesa de celebración lavanda con decoración inspirada en el cielo"
-              caption="Una constelación en cada mesa."
-            />
-            <Agenda demo={demo} variant="cards" />
-          </>
-        )}
-        {star === 2 && <Attire demo={demo} />}
-      </aside>
-      <details>
-        <summary>Datos completos de la observación</summary>
-        <Ticket demo={demo} />
-        <Agenda demo={demo} />
-        <Attire demo={demo} />
-      </details>
-      <Reply title="¿Nos acompañas?" />
-    </div>
   );
 }
 
@@ -122,10 +70,12 @@ export function Arcade({ demo }: DemoProps) {
         <div className="quince-hero-copy">
           <p>Personaje principal · {demo.names}</p>
           <h2>{demo.title}</h2>
+          <DateText demo={demo} />
           <span>Nivel {unlocked.length} / 3</span>
           <Jump to="consola">
             Jugar <span aria-hidden="true">↓</span>
           </Jump>
+          <Jump to={`datos-${demo.id}`}>Ver fecha y lugar</Jump>
         </div>
       </header>
       <div id="consola" tabIndex={-1} className="arcade-window">
@@ -163,9 +113,17 @@ export function Arcade({ demo }: DemoProps) {
             }
           />
           {unlocked.length === 3 && (
-            <button type="button" onClick={() => setScreen("score")}>
-              Abrir pase desbloqueado →
-            </button>
+            <>
+              <Scene
+                demo={demo}
+                suffix="-story-1"
+                alt="Isabela juega en una máquina arcade"
+                caption="Primera partida completada."
+              />
+              <button type="button" onClick={() => setScreen("score")}>
+                Abrir pase desbloqueado →
+              </button>
+            </>
           )}
         </div>
         {screen === "lobby" && (
@@ -185,6 +143,12 @@ export function Arcade({ demo }: DemoProps) {
         {screen === "score" && (
           <>
             <p>Progreso de esta partida: {unlocked.length}/3.</p>
+            <Scene
+              demo={demo}
+              suffix="-story-2"
+              alt="Isabela bajo las luces de la pista de baile"
+              caption="Nos vemos en la pista."
+            />
             <Reply
               title="Registra tu pase de jugador"
               yes="Me uno a la partida"
@@ -209,6 +173,7 @@ export function Runway({ demo }: DemoProps) {
         <div className="runway-index">
           <p>Invitación de quince años</p>
           <h2>{demo.title}</h2>
+          <DateText demo={demo} />
           <nav aria-label="Índice de la revista">
             <Jump to="looks">Pasarela ↘</Jump>
             <Jump to="backstage">Backstage ↘</Jump>

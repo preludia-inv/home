@@ -12,6 +12,7 @@ import { Icon } from "./components/Icon";
 import { Modal } from "./components/Modal";
 import { RequestForm } from "./components/RequestForm";
 import { InvitationDemo } from "./components/InvitationDemo";
+import { demoPagePath } from "./lib/demo-pages";
 
 function WhatsAppLink({
   className = "",
@@ -360,11 +361,15 @@ function App() {
                     Ver todo lo que incluye <Icon name="plus" />
                   </summary>
                   <p>
-                    Acordamos una interacción principal, como una entrada
-                    animada, un recorrido por capítulos o una galería especial.
-                    El panel privado, los cupos y los enlaces individuales están
-                    en desarrollo y quedan fuera del precio actual.
+                    A partir de tus fotos y tu historia diseñamos una
+                    experiencia con una interacción principal, como una
+                    constelación para explorar o una galería por capítulos.
+                    También cuidamos la portada que aparece al compartir el
+                    enlace. Los invitados confirman por WhatsApp.
                   </p>
+                  <a href={demoPagePath("orbita")}>
+                    Ver Órbita de Valentina <Icon name="arrow" />
+                  </a>
                 </details>
               </article>
             </div>
@@ -571,6 +576,18 @@ function App() {
         </Modal>
       )}
     </>
+  );
+}
+
+export function StandaloneInvitation({ demoId }: { demoId: string }) {
+  const demo = demos.find(({ id }) => id === demoId);
+
+  if (!demo) return <App />;
+
+  return (
+    <main className="standalone-invitation" aria-label={demo.title}>
+      <InvitationDemo demo={demo} standalone />
+    </main>
   );
 }
 
