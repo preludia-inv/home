@@ -10,16 +10,14 @@ export function DemoArt({
 }) {
   return (
     <div className={`demo-art art-${demo.id}`} aria-hidden="true">
-      {demo.id === "jardin" && (
-        <img
-          src={asset("images/wedding.webp")}
-          width="640"
-          height="800"
-          alt=""
-          loading={eager ? "eager" : "lazy"}
-          fetchPriority={eager ? "high" : "auto"}
-        />
-      )}
+      <img
+        src={asset(`images/portraits/${demo.id}-thumb.webp`)}
+        width="480"
+        height="320"
+        alt=""
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : "auto"}
+      />
       <div className="art-shape">
         <i />
         <i />

@@ -14,7 +14,7 @@ Home estático → formulario / WhatsApp → brief → trabajo creativo interno
                                        invitación personalizada
 ```
 
-React 19 + TypeScript + Vite. HTML prerenderizado en build para SEO y carga inicial; React añade formulario, filtros y diálogos. CSS propio, fuentes WOFF2 locales, una fotografía WebP y conceptos gráficos realizados con CSS. Sin librerías de animación, servidor permanente, analytics ni cookies de seguimiento.
+React 19 + TypeScript + Vite. HTML prerenderizado en build para SEO y carga inicial; React añade formulario, filtros y diálogos. CSS propio, fuentes WOFF2 y fotografías WebP locales generadas para el portafolio. Sin librerías de animación, servidor permanente, analytics ni cookies de seguimiento.
 
 ```text
 src/App.tsx             Secciones de la landing
@@ -31,7 +31,7 @@ public/                 Fotografía, favicon y tarjeta social
 
 Una página con anclas, incluidos enlaces compartibles de demos como `/home/#demo-jardin`. Los diez recorridos de boda están en `WeddingRoutes.tsx` y los diez de quince años en `QuinceRoutes.tsx`. Cada recorrido decide dónde ubicar la fecha, el mapa, el programa y la confirmación, e integra esas acciones con su propia navegación. El diálogo común aporta compartir y cerrar. Los componentes de fecha y respuesta son reutilizables. Las respuestas de prueba quedan en la pantalla y los mapas abren lugares de referencia.
 
-La [evaluación de regalos digitales](docs/regalos-digitales.md) recoge las referencias revisadas y una propuesta de validación comercial.
+La [evaluación de regalos digitales](docs/regalos-digitales.md) recoge las referencias revisadas y una propuesta de validación comercial. La [dirección fotográfica de las demos](docs/fotografia-demos.md) identifica el origen y los encargos de las imágenes ficticias.
 
 ## Desarrollo y validación
 

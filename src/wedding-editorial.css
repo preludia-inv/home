@@ -1,0 +1,805 @@
+/* Nine wedding art directions. The garden has its own stylesheet. */
+.wedding-portrait {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--route-paper) 92%, var(--route-ink));
+}
+.wedding-portrait img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center 39%;
+}
+.demo-route
+  :is(
+    .cinema-opening,
+    .tide-postcard,
+    .mail-stationery,
+    .mountain-opening,
+    .vinyl-sleeve,
+    .newspaper-lead,
+    .dinner-portrait-wrap,
+    .fold-photograph,
+    .glass-opening
+  ) {
+  animation: wedding-enter 850ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.demo-route
+  :is(
+    .cinema-opening-copy,
+    .tide-front,
+    .mail-address,
+    .mountain-opening-copy,
+    .vinyl-sleeve-copy,
+    .dinner-title,
+    .glass-opening-copy
+  )
+  > span:first-child {
+  display: block;
+  margin-bottom: 12px;
+  font:
+    700 0.66rem/1.4 "Manrope Variable",
+    sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.demo-route
+  :is(
+    .cinema-opening,
+    .tide-postcard,
+    .mail-stationery,
+    .mountain-opening,
+    .vinyl-sleeve,
+    .dinner-portrait-wrap,
+    .glass-opening
+  )
+  h2 {
+  margin: 0 0 14px;
+}
+@keyframes wedding-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cinema: film still, left-justified billing and a continuous program bar. */
+.demo-route-cine {
+  --route-paper: #171418;
+  --route-ink: #ffeddd;
+}
+.cinema-house {
+  max-width: 1380px;
+  margin-inline: auto;
+  padding: 0 0 36px;
+}
+.cinema-opening {
+  display: grid;
+  grid-template-areas: "frame";
+  isolation: isolate;
+  min-height: clamp(420px, 72svh, 770px);
+  overflow: hidden;
+}
+.cinema-opening > * {
+  grid-area: frame;
+}
+.cinema-opening .wedding-portrait {
+  position: relative;
+}
+.cinema-opening .wedding-portrait img {
+  position: absolute;
+  inset: 0;
+  object-position: center 35%;
+  animation: cinema-focus 2.8s cubic-bezier(0.18, 0.75, 0.25, 1) both;
+}
+@keyframes cinema-focus {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.cinema-opening::after {
+  content: "";
+  grid-area: frame;
+  background:
+    linear-gradient(0deg, #171418 0%, #1714189c 23%, transparent 73%),
+    linear-gradient(90deg, #171418b0, transparent 75%);
+  z-index: 0;
+}
+.cinema-opening-copy {
+  z-index: 1;
+  align-self: end;
+  padding: 28px clamp(24px, 6vw, 100px) clamp(34px, 6vw, 90px);
+}
+.cinema-opening-copy h2 {
+  max-width: 13ch;
+  font-size: clamp(2.9rem, 9.6vw, 9.5rem);
+  line-height: 0.86;
+}
+.cinema-opening-copy span {
+  color: #f2aa94;
+}
+.cinema-opening-copy time {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(0.82rem, 2.2vw, 1.25rem);
+}
+.cinema-marquee,
+.cinema-screen {
+  margin-inline: clamp(20px, 6vw, 100px);
+}
+.cinema-marquee {
+  border-block: 1px solid #e88a757a;
+  position: sticky;
+  top: 0;
+  background: #171418f5;
+  z-index: 4;
+  padding-block: 10px;
+}
+.cinema-marquee button {
+  border-color: #e88a7566;
+  min-width: min(28%, 115px);
+}
+.cinema-screen {
+  padding-top: 28px;
+  animation: wedding-enter 0.38s ease both;
+}
+.cinema-logline {
+  max-width: 44ch;
+  font: 400 clamp(1.5rem, 4vw, 2.4rem)/1.15 var(--serif);
+}
+.cinema-screen .film-screen {
+  background: linear-gradient(150deg, #282331, #141217 70%);
+  min-height: 200px;
+}
+.cinema-venue-still {
+  aspect-ratio: 2.15;
+  margin-bottom: 20px;
+  border-inline: 6px dashed #f0aa96;
+}
+.cinema-venue-still img {
+  object-position: center 49%;
+}
+
+/* Coast: a physical postcard with ink colored by the hour. */
+.demo-route-marea {
+  --route-paper: #fff1e0;
+  --route-ink: #25454f;
+}
+.tide-board {
+  max-width: 1380px;
+  margin: auto;
+}
+.tide-postcard {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.15fr);
+  align-items: center;
+  padding: clamp(24px, 6vw, 94px) clamp(18px, 5vw, 85px);
+  background: radial-gradient(at 17% 24%, #fcebd1 3%, #f9caa8 45%, #eaa28b);
+  min-height: clamp(320px, 63svh, 680px);
+  transition:
+    background 0.4s,
+    color 0.35s;
+}
+.tide-front {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding: clamp(13px, 3vw, 40px);
+}
+.tide-front h2 {
+  font: italic 500 clamp(2.65rem, 7.3vw, 7.6rem)/0.88 var(--serif);
+}
+.tide-front p {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 3.1vw, 2.2rem);
+}
+.tide-front time {
+  display: block;
+  max-width: 19ch;
+  line-height: 1.4;
+  font-size: 0.84rem;
+}
+.tide-postcard .wedding-portrait {
+  aspect-ratio: 0.91;
+  border: clamp(4px, 1vw, 14px) solid #fffaeb;
+  transform: rotate(3deg);
+  box-shadow: 0 20px 40px #5b403d49;
+  transition: transform 0.5s ease;
+}
+.tide-0 .tide-postcard .wedding-portrait {
+  transform: rotate(-2deg);
+}
+.tide-2 .tide-postcard .wedding-portrait {
+  transform: rotate(5deg);
+}
+.tide-0 .tide-postcard {
+  background: radial-gradient(at 22% 28%, #fff0cf, #b5d9df 83%);
+}
+.tide-2 .tide-postcard {
+  background: radial-gradient(at 22% 28%, #bc6571, #352743 85%);
+  color: #fff2de;
+}
+.tide-deck {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 28px;
+  padding-block: clamp(24px, 5vw, 70px);
+}
+.tide-deck > :is(details, .route-reply) {
+  grid-column: 1/-1;
+}
+.tide-dedication {
+  grid-column: 1/-1;
+  text-align: center;
+  margin-inline: auto;
+  max-width: 45ch;
+  font: italic 500 clamp(1.65rem, 4.5vw, 2.8rem)/1.22 var(--serif);
+}
+.tide-scenery {
+  grid-row: span 2;
+  min-height: 220px;
+  aspect-ratio: 1.35;
+}
+.tide-deck label {
+  margin: 0;
+  align-content: start;
+}
+.tide-stage {
+  margin: 0;
+}
+
+/* Correspondence: mailed snapshot, wax-like control and stationery. */
+.demo-route-correo {
+  --route-paper: #f5e9e0;
+  --route-ink: #632b42;
+}
+.mail-desk {
+  max-width: 1360px;
+  margin: auto;
+  padding: clamp(19px, 5vw, 66px);
+}
+.mail-stationery {
+  display: grid;
+  grid-template-columns: 1fr 0.78fr;
+  gap: clamp(10px, 4vw, 70px);
+  align-items: center;
+  min-height: clamp(290px, 63svh, 600px);
+  margin-bottom: clamp(18px, 3.5vw, 40px);
+}
+.mail-address h2 {
+  text-align: left;
+  font: italic 500 clamp(2.6rem, 7.4vw, 7.2rem)/0.92 var(--serif);
+}
+.mail-address p {
+  margin: 4px 0 20px;
+}
+.mail-address .route-envelope {
+  min-height: 52px;
+  width: max-content;
+  max-width: 100%;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 16px;
+  align-items: center;
+  border: 0;
+  border-radius: 32px;
+  transform: none;
+  background: #672f46;
+  color: #fff6ec;
+}
+.mail-address .route-envelope span {
+  font-size: 1.2rem;
+}
+.mail-stationery > .wedding-portrait {
+  aspect-ratio: 0.77;
+  border: 8px solid #fff8e8;
+  transform: rotate(4deg);
+  box-shadow: 10px 12px 0 #96536a2e;
+  justify-self: center;
+  transition: transform 0.55s ease;
+}
+.mail-stationery:has([aria-expanded="true"]) > .wedding-portrait {
+  transform: rotate(-2deg);
+}
+.mail-letterhead {
+  display: grid;
+  grid-template-columns: minmax(75px, 0.32fr) 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 10px;
+}
+.mail-letterhead .wedding-portrait {
+  aspect-ratio: 1;
+  border: 3px double #93455466;
+}
+.mail-letterhead p {
+  font: italic 500 clamp(1.15rem, 3.5vw, 2rem)/1.25 var(--serif);
+}
+.mail-paper {
+  animation: wedding-enter 0.5s both;
+}
+.mail-postcards details {
+  padding: 4px 15px;
+  box-shadow: 3px 4px #b36a7826;
+}
+
+/* Expedition: an oversize photo with overlaid coordinates and a map key. */
+.demo-route-cordillera {
+  --route-paper: #e7eee0;
+  --route-ink: #203d2f;
+}
+.mountain-map {
+  max-width: 1400px;
+  margin: auto;
+}
+.mountain-opening {
+  display: grid;
+  grid-template-areas: "mountain";
+  min-height: clamp(345px, 68svh, 660px);
+}
+.mountain-opening > * {
+  grid-area: mountain;
+}
+.mountain-opening .wedding-portrait {
+  position: relative;
+  border-radius: 180px 180px 4px 4px;
+}
+.mountain-opening .wedding-portrait img {
+  position: absolute;
+  inset: 0;
+}
+.mountain-opening .wedding-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #112d21db, transparent 64%);
+}
+.mountain-opening-copy {
+  color: #fff6d9;
+  z-index: 1;
+  align-self: end;
+  padding: clamp(15px, 4vw, 55px);
+}
+.mountain-opening-copy h2 {
+  font-size: clamp(2.65rem, 7vw, 6.7rem);
+}
+.mountain-opening-copy p {
+  margin-bottom: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 4vw, 2.6rem);
+}
+.mountain-logline {
+  max-width: 52ch;
+  margin: 24px auto;
+  text-align: center;
+  font: 500 clamp(1.55rem, 3vw, 2.2rem)/1.25 var(--serif);
+}
+.mountain-map .map-field {
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 4px;
+  background:
+    repeating-radial-gradient(
+      ellipse at 53% 34%,
+      #6c93714a 0 1px,
+      transparent 2px 11px
+    ),
+    #dce6cd;
+}
+.mountain-destination {
+  aspect-ratio: 1.8;
+}
+
+/* Vinyl: duo portrait as a record sleeve, analog lettering, backstage still. */
+.demo-route-vinilo {
+  --route-paper: #19221c;
+  --route-ink: #ffdfa4;
+}
+.vinyl-console {
+  max-width: 1360px;
+  margin-inline: auto;
+}
+.vinyl-console .vinyl-sleeve {
+  min-height: clamp(320px, 67svh, 650px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: clamp(9px, 4vw, 64px);
+  align-items: center;
+  padding: clamp(10px, 3vw, 30px) 0;
+}
+.vinyl-sleeve .wedding-portrait {
+  border: 1px solid #be986d;
+  padding: 6px;
+  aspect-ratio: 1;
+  box-shadow: 7px 7px #c18d6233;
+}
+.vinyl-sleeve-copy h2 {
+  color: #f9bb73;
+  font-size: clamp(2.65rem, 7.5vw, 7rem);
+}
+.vinyl-sleeve-copy p:last-child {
+  max-width: 27ch;
+}
+.vinyl-console .route-feature .record-disc {
+  border: 1px solid #a37a54;
+  box-shadow: 0 0 0 8px #292c23;
+  margin: 12px auto;
+}
+.vinyl-backstage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 15px;
+  margin: 22px 0;
+}
+.vinyl-backstage .wedding-portrait {
+  aspect-ratio: 1.8;
+}
+.vinyl-backstage p {
+  font: italic 500 clamp(1.2rem, 3vw, 2.5rem)/1.1 var(--serif);
+}
+
+/* Newspaper: an actual lead image, typographic hierarchy and marginalia. */
+.demo-route-archivo {
+  --route-paper: #f4e8cc;
+  --route-ink: #302a27;
+}
+.newspaper-sheet {
+  max-width: 1270px;
+  margin: auto;
+}
+.newspaper-sheet header h2 {
+  font-size: clamp(2.9rem, 8.8vw, 8.1rem);
+  letter-spacing: -0.055em;
+  margin-block: 13px;
+}
+.newspaper-sheet header time {
+  font:
+    600 0.83rem/1.5 "Manrope Variable",
+    sans-serif;
+  letter-spacing: 0.08em;
+}
+.newspaper-sheet nav {
+  gap: 12px 30px;
+  padding: 12px 0;
+}
+.newspaper-columns {
+  grid-template-columns: 1.5fr minmax(230px, 0.75fr);
+}
+.newspaper-lead .wedding-portrait {
+  aspect-ratio: 1.28;
+  margin-bottom: 5px;
+  border: 1px solid #5f4b3990;
+}
+.newspaper-lead img {
+  filter: grayscale(0.9) sepia(0.11) contrast(1.05);
+}
+.newspaper-lead small {
+  display: block;
+  border-bottom: 1px solid;
+  margin-bottom: 13px;
+  padding-bottom: 5px;
+  font-style: italic;
+}
+.newspaper-extra {
+  margin-top: 13px;
+  animation: wedding-enter 0.45s both;
+}
+.newspaper-extra .wedding-portrait {
+  aspect-ratio: 1.6;
+}
+.newspaper-extra blockquote {
+  margin: 0;
+}
+
+/* Dinner: moody full-height portrait opposite a contemporary printed menu. */
+.demo-route-atelier {
+  --route-paper: #fbefe0;
+  --route-ink: #773e2d;
+}
+.dinner-table {
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.94fr);
+  max-width: 1480px;
+  margin-inline: auto;
+}
+.dinner-invite {
+  background: #42271f;
+  padding: 0 0 25px;
+}
+.dinner-portrait-wrap {
+  display: grid;
+  grid-template-areas: "toast";
+  min-height: clamp(330px, 60svh, 630px);
+}
+.dinner-portrait-wrap > * {
+  grid-area: toast;
+}
+.dinner-portrait-wrap .wedding-portrait {
+  position: relative;
+}
+.dinner-portrait-wrap img {
+  position: absolute;
+  inset: 0;
+}
+.dinner-portrait-wrap .wedding-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #2b1715f5, transparent 76%);
+}
+.dinner-title {
+  z-index: 1;
+  align-self: end;
+  padding: clamp(18px, 4vw, 60px);
+}
+.dinner-title h2 {
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  font-style: italic;
+}
+.dinner-title p {
+  margin-bottom: 0;
+  font: 500 clamp(1.5rem, 3vw, 2.3rem)/1.1 var(--serif);
+}
+.dinner-dedication,
+.dinner-invite > .route-reply {
+  margin-inline: clamp(17px, 3vw, 39px);
+}
+.dinner-dedication {
+  padding-top: 16px;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+}
+.dinner-menu h3:first-child {
+  font-style: italic;
+  font-size: clamp(1.9rem, 4.5vw, 3.7rem);
+}
+.dinner-menu {
+  align-self: start;
+}
+.dinner-still-life {
+  aspect-ratio: 1.62;
+  margin-bottom: 18px;
+  border-radius: 90px 90px 0 0;
+}
+
+/* Origami: the main image is an opening paper object. */
+.demo-route-origami {
+  --route-paper: #f4dccc;
+  --route-ink: #662c2e;
+}
+.fold-table {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+.fold-table > h2 {
+  font-size: clamp(2.95rem, 8vw, 7rem);
+}
+.fold-photograph {
+  display: grid;
+  grid-template-areas: "fold";
+  align-items: end;
+  width: min(100%, 690px);
+  min-height: clamp(275px, 55svh, 595px);
+  margin: 17px auto 25px;
+}
+.fold-photograph > * {
+  grid-area: fold;
+}
+.fold-photograph .wedding-portrait {
+  height: 100%;
+  position: relative;
+  clip-path: polygon(9% 3%, 87% 0, 100% 91%, 16% 100%, 0 22%);
+  transition:
+    clip-path 0.55s,
+    transform 0.55s;
+  transform: rotate(-2deg);
+}
+.fold-photograph img {
+  position: absolute;
+  inset: 0;
+}
+.sheet-1 .fold-photograph .wedding-portrait {
+  clip-path: polygon(3% 4%, 96% 0, 99% 94%, 4% 100%, 0 16%);
+  transform: rotate(1deg);
+}
+.sheet-2 .fold-photograph .wedding-portrait {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 14%);
+  transform: rotate(0);
+}
+.fold-photograph .fold-table-paper {
+  margin-bottom: -12px;
+  height: 78px;
+  z-index: 1;
+  filter: drop-shadow(0 9px 9px #6c39375e);
+}
+.fold-table > p {
+  max-width: 46ch;
+  margin-inline: auto;
+  font: 500 clamp(1.3rem, 3.4vw, 2rem)/1.24 var(--serif);
+}
+.fold-inner > .wedding-portrait {
+  aspect-ratio: 2.25;
+  margin-bottom: 15px;
+}
+
+/* Stained glass: asymmetrical arch-lit portrait and selectable colored panes. */
+.demo-route-vitral {
+  --route-paper: #162e2b;
+  --route-ink: #fff0ce;
+}
+.glass-chapel {
+  max-width: 1370px;
+  margin-inline: auto;
+}
+.glass-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(8px, 3vw, 55px);
+  margin-bottom: 22px;
+  min-height: clamp(285px, 65svh, 700px);
+}
+.glass-opening-copy h2 {
+  max-width: 12ch;
+  font-size: clamp(2.75rem, 7.7vw, 7.3rem);
+}
+.glass-opening-copy p {
+  font: 500 clamp(1.19rem, 3vw, 2rem)/1.24 var(--serif);
+}
+.glass-opening .wedding-portrait {
+  aspect-ratio: 0.66;
+  max-height: min(70svh, 700px);
+  border: 4px solid #d1a864;
+  border-radius: 48% 48% 3px 3px;
+  box-shadow: 0 0 28px #bd884747;
+  transition:
+    box-shadow 0.65s ease,
+    border-color 0.65s ease;
+}
+.pane-1 .glass-opening .wedding-portrait {
+  border-color: #80a882;
+  box-shadow: 0 0 36px #89dcb067;
+}
+.pane-2 .glass-opening .wedding-portrait {
+  border-color: #dd8599;
+  box-shadow: 0 0 36px #e07b9c70;
+}
+.glass-opening img {
+  object-position: center 38%;
+}
+.glass-light-detail {
+  margin-bottom: 13px;
+  aspect-ratio: 2.5;
+}
+
+@media (max-width: 720px) {
+  .tide-deck {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .tide-scenery {
+    grid-row: auto;
+    min-height: 0;
+    aspect-ratio: 2;
+  }
+  .newspaper-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dinner-table {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dinner-portrait-wrap {
+    min-height: 55svh;
+  }
+}
+@media (max-width: 460px) {
+  .cinema-opening {
+    min-height: 68svh;
+  }
+  .cinema-opening .wedding-portrait img {
+    object-position: 53% 40%;
+  }
+  .tide-postcard {
+    grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+    min-height: 330px;
+    padding-inline: 12px;
+  }
+  .tide-postcard .wedding-portrait {
+    aspect-ratio: 0.63;
+  }
+  .tide-front {
+    padding-inline: 0 8px;
+  }
+  .tide-front h2 {
+    font-size: clamp(2.1rem, 9.5vw, 3rem);
+  }
+  .mail-stationery {
+    gap: 10px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+  .mail-stationery > .wedding-portrait {
+    border-width: 4px;
+    aspect-ratio: 0.65;
+  }
+  .mail-address h2 {
+    font-size: clamp(2rem, 9.5vw, 2.85rem);
+  }
+  .mail-address p {
+    margin-bottom: 10px;
+  }
+  .mail-address .route-envelope {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    min-height: 44px;
+  }
+  .mountain-opening {
+    min-height: 53svh;
+  }
+  .mountain-opening .wedding-portrait {
+    border-radius: 95px 95px 3px 3px;
+  }
+  .vinyl-console .vinyl-sleeve {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    min-height: 280px;
+  }
+  .vinyl-sleeve .wedding-portrait {
+    aspect-ratio: 0.75;
+  }
+  .vinyl-sleeve-copy h2 {
+    font-size: clamp(2.15rem, 9.5vw, 3.1rem);
+  }
+  .vinyl-sleeve-copy p {
+    font-size: 0.84rem;
+  }
+  .glass-opening {
+    min-height: 310px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  }
+  .glass-opening-copy h2 {
+    font-size: clamp(2rem, 9.5vw, 3rem);
+  }
+  .glass-opening .wedding-portrait {
+    aspect-ratio: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-route
+    :is(
+      .cinema-opening,
+      .tide-postcard,
+      .mail-stationery,
+      .mountain-opening,
+      .vinyl-sleeve,
+      .newspaper-lead,
+      .dinner-portrait-wrap,
+      .fold-photograph,
+      .glass-opening,
+      .mail-paper,
+      .newspaper-extra
+    ) {
+    animation: none;
+  }
+  .tide-postcard,
+  .fold-photograph .wedding-portrait {
+    transition: none;
+  }
+  .cinema-opening .wedding-portrait img,
+  .cinema-screen {
+    animation: none;
+  }
+  .tide-postcard .wedding-portrait,
+  .mail-stationery > .wedding-portrait,
+  .glass-opening .wedding-portrait {
+    transition: none;
+  }
+}

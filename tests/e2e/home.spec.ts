@@ -156,9 +156,9 @@ test("complete portfolio demos, accessible dialog focus and grouped plan details
     dialog.getByRole("link", { name: "Ver ubicación de ejemplo" }),
   ).toHaveAttribute("href", /google\.com\/maps/);
   await dialog.getByRole("button", { name: "No podré asistir" }).click();
-  await expect(dialog.getByRole("status")).toHaveText(
-    "Ejemplo de respuesta: no asistiré.",
-  );
+  await expect(
+    dialog.getByText("Ejemplo de respuesta: no asistiré.", { exact: true }),
+  ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(trigger).toBeFocused();
@@ -357,6 +357,59 @@ test("cinema, letters and origami use the theme to reach event information and R
   await expect(
     dialog.getByRole("button", { name: "Dejo mi grulla" }),
   ).toBeVisible();
+});
+
+test("every demo has a distinct local portrait and scene, and the album loads both", async ({
+  page,
+  request,
+}, info) => {
+  test.skip(
+    info.project.name !== "pages-390",
+    "The album and assets are checked at phone width.",
+  );
+  await page.goto("./");
+  const cards = page.getByRole("link", { name: /^Abrir demo:/ });
+  const ids = await cards.evaluateAll((els) =>
+    els.map((el) => el.getAttribute("href")!.slice(6)),
+  );
+  await page.getByRole("button", { name: "15 años", exact: true }).click();
+  ids.push(
+    ...(await cards.evaluateAll((els) =>
+      els.map((el) => el.getAttribute("href")!.slice(6)),
+    )),
+  );
+  expect(ids).toHaveLength(20);
+  const urls = ids.flatMap((id) =>
+    ["", "-detail", "-thumb"].map(
+      (suffix) => `images/portraits/${id}${suffix}.webp`,
+    ),
+  );
+  const outcomes = await Promise.all(
+    urls.map(async (url) => [url, (await request.get(url)).status()]),
+  );
+  expect(outcomes.filter(([, status]) => status !== 200)).toEqual([]);
+
+  await page.goto("./#demo-jardin");
+  const dialog = page.getByRole("dialog");
+  const box = await dialog.boundingBox();
+  expect(box?.width).toBe(page.viewportSize()?.width);
+  await dialog.getByRole("link", { name: "Álbum", exact: true }).click();
+  const gallery = dialog.getByRole("region", {
+    name: "Álbum de la invitación",
+  });
+  const portrait = gallery.getByRole("img", { name: "Retrato de la pareja" });
+  await expect(portrait).toHaveJSProperty("complete", true);
+  expect(
+    await portrait.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+  ).toBeGreaterThan(0);
+  await gallery.getByRole("button", { name: "Ambiente", exact: true }).click();
+  const scene = gallery.getByRole("img", {
+    name: "Dirección visual de esta invitación",
+  });
+  await expect(scene).toHaveJSProperty("complete", true);
+  expect(
+    await scene.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+  ).toBeGreaterThan(0);
 });
 
 test("future portal and privacy are honest and keyboard accessible", async ({

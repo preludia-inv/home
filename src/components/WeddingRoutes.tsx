@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   Agenda,
-  Artwork,
   Attire,
   Calendar,
   Countdown,
@@ -13,49 +12,23 @@ import {
   Ticket,
 } from "./demo-parts";
 import type { DemoProps } from "./demo-parts";
-
-export function Garden({ demo }: DemoProps) {
-  return (
-    <div className="garden-book">
-      <aside className="garden-margin">
-        <Artwork demo={demo} />
-        <p>{demo.names}</p>
-        <nav aria-label="Índice del herbario">
-          <Jump to="hojas">Hojas</Jump>
-          <Jump to="visita">Visita</Jump>
-          <Jump to="firma">Firma</Jump>
-        </nav>
-      </aside>
-      <div className="garden-pages">
-        <section id="hojas" tabIndex={-1}>
-          <h2>{demo.title}</h2>
-          <p>{demo.invitation}</p>
-          <Feature demo={demo} />
-        </section>
-        <section id="visita" className="pressed-note" tabIndex={-1}>
-          <Calendar demo={demo} />
-          <Ticket demo={demo} />
-          <Agenda demo={demo} variant="expandable" />
-          <Attire demo={demo} />
-        </section>
-        <section id="firma" tabIndex={-1}>
-          <Reply
-            title="Firma el libro de visitas"
-            yes="Firma: cuenta conmigo"
-            no="Dejo un saludo"
-          />
-        </section>
-      </div>
-    </div>
-  );
-}
+import { WeddingPortrait } from "./WeddingPortrait";
+import "../wedding-editorial.css";
+export { Garden } from "./GardenWedding";
 
 export function Cinema({ demo }: DemoProps) {
   const [scene, setScene] = useState(0);
   const scenes = ["Tráiler", "Estreno", "Entrada"];
   return (
     <div className="cinema-house">
-      <h2>{demo.title}</h2>
+      <header className="cinema-opening">
+        <WeddingPortrait demo={demo} eager />
+        <div className="cinema-opening-copy">
+          <span>{demo.names} presentan</span>
+          <h2>{demo.title}</h2>
+          <DateText demo={demo} />
+        </div>
+      </header>
       <div className="cinema-marquee" role="group" aria-label="Cartelera">
         {scenes.map((label, index) => (
           <button
@@ -68,10 +41,10 @@ export function Cinema({ demo }: DemoProps) {
           </button>
         ))}
       </div>
-      <div className="cinema-screen" aria-label={scenes[scene]}>
+      <div className="cinema-screen" aria-label={scenes[scene]} key={scene}>
         {scene === 0 && (
           <>
-            <p>{demo.invitation}</p>
+            <p className="cinema-logline">{demo.invitation}</p>
             <Feature demo={demo} />
             <button type="button" onClick={() => setScene(1)}>
               Ver la fecha del estreno →
@@ -80,6 +53,11 @@ export function Cinema({ demo }: DemoProps) {
         )}
         {scene === 1 && (
           <>
+            <WeddingPortrait
+              demo={demo}
+              detail
+              className="cinema-venue-still"
+            />
             <div className="cinema-split">
               <Ticket demo={demo}>
                 <Calendar demo={demo} />
@@ -114,11 +92,18 @@ export function Tide({ demo }: DemoProps) {
   const names = ["Llegada", "La puesta del sol", "La fiesta"];
   return (
     <div className={`tide-board tide-${phase}`}>
-      <Artwork demo={demo} />
+      <header className="tide-postcard">
+        <div className="tide-front">
+          <span>De Cartagena, con amor</span>
+          <h2>{demo.title}</h2>
+          <p>{demo.names}</p>
+          <DateText demo={demo} />
+        </div>
+        <WeddingPortrait demo={demo} eager />
+      </header>
       <div className="tide-deck">
-        <h2>{demo.title}</h2>
-        <p>{demo.invitation}</p>
-        <DateText demo={demo} />
+        <p className="tide-dedication">{demo.invitation}</p>
+        <WeddingPortrait demo={demo} detail className="tide-scenery" />
         <label>
           Recorre la celebración: <output>{names[phase]}</output>
           <input
@@ -156,19 +141,30 @@ export function Letters({ demo }: DemoProps) {
   const [open, setOpen] = useState(false);
   return (
     <div className="mail-desk">
-      <h2>{demo.title}</h2>
-      <button
-        className="route-envelope"
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-      >
-        <span aria-hidden="true">✉</span>
-        {open ? "Cerrar el sobre" : "Romper el sello"}
-      </button>
+      <header className="mail-stationery">
+        <div className="mail-address">
+          <span>Correspondencia personal</span>
+          <h2>{demo.title}</h2>
+          <p>De {demo.names}, para ti.</p>
+          <button
+            className="route-envelope"
+            type="button"
+            aria-expanded={open}
+            aria-controls="wedding-letters"
+            onClick={() => setOpen(!open)}
+          >
+            <span aria-hidden="true">✉</span>
+            {open ? "Cerrar el sobre" : "Romper el sello"}
+          </button>
+        </div>
+        <WeddingPortrait demo={demo} eager />
+      </header>
       {open && (
-        <div className="mail-paper">
-          <p>{demo.invitation}</p>
+        <div className="mail-paper" id="wedding-letters">
+          <div className="mail-letterhead">
+            <WeddingPortrait demo={demo} detail />
+            <p>{demo.invitation}</p>
+          </div>
           <Feature demo={demo} />
         </div>
       )}
@@ -199,7 +195,15 @@ export function Mountain({ demo }: DemoProps) {
   const [stop, setStop] = useState(0);
   return (
     <div className="mountain-map">
-      <h2>{demo.title}</h2>
+      <header className="mountain-opening">
+        <WeddingPortrait demo={demo} eager />
+        <div className="mountain-opening-copy">
+          <span>{demo.city} · Colombia</span>
+          <h2>{demo.title}</h2>
+          <p>{demo.names}</p>
+        </div>
+      </header>
+      <p className="mountain-logline">{demo.invitation}</p>
       <div className="map-field" aria-label="Paradas del mapa">
         {demo.moments.map(([name], index) => (
           <button
@@ -219,7 +223,16 @@ export function Mountain({ demo }: DemoProps) {
           <p>{demo.schedule[stop]}</p>
           {stop === 0 && <Calendar demo={demo} />}
           {stop === 1 && <Attire demo={demo} />}
-          {stop === 2 && <Place demo={demo} />}
+          {stop === 2 && (
+            <>
+              <WeddingPortrait
+                demo={demo}
+                detail
+                className="mountain-destination"
+              />
+              <Place demo={demo} />
+            </>
+          )}
         </article>
         <aside>
           <DateText demo={demo} />
@@ -243,10 +256,14 @@ export function Vinyl({ demo }: DemoProps) {
   const [track, setTrack] = useState(0);
   return (
     <div className="vinyl-console">
-      <header>
-        <p>{demo.names} · 33⅓ RPM</p>
-        <h2>{demo.title}</h2>
-        <p>{demo.invitation}</p>
+      <header className="vinyl-sleeve">
+        <WeddingPortrait demo={demo} eager />
+        <div className="vinyl-sleeve-copy">
+          <span>Edición limitada · 33⅓ RPM</span>
+          <h2>{demo.title}</h2>
+          <p>{demo.names}</p>
+          <p>{demo.invitation}</p>
+        </div>
       </header>
       <Feature demo={demo} onProgress={setTrack} />
       <section className="vinyl-liner">
@@ -262,6 +279,12 @@ export function Vinyl({ demo }: DemoProps) {
           <Attire demo={demo} />
         </Ticket>
       </section>
+      <div className="vinyl-backstage">
+        <WeddingPortrait demo={demo} detail />
+        <p>
+          La noche termina en la pista, con las canciones que elijan ustedes.
+        </p>
+      </div>
       <details className="vinyl-request">
         <summary>Abre la lista de invitados</summary>
         <Reply
@@ -290,6 +313,10 @@ export function Newspaper({ demo }: DemoProps) {
       </nav>
       <div className="newspaper-columns">
         <section id="cronica" tabIndex={-1}>
+          <div className="newspaper-lead">
+            <WeddingPortrait demo={demo} eager />
+            <small>Retrato de portada · {demo.names}</small>
+          </div>
           <h3>La noticia del día</h3>
           <p>{demo.invitation}</p>
           <p>{demo.moments[0][1]}</p>
@@ -300,7 +327,12 @@ export function Newspaper({ demo }: DemoProps) {
           >
             {edition ? "Cerrar edición extra" : "Leer la edición extra"}
           </button>
-          {edition && <blockquote>{demo.moments[1][1]}</blockquote>}
+          {edition && (
+            <div className="newspaper-extra">
+              <WeddingPortrait demo={demo} detail />
+              <blockquote>{demo.moments[1][1]}</blockquote>
+            </div>
+          )}
         </section>
         <aside id="servicios" tabIndex={-1}>
           <h3>Servicios</h3>
@@ -322,9 +354,15 @@ export function Dinner({ demo }: DemoProps) {
   return (
     <div className="dinner-table">
       <section className="dinner-invite">
-        <p>{demo.names}</p>
-        <h2>{demo.title}</h2>
-        <p>{demo.invitation}</p>
+        <div className="dinner-portrait-wrap">
+          <WeddingPortrait demo={demo} eager />
+          <div className="dinner-title">
+            <span>Cena de boda · {demo.city}</span>
+            <h2>{demo.title}</h2>
+            <p>{demo.names}</p>
+          </div>
+        </div>
+        <p className="dinner-dedication">{demo.invitation}</p>
         <Reply
           title="Reserva un lugar a la mesa"
           yes="Sirvan un plato más"
@@ -333,6 +371,7 @@ export function Dinner({ demo }: DemoProps) {
       </section>
       <section className="dinner-menu">
         <h3>Menú de la noche</h3>
+        <WeddingPortrait demo={demo} detail className="dinner-still-life" />
         <div
           className="dinner-courses"
           role="group"
@@ -367,10 +406,13 @@ export function Fold({ demo }: DemoProps) {
   return (
     <div className={`fold-table sheet-${fold}`}>
       <h2>{demo.title}</h2>
-      <div className="fold-table-paper" aria-hidden="true">
-        <i />
-        <i />
-        <i />
+      <div className="fold-photograph">
+        <WeddingPortrait demo={demo} eager />
+        <div className="fold-table-paper" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
       </div>
       <p role="status">{demo.moments[fold][1]}</p>
       <div className="fold-bookmark" aria-label="Pliegues">
@@ -392,6 +434,7 @@ export function Fold({ demo }: DemoProps) {
       {fold === 0 && <p>{demo.invitation}</p>}
       {fold === 1 && (
         <div className="fold-inner">
+          <WeddingPortrait demo={demo} detail />
           <Ticket demo={demo} />
           <Countdown demo={demo} />
           <Attire demo={demo} />
@@ -420,7 +463,16 @@ export function Glass({ demo }: DemoProps) {
   const [pane, setPane] = useState(0);
   return (
     <div className={`glass-chapel pane-${pane}`}>
-      <h2>{demo.title}</h2>
+      <header className="glass-opening">
+        <div className="glass-opening-copy">
+          <span>
+            {demo.names} · {demo.city}
+          </span>
+          <h2>{demo.title}</h2>
+          <p>{demo.invitation}</p>
+        </div>
+        <WeddingPortrait demo={demo} eager />
+      </header>
       <div className="chapel-window" aria-label="Piezas del vitral">
         {demo.moments.map(([name], index) => (
           <button
@@ -438,7 +490,16 @@ export function Glass({ demo }: DemoProps) {
         <p>{demo.moments[pane][1]}</p>
         {pane === 0 && <Ticket demo={demo} />}
         {pane === 1 && <Attire demo={demo} />}
-        {pane === 2 && <Calendar demo={demo} />}
+        {pane === 2 && (
+          <>
+            <WeddingPortrait
+              demo={demo}
+              detail
+              className="glass-light-detail"
+            />
+            <Calendar demo={demo} />
+          </>
+        )}
       </article>
       <div className="chapel-bottom">
         <Agenda demo={demo} variant="expandable" />

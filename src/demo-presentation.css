@@ -1,0 +1,220 @@
+.modal.demo-modal {
+  box-sizing: border-box;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  border: 0;
+  padding: 0;
+  background: #f8f3e9;
+  overscroll-behavior: contain;
+  overflow-x: clip;
+  scrollbar-gutter: auto;
+}
+.modal.demo-modal > .modal-close {
+  --close-offset: 14px;
+  position: fixed;
+  top: 8px;
+  right: calc(var(--close-offset) + env(safe-area-inset-right));
+  z-index: 20;
+  width: 40px;
+  height: 40px;
+  outline-offset: 1px;
+  background: #fff8eb;
+  color: #211b15;
+  border: 0;
+  box-shadow: none;
+}
+.demo-modal .experience-top {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  min-height: 56px;
+  padding: 0 max(67px, calc(env(safe-area-inset-right) + 67px)) 0
+    max(18px, env(safe-area-inset-left));
+  background: #171611;
+  color: #f9f3e7;
+}
+.experience-label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.experience-label > span {
+  font: 600 1.5rem/0.9 var(--serif);
+  letter-spacing: -0.035em;
+}
+.experience-label small {
+  color: #dfd2bd;
+  font-size: 0.68rem;
+}
+.experience-tools {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.experience-tools > a,
+.experience-tools > button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  color: #f9f3e7;
+  text-decoration: none;
+}
+.experience-tools > a:hover,
+.experience-tools > button:hover {
+  color: #f5c38d;
+}
+.album-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.experience > .experience-share {
+  position: sticky;
+  top: 61px;
+  z-index: 12;
+}
+.demo-album {
+  background: #171611;
+  color: #f9f3e7;
+  padding: clamp(38px, 7vw, 102px) max(18px, calc((100% - 1080px) / 2));
+  scroll-margin-top: 56px;
+}
+.album-heading h3 {
+  font-size: clamp(2.9rem, 7vw, 5.8rem);
+  margin: 0;
+  line-height: 0.95;
+}
+.album-heading p {
+  color: #d6c5b0;
+  margin: 14px 0 24px;
+}
+.album-photo {
+  margin: 0;
+  position: relative;
+  background: #28231c;
+}
+.album-photo img {
+  display: block;
+  width: 100%;
+  height: clamp(270px, 60svh, 660px);
+  object-fit: cover;
+  object-position: center 42%;
+  animation: album-fade 0.4s ease-out;
+}
+.album-photo figcaption {
+  padding: 12px 0 4px;
+  font: 600 clamp(1.4rem, 4vw, 2.4rem)/1 var(--serif);
+  background: #171611;
+}
+.album-choices {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+.album-choices button {
+  min-height: 44px;
+  padding: 8px 19px;
+  border: 1px solid #ad977c;
+  background: transparent;
+  color: #fbf1dd;
+  border-radius: 24px;
+}
+.album-choices [aria-pressed="true"] {
+  background: #fbf1dd;
+  color: #211b15;
+}
+.experience > .experience-end {
+  background: #27241c;
+  color: #f9f3e7;
+}
+.experience > .experience-end .button {
+  background: #fff4dc;
+  color: #221d15;
+  border-color: #fff4dc;
+}
+@keyframes album-fade {
+  from {
+    opacity: 0.66;
+  }
+}
+
+/* Compact catalog covers use compressed portraits; full experiences use larger files. */
+.hero-art .demo-art > img,
+.new-portfolio-tile .demo-art > img {
+  z-index: 0;
+  opacity: 1;
+  object-position: center 38%;
+}
+.hero-art .demo-art::after,
+.new-portfolio-tile .demo-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #16110b08 27%, #16110bc9 100%);
+  z-index: 1;
+}
+.hero-art .demo-art .art-shape,
+.new-portfolio-tile .demo-art .art-shape {
+  display: none;
+}
+.hero-art .demo-art .art-lettering,
+.new-portfolio-tile .demo-art .art-lettering {
+  inset: auto 8% 10%;
+  transform: none;
+  color: #fff8e7;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  text-shadow: 0 2px 8px #0007;
+}
+.hero-art .demo-art .art-lettering strong,
+.new-portfolio-tile .demo-art .art-lettering strong {
+  color: inherit;
+  font: 650 clamp(0.9rem, 11cqi, 2.7rem)/0.91 var(--serif);
+  letter-spacing: -0.04em;
+  text-transform: none;
+  text-shadow: inherit;
+}
+.new-portfolio-tile .demo-art .art-lettering small {
+  color: inherit;
+}
+.new-portfolio-tile .demo-art .art-lettering span {
+  display: none;
+}
+.new-portfolio-tile .demo-art {
+  aspect-ratio: 1.12;
+  border-radius: 9px;
+}
+@media (max-width: 550px) {
+  .experience-tools {
+    gap: 11px;
+  }
+  .experience-tools > button > span {
+    display: none;
+  }
+  .experience-tools > button {
+    min-width: 39px;
+    justify-content: center;
+  }
+  .experience-label {
+    gap: 8px;
+  }
+  .experience-label small {
+    font-size: 0.61rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .album-photo img {
+    animation: none;
+  }
+}

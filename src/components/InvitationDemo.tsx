@@ -3,6 +3,7 @@ import { demos } from "../demos";
 import type { ComponentType } from "react";
 import type { DemoProps } from "./demo-parts";
 import { Icon } from "./Icon";
+import { DemoGallery } from "./DemoGallery";
 import {
   Garden,
   Cinema,
@@ -74,10 +75,34 @@ export function InvitationDemo({
   return (
     <div className={`experience experience-${demo.id}`}>
       <div className="experience-top">
-        <span>Preludia · Demo ficticia</span>
-        <button type="button" onClick={() => void share()}>
-          <Icon name="link" /> {copied ? "Enlace copiado" : "Copiar enlace"}
-        </button>
+        <div className="experience-label">
+          <span>Preludia</span>
+          <small>Demo ficticia</small>
+        </div>
+        <div className="experience-tools">
+          <a
+            href={`#album-${demo.id}`}
+            onClick={(event) => {
+              event.preventDefault();
+              const album = document.getElementById(`album-${demo.id}`);
+              album?.focus({ preventScroll: true });
+              album?.scrollIntoView({ block: "start" });
+            }}
+          >
+            Álbum
+          </a>
+          <button
+            type="button"
+            aria-label={copied ? "Enlace copiado" : "Copiar enlace"}
+            onClick={() => void share()}
+          >
+            <Icon name="link" />{" "}
+            <span>{copied ? "Enlace copiado" : "Copiar enlace"}</span>
+          </button>
+          <span role="status" className="album-sr">
+            {copied ? "Enlace copiado" : ""}
+          </span>
+        </div>
       </div>
       {showLink && (
         <input
@@ -91,6 +116,7 @@ export function InvitationDemo({
       <div className={`demo-route demo-route-${demo.id}`}>
         <Route demo={demo} />
       </div>
+      <DemoGallery demo={demo} />
       <footer className="experience-end">
         <a href="#solicitud" onClick={onStart} className="button button-dark">
           Consultar por mi invitación <Icon name="arrow" />
