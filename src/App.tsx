@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import { config } from "./config";
-import { essentialFeatures, events, faqs, premiumFeatures } from "./data";
+import {
+  essentialFeatures,
+  events,
+  faqs,
+  premiumFeatures,
+  premiumPlannedFeatures,
+} from "./data";
 import { demos } from "./demos";
 import { planPrices } from "./pricing";
 import type { Demo } from "./demos";
@@ -373,6 +379,29 @@ function App() {
                 </details>
               </article>
             </div>
+            <aside
+              className="plan-roadmap"
+              aria-label="Funciones previstas para Premium"
+            >
+              <div>
+                <h3>Próximas funciones de Premium</h3>
+                <p>
+                  Ensaya el flujo con datos ficticios. El plan actual usa
+                  confirmación por WhatsApp.
+                </p>
+              </div>
+              <ul>
+                {premiumPlannedFeatures.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+              <a
+                href={`${demoPagePath("cine")}#premium-cine`}
+                className="button button-outline"
+              >
+                Probar pase familiar y panel <Icon name="arrow" />
+              </a>
+            </aside>
             <p className="plan-footnote">
               Una ronda de ajustes puede incluir varios cambios agrupados.{" "}
               <a href="#preguntas">

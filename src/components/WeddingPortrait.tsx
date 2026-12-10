@@ -7,12 +7,16 @@ export function WeddingPortrait({
   eager = false,
   detail = false,
   suffix = "",
+  alt,
+  caption,
 }: {
   demo: Demo;
   className?: string;
   eager?: boolean;
   detail?: boolean;
   suffix?: string;
+  alt?: string;
+  caption?: string;
 }) {
   return (
     <figure className={`wedding-portrait ${className}`}>
@@ -20,12 +24,14 @@ export function WeddingPortrait({
         src={asset(
           `images/portraits/${demo.id}${detail ? "-detail" : suffix}.webp`,
         )}
-        alt={detail ? "" : `Retrato ficticio de ${demo.names}`}
-        width={768}
-        height={960}
+        alt={alt ?? (detail ? "" : `Retrato ficticio de ${demo.names}`)}
+        width={1200}
+        height={800}
         loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
         decoding="async"
       />
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

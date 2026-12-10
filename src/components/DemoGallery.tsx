@@ -5,6 +5,198 @@ import type { Demo } from "../demos";
 type Frame = { key: string; label: string; note: string };
 
 const stories: Readonly<Record<string, Frame[]>> = {
+  marea: [
+    {
+      key: "-story-1",
+      label: "Cuando baja la marea",
+      note: "La pareja camina junto al mar a primera hora",
+    },
+    {
+      key: "-story-2",
+      label: "Brindis sobre la muralla",
+      note: "La pareja brinda junto a la piedra de Cartagena",
+    },
+  ],
+  correo: [
+    {
+      key: "-story-1",
+      label: "Lo que aún guardamos",
+      note: "La pareja escribe una carta a mano",
+    },
+    {
+      key: "-story-2",
+      label: "Flores en el patio",
+      note: "La pareja se ríe en un patio con rosas",
+    },
+  ],
+  cordillera: [
+    {
+      key: "-story-1",
+      label: "La primera parada",
+      note: "La pareja contempla un valle cubierto de niebla",
+    },
+    {
+      key: "-story-2",
+      label: "Llegamos a la cima",
+      note: "La pareja celebra entre flores de montaña",
+    },
+  ],
+  vinilo: [
+    {
+      key: "-story-1",
+      label: "Entre los discos",
+      note: "La pareja elige un vinilo en una disquería",
+    },
+    {
+      key: "-story-2",
+      label: "La última pista",
+      note: "La pareja baila bajo una luz ámbar",
+    },
+  ],
+  archivo: [
+    {
+      key: "-story-1",
+      label: "Café de domingo",
+      note: "La pareja comparte un café en la ciudad",
+    },
+    {
+      key: "-story-2",
+      label: "La edición que guardamos",
+      note: "La pareja posa con la edición del día",
+    },
+  ],
+  atelier: [
+    {
+      key: "-story-1",
+      label: "Antes de servir",
+      note: "La pareja prepara una mesa iluminada por velas",
+    },
+    {
+      key: "-story-2",
+      label: "El brindis",
+      note: "La pareja ríe y levanta las copas en la cena",
+    },
+  ],
+  origami: [
+    {
+      key: "-story-1",
+      label: "El primer doblez",
+      note: "La pareja dobla papel rojo sobre una mesa",
+    },
+    {
+      key: "-story-2",
+      label: "El último pliegue",
+      note: "La pareja camina de la mano por un espacio luminoso",
+    },
+  ],
+  vitral: [
+    {
+      key: "-story-1",
+      label: "Al otro lado del vidrio",
+      note: "Sara y Mateo miran el vitral",
+    },
+    {
+      key: "-story-2",
+      label: "La luz que queda",
+      note: "Sara y Mateo se abrazan entre reflejos de colores",
+    },
+  ],
+  runway: [
+    {
+      key: "-story-1",
+      label: "La prueba",
+      note: "Renata se prepara con su vestido rojo",
+    },
+    {
+      key: "-story-2",
+      label: "La entrada",
+      note: "Renata entra a la pasarela",
+    },
+  ],
+  mariposa: [
+    {
+      key: "-story-1",
+      label: "Una mariposa de papel",
+      note: "Emilia sostiene una mariposa hecha a mano",
+    },
+    {
+      key: "-story-2",
+      label: "La fiesta entre pétalos",
+      note: "Emilia sonríe en el jardín",
+    },
+  ],
+  mixtape: [
+    {
+      key: "-story-1",
+      label: "Una cinta para guardar",
+      note: "Majo prepara un casete",
+    },
+    {
+      key: "-story-2",
+      label: "Cuando empieza el baile",
+      note: "Majo sonríe bajo las luces de la pista",
+    },
+  ],
+  manga: [
+    {
+      key: "-story-1",
+      label: "El primer boceto",
+      note: "Hana dibuja en un cuaderno",
+    },
+    {
+      key: "-story-2",
+      label: "Mi propia viñeta",
+      note: "Hana se ríe entre paneles de historieta",
+    },
+  ],
+  aurora: [
+    {
+      key: "-story-1",
+      label: "Antes del primer destello",
+      note: "Luna ensaya bajo luz verdosa",
+    },
+    {
+      key: "-story-2",
+      label: "Cuando se enciende el salón",
+      note: "Luna celebra rodeada de luces violetas",
+    },
+  ],
+  cereza: [
+    {
+      key: "-story-1",
+      label: "Una soda de cereza",
+      note: "Antonia prueba un batido en el diner",
+    },
+    {
+      key: "-story-2",
+      label: "La última canción",
+      note: "Antonia sonríe junto a la rocola",
+    },
+  ],
+  selva: [
+    {
+      key: "-story-1",
+      label: "La primera luz del sendero",
+      note: "Jade sostiene un farol entre plantas",
+    },
+    {
+      key: "-story-2",
+      label: "Donde termina el camino",
+      note: "Jade sonríe con luz dorada entre las hojas",
+    },
+  ],
+  glaseado: [
+    {
+      key: "-story-1",
+      label: "El toque de vainilla",
+      note: "Lola decora una torta junto a fresas",
+    },
+    {
+      key: "-story-2",
+      label: "La primera porción",
+      note: "Lola sonríe ante la mesa y las velas",
+    },
+  ],
   jardin: [
     {
       key: "-story-1",
@@ -93,6 +285,11 @@ export function DemoGallery({ demo }: { demo: Demo }) {
     },
     ...(stories[demo.id] ?? []),
   ];
+  function advance(direction: number) {
+    setPhoto(
+      (current) => (current + direction + frames.length) % frames.length,
+    );
+  }
   return (
     <section
       className="demo-album"
@@ -101,7 +298,7 @@ export function DemoGallery({ demo }: { demo: Demo }) {
       tabIndex={-1}
     >
       <div className="album-heading">
-        <h3>Álbum</h3>
+        <h3>Álbum de la celebración</h3>
         <p>Fotografías conceptuales de una celebración ficticia.</p>
       </div>
       <figure className={`album-photo album-photo-${photo}`}>
@@ -116,6 +313,25 @@ export function DemoGallery({ demo }: { demo: Demo }) {
         />
         <figcaption aria-live="polite">{frames[photo].label}</figcaption>
       </figure>
+      <div className="album-navigation">
+        <button
+          type="button"
+          onClick={() => advance(-1)}
+          aria-label="Foto anterior"
+        >
+          ←
+        </button>
+        <span>
+          {photo + 1} / {frames.length}
+        </span>
+        <button
+          type="button"
+          onClick={() => advance(1)}
+          aria-label="Foto siguiente"
+        >
+          →
+        </button>
+      </div>
       <div
         className="album-choices"
         role="group"

@@ -2202,3 +2202,19 @@ details[open] > summary .icon {
     font-size: 11px;
   }
 }
+.plan-roadmap {
+  margin-top: clamp(22px, 5vw, 44px);
+  border: 1px solid #adb79f;
+  border-radius: 12px;
+  padding: clamp(18px, 4vw, 35px);
+  display: grid;
+  gap: 12px 24px;
+  align-items: start;
+}
+.plan-roadmap h3 { margin: 0 0 0.4rem; }
+.plan-roadmap p { max-width: 52ch; margin: 0; }
+.plan-roadmap ul { margin: 0; padding-left: 1.3rem; }
+.plan-roadmap .button { justify-self: start; }
+@media (min-width: 810px) {
+  .plan-roadmap { grid-template-columns: 1.25fr 1fr; }
+}

@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 test("la ficha de Renata permite consultar el horario y ensayar una confirmación sin salir", async ({
@@ -12,13 +13,26 @@ test("la ficha de Renata permite consultar el horario y ensayar una confirmació
     details.getByRole("listitem").filter({ hasText: "Alfombra de llegada" }),
   ).toContainText(/6:30/);
   await expect(
-    details.getByRole("link", { name: "Abrir en Google Maps" }),
+    details.getByRole("link", { name: "Abrir en Google Maps: Recepción" }),
   ).toHaveAttribute("href", /Museo%20de%20Arte%20Moderno/);
+  await expect(
+    details.getByRole("link", { name: "Abrir en Google Maps: Misa" }),
+  ).toHaveAttribute("href", /Iglesia%20de%20San%20Diego/);
+  await expect(
+    details
+      .getByRole("listitem")
+      .filter({ hasText: "Misa de acción de gracias" }),
+  ).toContainText(/5:00/);
   await expect(details.getByText("Fecha límite de confirmación")).toBeVisible();
 
   const download = page.waitForEvent("download");
   await details.getByRole("button", { name: "Añadir al calendario" }).click();
-  expect((await download).suggestedFilename()).toBe("preludia-demo-runway.ics");
+  const calendar = await download;
+  expect(calendar.suggestedFilename()).toBe("preludia-demo-runway.ics");
+  const contents = await readFile((await calendar.path())!, "utf8");
+  expect(contents.match(/BEGIN:VEVENT/g)).toHaveLength(2);
+  expect(contents).toContain("LOCATION:Iglesia de San Diego");
+  expect(contents).toContain("LOCATION:Museo de Arte Moderno de Bogotá");
 
   const url = page.url();
   const confirmation = details.getByRole("region", {
@@ -34,6 +48,8 @@ test("la ficha de Renata permite consultar el horario y ensayar una confirmació
   await expect(confirmation.getByLabel("Acompañantes")).toBeHidden();
   await expect(message).toContainText("No podré asistir");
   await expect(message).not.toContainText("3 personas");
-  await expect(confirmation.getByRole("link")).toHaveCount(0);
+  await expect(confirmation.locator('a[href^="https://wa.me/"]')).toHaveCount(
+    0,
+  );
   await expect(page).toHaveURL(url);
 });

@@ -564,3 +564,32 @@
     transition: none;
   }
 }
+
+.orbit-goodnight {
+  text-align: center;
+  padding: clamp(3.25rem, 10vw, 8rem) 1.25rem;
+  background: radial-gradient(ellipse at 50% 30%, #4b2e665e, transparent 64%);
+}
+
+.orbit-goodnight span {
+  color: #ebc7ff;
+  font-size: 1.7rem;
+}
+
+.orbit-goodnight h3 {
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  line-height: 0.98;
+  margin-block: 0.6rem 1.1rem;
+  letter-spacing: -0.045em;
+}
+
+.orbit-goodnight p {
+  max-width: 43ch;
+  margin-inline: auto;
+  color: var(--orbit-dim);
+}
+
+.orbit-goodnight i {
+  color: var(--orbit-ink);
+  font: italic 1.65rem var(--serif);
+}

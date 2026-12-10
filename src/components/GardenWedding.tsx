@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { asset } from "../config";
-import { Calendar, Countdown, Jump, Place, Reply } from "./demo-parts";
+import { demoLogistics, formatDemoTime } from "../lib/demo-logistics";
+import { Calendar, Countdown, Jump } from "./demo-parts";
 import type { DemoProps } from "./demo-parts";
+import { DemoConfirmation } from "./DemoGuestDetails";
 import "./garden-wedding.css";
 
 const leaves = ["romero", "olivo", "lavanda"] as const;
@@ -28,14 +30,8 @@ export function Garden({ demo }: DemoProps) {
     dateStyle: "long",
     timeZone: "America/Bogota",
   }).format(date);
-  const schedule = demo.schedule.map((event, index) => ({
-    event,
-    time: new Date(date.getTime() + [0, 60, 150][index] * 60_000),
-  }));
-  const timeFormat = new Intl.DateTimeFormat("es-CO", {
-    timeStyle: "short",
-    timeZone: "America/Bogota",
-  });
+  const { agenda, sites, access, gifts } = demoLogistics(demo);
+  const [site] = sites;
 
   return (
     <div className="garden-invitation">
@@ -49,21 +45,18 @@ export function Garden({ demo }: DemoProps) {
             fetchPriority="high"
           />
         </div>
-        <nav className="garden-nav" aria-label="Invitación de jardín">
+        <div className="garden-mark">
           <span className="garden-monogram" aria-label={demo.names}>
             {firstName[0]} <span>&amp;</span> {demo.names.split(" & ")[1]?.[0]}
           </span>
-          <Jump to="garden-story">Nuestra historia</Jump>
-          <Jump to="garden-day">La boda</Jump>
-          <Jump to="garden-reply">Confirmar</Jump>
-        </nav>
+        </div>
         <div className="garden-hero-copy">
           <p className="garden-kicker">Nos casamos</p>
           <p className="garden-names">{demo.names}</p>
           <h2>{demo.title}</h2>
           <time dateTime={demo.date}>{dateText}</time>
           <div className="garden-hero-actions">
-            <Jump to="garden-welcome">
+            <Jump to="garden-story">
               Ver la invitación <span aria-hidden="true">↓</span>
             </Jump>
           </div>
@@ -130,7 +123,12 @@ export function Garden({ demo }: DemoProps) {
         </div>
       </section>
 
-      <section className="garden-day" id="garden-day" tabIndex={-1}>
+      <section
+        className="garden-day"
+        id={`datos-${demo.id}`}
+        aria-label="Datos del evento"
+        tabIndex={-1}
+      >
         <div className="garden-day-heading">
           <p className="garden-kicker">El día de la boda</p>
           <h3>Nos vemos entre los árboles.</h3>
@@ -150,12 +148,12 @@ export function Garden({ demo }: DemoProps) {
           <div className="garden-landmarks">
             <h4>El programa</h4>
             <ol>
-              {schedule.map(({ event, time }) => (
-                <li key={event}>
-                  <time dateTime={time.toISOString()}>
-                    {timeFormat.format(time)}
+              {agenda.map(({ label, date }) => (
+                <li key={label}>
+                  <time dateTime={date.toISOString()}>
+                    {formatDemoTime(date)}
                   </time>
-                  <b>{event}</b>
+                  <b>{label}</b>
                 </li>
               ))}
             </ol>
@@ -163,32 +161,37 @@ export function Garden({ demo }: DemoProps) {
           <div className="garden-fieldnotes">
             <div>
               <p className="garden-kicker">Cómo llegar</p>
-              <Place demo={demo} label="Abrir el mapa" />
+              <div className="route-place">
+                <b>{site.name}</b>
+                <span>{site.area}</span>
+                <a href={site.mapUrl} target="_blank" rel="noreferrer">
+                  Abrir el mapa ↗
+                </a>
+              </div>
+              {access && <p>{access}</p>}
             </div>
             <div>
               <p className="garden-kicker">Qué ponerte</p>
               <p>{demo.dress}</p>
             </div>
-            <div>
-              <p className="garden-kicker">Regalos</p>
-              <p>
-                Lo más bonito será compartir el día contigo. Si quieres dejarnos
-                algo, escribe una nota para nuestro libro.
-              </p>
-            </div>
+            {gifts && (
+              <div>
+                <p className="garden-kicker">Regalos</p>
+                <p>{gifts}</p>
+              </div>
+            )}
             <Calendar demo={demo} />
           </div>
         </div>
       </section>
       <section className="garden-reply" id="garden-reply" tabIndex={-1}>
-        <Branch className="garden-branch" />
-        <p className="garden-kicker">Reserva tu lugar</p>
-        <Reply
-          title="¿Brindas con nosotros?"
-          yes="Sí, allí estaré"
-          no="No podré asistir"
-        />
-        <p className="garden-signature">Con cariño, {demo.names}.</p>
+        <div>
+          <Branch className="garden-branch" />
+          <h3>¿Brindas con nosotros?</h3>
+          <p className="garden-signature">Con cariño, {demo.names}.</p>
+          <Jump to={`album-${demo.id}`}>Ver nuestras fotos ↗</Jump>
+        </div>
+        <DemoConfirmation demo={demo} />
       </section>
     </div>
   );

@@ -65,14 +65,10 @@
     linear-gradient(90deg, #13282054, transparent 62%);
 }
 
-.garden-nav {
-  gap: 0.1rem clamp(0.75rem, 2.2vw, 2.5rem) !important;
-  padding: 0.6rem clamp(0.9rem, 4vw, 3.5rem);
-  border-bottom: 1px solid #fff3cf50;
-  min-height: 3.8rem;
+.garden-mark {
+  margin: 1.1rem clamp(1.05rem, 4vw, 3.5rem);
 }
 
-.garden-nav a,
 .garden-hero-actions a {
   display: inline-flex;
   align-items: center;
@@ -82,15 +78,6 @@
   text-decoration: none;
 }
 
-.garden-nav a {
-  font-size: 0.81rem;
-  font-weight: 650;
-  text-shadow: 0 1px 8px #112219;
-}
-
-.garden-nav a:hover {
-  text-decoration: underline;
-}
 .garden-monogram {
   margin-right: auto;
   padding: 0.23rem 0.62rem;
@@ -385,8 +372,7 @@
 .garden-fieldnotes .route-place {
   margin: 0;
 }
-.garden-fieldnotes > button,
-.garden-reply .route-options button {
+.garden-fieldnotes > button {
   padding-inline: 1rem;
   border-radius: 99px;
   font-size: 0.82rem;
@@ -398,11 +384,12 @@
 }
 .garden-reply {
   display: grid;
-  place-items: center;
-  padding: clamp(2.2rem, 6vw, 4.6rem) 1.2rem;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(1.45rem, 6vw, 5rem);
+  align-items: center;
+  padding: clamp(2.2rem, 6vw, 5.7rem) clamp(1.2rem, 6vw, 5rem);
   background: #233d2e;
   color: #fff6df;
-  text-align: center;
 }
 
 .garden-reply .garden-branch {
@@ -410,38 +397,22 @@
   color: #dbba79;
   margin-bottom: 0.7rem;
 }
-.garden-reply .garden-kicker {
-  color: #f6d496;
-}
-.garden-reply h3 {
-  margin-inline: auto;
-}
-.garden-reply .route-options {
-  justify-content: center;
-}
-.garden-reply .route-options button[aria-pressed="true"],
-.garden-reply .route-options button:hover {
-  background: #fff0cc;
-  color: #233d2e;
-}
-
-.garden-reply .route-reply p {
-  margin-inline: auto;
+.garden-reply > div > h3 {
+  font: 500 clamp(2.6rem, 6vw, 5.4rem)/0.92 var(--serif);
 }
 .garden-reply .garden-signature {
-  margin: 1.2rem 0 0;
+  margin: 1.2rem 0 0.6rem;
   font: italic 500 1.32rem/1.15 var(--serif);
+}
+.garden-reply > div > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 @media (max-width: 650px) {
-  .garden-nav {
-    gap: 0.1rem 0.75rem !important;
-  }
   .garden-monogram {
     font-size: 1.17rem;
-  }
-  .garden-nav a {
-    font-size: 0.68rem;
   }
   .garden-hero {
     min-height: clamp(30rem, 79svh, 42rem);
@@ -465,7 +436,8 @@
     border-left: 0;
   }
   .garden-story,
-  .garden-day-layout {
+  .garden-day-layout,
+  .garden-reply {
     grid-template-columns: minmax(0, 1fr);
   }
   .garden-story-photo {
@@ -480,13 +452,6 @@
 }
 
 @media (max-width: 355px) {
-  .garden-nav {
-    gap: 0.1rem 0.53rem !important;
-    padding-inline: 0.66rem;
-  }
-  .garden-nav a {
-    font-size: 0.64rem;
-  }
   .garden-monogram {
     padding-inline: 0.4rem;
   }

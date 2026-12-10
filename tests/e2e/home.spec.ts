@@ -279,7 +279,7 @@ test("all twenty catalog links open the correct demo from a fresh URL", async ({
   );
   const all = [...wedding, ...fifteen];
   expect(new Set(all.map(([href]) => href)).size).toBe(20);
-  const paths = new Set<string>();
+  const interactionPaths = new Set<string>();
   for (const [href, label] of all) {
     const id = href!.split("/").filter(Boolean).at(-1);
     await page.goto(`./#demo-${id}`);
@@ -291,11 +291,16 @@ test("all twenty catalog links open the correct demo from a fresh URL", async ({
     await expect(experience.getByRole("heading", { level: 2 })).toHaveText(
       label!.replace("Abrir demo: ", ""),
     );
-    const signature = await experience.evaluate((element) => {
-      const route = element.firstElementChild!;
-      return [...route.children].map((child) => child.tagName).join("/");
-    });
-    paths.add(signature);
+    const signature = await experience
+      .locator("button:not(.guest-confirmation button), a[href^='#'], summary")
+      .evaluateAll((controls) =>
+        controls
+          .slice(0, 6)
+          .map((control) => control.textContent?.trim())
+          .join("|"),
+      );
+    expect(signature).toBeTruthy();
+    interactionPaths.add(signature);
     expect(
       await dialog.evaluate(
         (element) => element.scrollWidth <= element.clientWidth,
@@ -303,7 +308,7 @@ test("all twenty catalog links open the correct demo from a fresh URL", async ({
       `The demo ${href} fits the viewport`,
     ).toBe(true);
   }
-  expect(paths.size).toBeGreaterThanOrEqual(14);
+  expect(interactionPaths.size).toBe(20);
 });
 
 test("the arcade, comic and cake respond to guest input", async ({

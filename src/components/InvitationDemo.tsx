@@ -5,6 +5,7 @@ import type { DemoProps } from "./demo-parts";
 import { Icon } from "./Icon";
 import { DemoGallery } from "./DemoGallery";
 import { DemoGuestDetails } from "./DemoGuestDetails";
+import { PremiumDemo } from "./PremiumDemo";
 import { Jump } from "./demo-parts";
 import { asset } from "../config";
 import { demoPagePath } from "../lib/demo-pages";
@@ -61,6 +62,22 @@ const soundtracks: Readonly<Record<string, string>> = {
   cine: "Antes del estreno",
   orbita: "Primera luz",
   arcade: "Un nivel más",
+  marea: "Brisa de regreso",
+  correo: "Una carta más",
+  cordillera: "Entre montañas",
+  vinilo: "La cara que falta",
+  archivo: "Domingo temprano",
+  atelier: "A la luz de la mesa",
+  origami: "Primer pliegue",
+  vitral: "Luz de la tarde",
+  runway: "La última pasada",
+  mariposa: "Alas de papel",
+  mixtape: "Lado de verano",
+  manga: "La viñeta final",
+  aurora: "Luz boreal",
+  cereza: "Batido de cereza",
+  selva: "Sendero de faroles",
+  glaseado: "La primera porción",
 };
 
 export function InvitationDemo({
@@ -177,8 +194,11 @@ export function InvitationDemo({
       <div className={`demo-route demo-route-${demo.id}`}>
         <Route demo={demo} />
       </div>
-      <DemoGuestDetails demo={demo} confirmationOnly={demo.id === "orbita"} />
+      {demo.type === "15 años" && (
+        <DemoGuestDetails demo={demo} confirmationOnly={demo.id === "orbita"} />
+      )}
       <DemoGallery demo={demo} />
+      <PremiumDemo demo={demo} />
       <footer className="experience-end">
         {standalone && (
           <p className="standalone-disclosure">

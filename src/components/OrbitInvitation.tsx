@@ -226,6 +226,20 @@ export function Orbit({ demo }: DemoProps) {
           </div>
         </div>
       </section>
+      <section
+        className="orbit-goodnight"
+        aria-labelledby="orbit-goodnight-title"
+      >
+        <span aria-hidden="true">✦</span>
+        <h3 id="orbit-goodnight-title">La última estrella es tuya.</h3>
+        <p>
+          Cuando se apaguen las luces, mira hacia arriba una vez más conmigo.
+          Voy a querer acordarme de quién estaba a mi lado.
+        </p>
+        <p>
+          <i>Valentina</i>
+        </p>
+      </section>
     </div>
   );
 }

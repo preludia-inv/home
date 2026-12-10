@@ -30,9 +30,9 @@ public/                 Fotografía, favicon y tarjeta social
 .github/workflows/      Validación y GitHub Pages
 ```
 
-El Home usa anclas. Cada demo también tiene una página estática, por ejemplo `/home/demos/orbita/`, con metadatos y portada propios para compartir. Los enlaces anteriores como `/home/#demo-jardin` siguen abriendo la vista de portafolio. Cada recorrido conserva su navegación y ofrece un acceso directo a fecha, mapa, calendario, programa con horas y vista previa de confirmación por WhatsApp. Las respuestas de prueba quedan en pantalla y los mapas abren lugares de referencia.
+El Home usa anclas. Cada demo también tiene una página estática, por ejemplo `/home/demos/orbita/`, con metadatos y portada propios para compartir. Los enlaces anteriores como `/home/#demo-jardin` siguen abriendo la vista de portafolio. Cada recorrido conserva su navegación y ofrece un acceso directo a fecha, mapa, calendario, programa con horas y vista previa de confirmación por WhatsApp. Cuando hay varias sedes, la demo muestra el horario y acceso de cada una. Las respuestas de prueba quedan en pantalla y los mapas abren lugares de referencia.
 
-La [dirección fotográfica de las demos](docs/fotografia-demos.md) identifica el origen de las imágenes ficticias. Las pistas instrumentales de Jardín, Cine, Órbita y Arcade son originales y se reproducen a petición. Los [escenarios de capacidad de Premium](docs/premium.md) documentan el alcance de la oferta y el tiempo que requiere cada pedido. La [evaluación de regalos digitales](docs/regalos-digitales.md) recoge esa línea de trabajo.
+La [dirección fotográfica de las demos](docs/fotografia-demos.md) identifica el origen de las imágenes ficticias. Las veinte pistas instrumentales son originales y se reproducen a petición. Los [escenarios de capacidad de Premium](docs/premium.md) documentan el alcance de la oferta y el tiempo que requiere cada pedido. La [evaluación de regalos digitales](docs/regalos-digitales.md) recoge esa línea de trabajo.
 
 ## Desarrollo y validación
 
@@ -76,9 +76,9 @@ Fotografías y música se coordinan después por WhatsApp. Evitamos subir archiv
 ## Planes y futuras invitaciones
 
 - **Esencial — $49.000 COP:** diseño personalizado, enlace general, fotos/música, cuenta regresiva, mapas, detalles del evento, animaciones suaves y confirmación por WhatsApp al anfitrión. Hasta **2 rondas** de cambios agrupados.
-- **Premium — $99.000 COP:** todo Esencial, dirección visual y narrativa a medida, una interacción especial acordada, portada para compartir y QR del enlace general. Hasta **3 rondas**. Panel, cupos y enlaces individuales están en desarrollo y quedan fuera del precio actual.
+- **Premium — $99.000 COP:** todo Esencial, dirección visual y narrativa a medida, una interacción especial acordada, portada para compartir, QR del enlace general e itinerario con mapas por sede cuando aplica. Hasta **3 rondas**.
 
-Estos son los planes del servicio; **RSVP y backend Premium no están implementados en este Home**. Disponibilidad, entrega, publicación y alcance se acuerdan con el cliente antes de confirmar el pedido. El enlace “Acceso anfitriones” muestra honestamente el estado próximo; puede apuntar luego a un portal externo con la variable indicada.
+El pase privado con cupos y mesa, el panel y el control de ingreso son funciones previstas para Premium. El portafolio permite ensayarlas con familias ficticias y estado en memoria. La oferta actual usa confirmaciones por WhatsApp. Disponibilidad, entrega, publicación y alcance se acuerdan antes de confirmar el pedido. “Acceso anfitriones” puede apuntar a un futuro portal externo con la variable indicada.
 
 El futuro `preludia-invitation-starter` reunirá utilidades en otro repositorio. Cada invitación tendrá libertad de estructura, layout, tipografía, animación y experiencia, sin renderer obligatorio.
 

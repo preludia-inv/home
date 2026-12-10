@@ -1,7 +1,8 @@
-import { useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import { demoMapUrl } from "../demos";
 import type { Demo } from "../demos";
+import { buildDemoCalendar, demoLogistics } from "../lib/demo-logistics";
 import { DemoArt } from "./DemoArt";
 import { DemoFeature } from "./DemoFeature";
 
@@ -27,13 +28,17 @@ const getClockSeconds = () => Math.floor(Date.now() / 1000);
 const getServerClock = () => null;
 
 export function Countdown({ demo }: DemoProps) {
+  const start = useMemo(
+    () => demoLogistics(demo).sites[0].arrival.getTime(),
+    [demo],
+  );
   const now = useSyncExternalStore(
     subscribeToClock,
     getClockSeconds,
     getServerClock,
   );
   if (now === null) return null;
-  const seconds = Math.max(0, Math.floor(Date.parse(demo.date) / 1000) - now);
+  const seconds = Math.max(0, Math.floor(start / 1000) - now);
   if (!seconds) return <small>La fecha de esta demo ya pasó.</small>;
   return (
     <div className="route-clock" role="group" aria-label="Cuenta regresiva">
@@ -71,30 +76,8 @@ export function Calendar({
   label = "Guardar fecha de ejemplo",
 }: DemoProps & { label?: string }) {
   function download() {
-    const time = (millis: number) =>
-      new Date(millis).toISOString().replace(/[-:]|\.\d{3}/g, "");
-    const safe = (value: string) =>
-      value
-        .replaceAll("\\", "\\\\")
-        .replace(/\r?\n/g, "\\n")
-        .replace(/[,;]/g, (char) => "\\" + char);
-    const start = Date.parse(demo.date);
-    const lines = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Preludia//Demos//ES",
-      "BEGIN:VEVENT",
-      `UID:${demo.id}-demo@preludia`,
-      `DTSTAMP:${time(Date.now())}`,
-      `DTSTART:${time(start)}`,
-      `DTEND:${time(start + 7200000)}`,
-      `SUMMARY:${safe(`Demo ficticia de Preludia: ${demo.title}`)}`,
-      `LOCATION:${safe(demo.venue)}`,
-      "END:VEVENT",
-      "END:VCALENDAR",
-    ];
     const url = URL.createObjectURL(
-      new Blob([lines.join("\r\n"), "\r\n"], {
+      new Blob([buildDemoCalendar(demo)], {
         type: "text/calendar;charset=utf-8",
       }),
     );

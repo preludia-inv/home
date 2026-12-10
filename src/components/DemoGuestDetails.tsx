@@ -1,33 +1,14 @@
 import { useState } from "react";
-import type { Demo } from "../demos";
-import { Calendar, Countdown, DateText, Place } from "./demo-parts";
+import {
+  demoLogistics,
+  formatDemoDateTime,
+  formatDemoTime,
+  googleDemoCalendar,
+} from "../lib/demo-logistics";
+import { Calendar, Countdown, Jump } from "./demo-parts";
 import type { DemoProps } from "./demo-parts";
 import { Icon } from "./Icon";
 import "./demo-guest-details.css";
-
-// Timings are illustrative and anchored to the advertised arrival time.
-const scheduleMinutes: Record<string, readonly [number, number, number]> = {
-  jardin: [0, 60, 150],
-  cine: [0, 45, 120],
-  marea: [0, 60, 135],
-  correo: [0, 60, 120],
-  cordillera: [0, 90, 150],
-  vinilo: [0, 60, 150],
-  archivo: [0, 45, 120],
-  atelier: [0, 60, 180],
-  origami: [0, 45, 120],
-  vitral: [0, 45, 120],
-  orbita: [0, 60, 120],
-  arcade: [0, 45, 120],
-  runway: [0, 60, 120],
-  mariposa: [0, 75, 135],
-  mixtape: [0, 60, 120],
-  manga: [0, 45, 90],
-  aurora: [0, 60, 120],
-  cereza: [0, 45, 105],
-  selva: [0, 75, 135],
-  glaseado: [0, 60, 110],
-};
 
 const countdownInRoute = new Set([
   "jardin",
@@ -39,16 +20,13 @@ const countdownInRoute = new Set([
 ]);
 
 const timeZone = "America/Bogota";
-const timeFormat = new Intl.DateTimeFormat("es-CO", {
-  timeStyle: "short",
-  timeZone,
-});
 const dateFormat = new Intl.DateTimeFormat("es-CO", {
   dateStyle: "long",
   timeZone,
 });
 
-function DemoConfirmation({ demo, deadline }: { demo: Demo; deadline: Date }) {
+export function DemoConfirmation({ demo }: DemoProps) {
+  const deadline = new Date(Date.parse(demo.date) - 14 * 86_400_000);
   const [name, setName] = useState("Camila Gómez");
   const [attending, setAttending] = useState(true);
   const [companions, setCompanions] = useState(0);
@@ -135,6 +113,11 @@ function DemoConfirmation({ demo, deadline }: { demo: Demo; deadline: Date }) {
       <p className="guest-form-note">
         La vista previa se queda en esta página.
       </p>
+      <div className="guest-premium-link">
+        <Jump to={`premium-${demo.id}`}>
+          Probar el pase familiar de Premium
+        </Jump>
+      </div>
     </section>
   );
 }
@@ -143,16 +126,16 @@ export function DemoGuestDetails({
   demo,
   confirmationOnly = false,
 }: DemoProps & { confirmationOnly?: boolean }) {
-  const start = Date.parse(demo.date);
-  const deadline = new Date(start - 14 * 86_400_000);
   if (confirmationOnly) {
     return (
       <section className="guest-details guest-details-compact">
-        <DemoConfirmation demo={demo} deadline={deadline} />
+        <DemoConfirmation demo={demo} />
       </section>
     );
   }
-  const times = scheduleMinutes[demo.id] ?? [0, 60, 120];
+  const { sites, agenda, access, travel, gifts } = demoLogistics(demo);
+  const celebrationStart = sites[0].arrival;
+  const multiVenue = sites.length > 1;
   const titleId = `datos-title-${demo.id}`;
 
   return (
@@ -170,33 +153,94 @@ export function DemoGuestDetails({
         <div className="guest-details-grid">
           <div className="guest-logistics">
             <div className="guest-datetime">
-              <DateText demo={demo} />
+              <time dateTime={celebrationStart.toISOString()}>
+                {formatDemoDateTime(celebrationStart)}
+              </time>
               <Calendar demo={demo} label="Añadir al calendario" />
             </div>
             {!countdownInRoute.has(demo.id) && <Countdown demo={demo} />}
-            <Place demo={demo} label="Abrir en Google Maps" />
+            <div className="guest-venues">
+              {sites.map((site) => (
+                <article className="guest-venue" key={site.name}>
+                  <div className="guest-venue-meta">
+                    <span>{site.title}</span>
+                    <time dateTime={site.arrival.toISOString()}>
+                      {formatDemoTime(site.arrival)}
+                    </time>
+                  </div>
+                  <h3>{site.name}</h3>
+                  <p>
+                    {site.area && (
+                      <>
+                        {site.area}
+                        <br />
+                      </>
+                    )}
+                    {demo.city}, Colombia
+                  </p>
+                  <a
+                    href={site.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={
+                      multiVenue
+                        ? `Abrir en Google Maps: ${site.title}`
+                        : undefined
+                    }
+                  >
+                    Abrir en Google Maps <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href={googleDemoCalendar(demo, site)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Google Calendar: ${site.title}`}
+                  >
+                    Google Calendar <span aria-hidden="true">↗</span>
+                  </a>
+                </article>
+              ))}
+            </div>
             <div className="guest-schedule">
               <h3>Programa</h3>
               <ol>
-                {demo.schedule.map((event, index) => {
-                  const time = new Date(start + times[index] * 60_000);
-                  return (
-                    <li key={event}>
-                      <time dateTime={time.toISOString()}>
-                        {timeFormat.format(time)}
-                      </time>
-                      <span>{event}</span>
-                    </li>
-                  );
-                })}
+                {agenda.map(({ label, date, site }) => (
+                  <li key={label}>
+                    <time dateTime={date.toISOString()}>
+                      {formatDemoTime(date)}
+                    </time>
+                    <span>
+                      {label}
+                      {multiVenue && <small>{site.name}</small>}
+                    </span>
+                  </li>
+                ))}
               </ol>
             </div>
-            <dl className="guest-attire">
-              <dt>Vestuario sugerido</dt>
-              <dd>{demo.dress}</dd>
+            <dl className="guest-field-notes">
+              <div>
+                <dt>Vestuario sugerido</dt>
+                <dd>{demo.dress}</dd>
+              </div>
+              <div>
+                <dt>Al llegar</dt>
+                <dd>{access}</dd>
+              </div>
+              {travel && (
+                <div>
+                  <dt>Entre los lugares</dt>
+                  <dd>{travel}</dd>
+                </div>
+              )}
+              {gifts && (
+                <div>
+                  <dt>Si quieres dejar un detalle</dt>
+                  <dd>{gifts}</dd>
+                </div>
+              )}
             </dl>
           </div>
-          <DemoConfirmation demo={demo} deadline={deadline} />
+          <DemoConfirmation demo={demo} />
         </div>
       </div>
     </section>

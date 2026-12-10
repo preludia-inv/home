@@ -5,6 +5,7 @@ import "./styles.css";
 import "./experiences.css";
 import "./demo-routes.css";
 import "./demo-presentation.css";
+import "./demo-themes.css";
 import App, { StandaloneInvitation } from "./App";
 import { demoIdFromPath } from "./lib/demo-pages";
 

@@ -1,0 +1,185 @@
+.experience-jardin {
+  --scene-base: #172a21;
+  --scene-ink: #f4f1e2;
+  --scene-accent: #d9e6be;
+  --scene-paper: #e9eee2;
+  --scene-paper-ink: #1f382a;
+}
+.experience-cine {
+  --scene-base: #24181b;
+  --scene-ink: #fff2ea;
+  --scene-accent: #ffd0be;
+  --scene-paper: #f2e6de;
+  --scene-paper-ink: #452126;
+}
+.experience-marea {
+  --scene-base: #113b48;
+  --scene-ink: #f0faff;
+  --scene-accent: #c0e2e9;
+  --scene-paper: #e4f1f3;
+  --scene-paper-ink: #164652;
+}
+.experience-correo {
+  --scene-base: #3a1721;
+  --scene-ink: #fff1e5;
+  --scene-accent: #ecc4b8;
+  --scene-paper: #f1e5d8;
+  --scene-paper-ink: #662d41;
+}
+.experience-cordillera {
+  --scene-base: #243126;
+  --scene-ink: #f8f9e6;
+  --scene-accent: #d2e4b2;
+  --scene-paper: #e7ebd9;
+  --scene-paper-ink: #2b452a;
+}
+.experience-vinilo {
+  --scene-base: #231718;
+  --scene-ink: #fff1e2;
+  --scene-accent: #ffd098;
+  --scene-paper: #f4e3d3;
+  --scene-paper-ink: #5f2e24;
+}
+.experience-archivo {
+  --scene-base: #212323;
+  --scene-ink: #f9f6ef;
+  --scene-accent: #e4deca;
+  --scene-paper: #eeebe1;
+  --scene-paper-ink: #37352c;
+}
+.experience-atelier {
+  --scene-base: #2e1b17;
+  --scene-ink: #fff4e3;
+  --scene-accent: #ebc09f;
+  --scene-paper: #f2dfce;
+  --scene-paper-ink: #5a3024;
+}
+.experience-origami {
+  --scene-base: #39232a;
+  --scene-ink: #fff7ef;
+  --scene-accent: #f6d3cf;
+  --scene-paper: #f3e8e5;
+  --scene-paper-ink: #5f2230;
+}
+.experience-vitral {
+  --scene-base: #2e1c3b;
+  --scene-ink: #fff5e1;
+  --scene-accent: #ffd594;
+  --scene-paper: #f3e9e0;
+  --scene-paper-ink: #57325c;
+}
+.experience-orbita {
+  --scene-base: #19132e;
+  --scene-ink: #fbf4ff;
+  --scene-accent: #e9daff;
+  --scene-paper: #eae1f5;
+  --scene-paper-ink: #40265e;
+}
+.experience-arcade {
+  --scene-base: #24173b;
+  --scene-ink: #f5fdda;
+  --scene-accent: #d4ff82;
+  --scene-paper: #eef6d8;
+  --scene-paper-ink: #383852;
+}
+.experience-runway {
+  --scene-base: #461824;
+  --scene-ink: #fff4f1;
+  --scene-accent: #fcc7c0;
+  --scene-paper: #f7e2df;
+  --scene-paper-ink: #6e2639;
+}
+.experience-mariposa {
+  --scene-base: #41293a;
+  --scene-ink: #fff5f4;
+  --scene-accent: #fbc7d6;
+  --scene-paper: #f8e5ed;
+  --scene-paper-ink: #5f3a53;
+}
+.experience-mixtape {
+  --scene-base: #352456;
+  --scene-ink: #fff6d5;
+  --scene-accent: #ffd68e;
+  --scene-paper: #ffecd3;
+  --scene-paper-ink: #58365d;
+}
+.experience-manga {
+  --scene-base: #362719;
+  --scene-ink: #fff7e4;
+  --scene-accent: #ffda8e;
+  --scene-paper: #ffedc9;
+  --scene-paper-ink: #584121;
+}
+.experience-aurora {
+  --scene-base: #17313a;
+  --scene-ink: #effffd;
+  --scene-accent: #b5efdb;
+  --scene-paper: #e0f2ec;
+  --scene-paper-ink: #254f58;
+}
+.experience-cereza {
+  --scene-base: #4b1e35;
+  --scene-ink: #fff0f5;
+  --scene-accent: #ffc3d7;
+  --scene-paper: #f9e0eb;
+  --scene-paper-ink: #682646;
+}
+.experience-selva {
+  --scene-base: #1b3227;
+  --scene-ink: #f2f9e6;
+  --scene-accent: #d3eac0;
+  --scene-paper: #e7efdd;
+  --scene-paper-ink: #325240;
+}
+.experience-glaseado {
+  --scene-base: #512b39;
+  --scene-ink: #fff4ec;
+  --scene-accent: #ffd2bc;
+  --scene-paper: #fae6df;
+  --scene-paper-ink: #713a48;
+}
+
+.experience .experience-top {
+  background: var(--scene-base, #171611);
+  color: var(--scene-ink, #f9f3e7);
+}
+.experience .experience-tools :is(a, button) {
+  color: var(--scene-ink, #f9f3e7);
+}
+.experience .experience-label small {
+  color: var(--scene-accent, #dfd2bd);
+}
+.experience .demo-album,
+.experience .album-photo figcaption {
+  background: var(--scene-base, #171611);
+  color: var(--scene-ink, #f9f3e7);
+}
+.experience .album-heading p {
+  color: var(--scene-accent, #f9f3e7);
+}
+.experience .album-choices button {
+  border-color: var(--scene-accent, #ad977c);
+  color: var(--scene-ink, #fbf1dd);
+}
+.experience .album-choices button[aria-pressed="true"] {
+  background: var(--scene-accent, #fbf1dd);
+  color: var(--scene-base, #211b15);
+}
+.album-navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 30px);
+  margin-top: 13px;
+}
+.album-navigation button {
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+.experience .experience-end {
+  background: var(--scene-base, #27241c);
+  color: var(--scene-ink, #f9f3e7);
+}

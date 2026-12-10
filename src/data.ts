@@ -21,8 +21,15 @@ export const premiumFeatures = [
   "Dirección visual y narrativa a medida",
   "Una interacción especial acordada contigo",
   "Portada personalizada para compartir el enlace",
+  "Itinerario con mapas por sede cuando hay varios lugares",
   "Código QR para compartir el enlace general",
   "Hasta 3 rondas de ajustes",
+];
+
+export const premiumPlannedFeatures = [
+  "Pase privado por familia con cupos y mesa asignada",
+  "Panel para consultar confirmaciones y pendientes",
+  "Control de ingreso para el día del evento",
 ];
 
 export const faqs = [
@@ -49,7 +56,12 @@ export const faqs = [
   {
     question: "¿Cómo funciona la confirmación de asistencia?",
     answer:
-      "En ambos planes, el invitado puede abrir WhatsApp con un mensaje para avisar al anfitrión si asistirá. El panel privado, los cupos y los enlaces individuales están en desarrollo.",
+      "En ambos planes, el invitado puede abrir WhatsApp con un mensaje para avisar al anfitrión si asistirá.",
+  },
+  {
+    question: "¿El pase familiar y el panel se pueden contratar hoy?",
+    answer:
+      "Son funciones previstas para Premium. Puedes ensayarlas con datos ficticios en el portafolio. El Premium que se contrata hoy incluye la experiencia creativa y la confirmación por WhatsApp.",
   },
   {
     question: "¿Cuánto tarda y por cuánto tiempo estará disponible?",

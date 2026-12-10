@@ -91,7 +91,7 @@ test("Órbita opens with its own date, themed story, opt-in music and a safe con
   await expect(confirm.getByLabel("Mensaje de ejemplo")).toContainText(
     "Soy Diana. Confirmo mi asistencia. Seremos 3 personas en total.",
   );
-  await expect(confirm.getByRole("link")).toHaveCount(0);
+  await expect(confirm.locator('a[href^="https://wa.me/"]')).toHaveCount(0);
 });
 
 function escapeHtml(text: string) {
