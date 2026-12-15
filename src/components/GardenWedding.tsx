@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { asset } from "../config";
-import { demoLogistics, formatDemoTime } from "../lib/demo-logistics";
+import {
+  demoLogistics,
+  formatDemoTime,
+  googleDemoCalendar,
+} from "../lib/demo-logistics";
+import { DemoGallery } from "./DemoGallery";
 import { Calendar, Countdown, Jump } from "./demo-parts";
 import type { DemoProps } from "./demo-parts";
 import { DemoConfirmation } from "./DemoGuestDetails";
@@ -24,6 +29,7 @@ function Branch({ className = "" }: { className?: string }) {
 
 export function Garden({ demo }: DemoProps) {
   const [chapter, setChapter] = useState(0);
+  const [bouquet, setBouquet] = useState<number[]>([]);
   const firstName = demo.names.split(" & ")[0];
   const date = new Date(demo.date);
   const dateText = new Intl.DateTimeFormat("es-CO", {
@@ -34,14 +40,19 @@ export function Garden({ demo }: DemoProps) {
   const [site] = sites;
 
   return (
-    <div className="garden-invitation">
+    <div className="garden-invitation wed">
       <header className="garden-hero">
+        <div className="garden-wreath" aria-hidden="true">
+          <Branch />
+          <Branch />
+          <Branch />
+        </div>
         <div className="garden-hero-image">
           <img
             src={asset("images/portraits/jardin.webp")}
             alt={`${demo.names}, retrato ficticio de la pareja en el jardín`}
-            width="1200"
-            height="1600"
+            width="1536"
+            height="1024"
             fetchPriority="high"
           />
         </div>
@@ -57,7 +68,7 @@ export function Garden({ demo }: DemoProps) {
           <time dateTime={demo.date}>{dateText}</time>
           <div className="garden-hero-actions">
             <Jump to="garden-story">
-              Ver la invitación <span aria-hidden="true">↓</span>
+              Abrir el herbario <span aria-hidden="true">↓</span>
             </Jump>
           </div>
         </div>
@@ -80,9 +91,10 @@ export function Garden({ demo }: DemoProps) {
         <div className="garden-story-photo">
           <img
             src={asset(`images/portraits/jardin${gardenPhotos[chapter]}.webp`)}
-            alt=""
-            width="960"
-            height="641"
+            key={chapter}
+            alt={`Recuerdo de ${demo.names} · ${demo.moments[chapter][0]}`}
+            width={chapter === 2 ? 1536 : 1080}
+            height={chapter === 2 ? 1024 : 724}
             loading="lazy"
           />
           <span aria-hidden="true">
@@ -104,12 +116,29 @@ export function Garden({ demo }: DemoProps) {
                 key={plant}
                 aria-pressed={chapter === index}
                 aria-controls="garden-memory"
-                onClick={() => setChapter(index)}
+                onClick={() => {
+                  setChapter(index);
+                  setBouquet((existing) =>
+                    existing.includes(index) ? existing : [...existing, index],
+                  );
+                }}
               >
-                <span aria-hidden="true">0{index + 1}</span>
+                <Branch />
                 {plant}
               </button>
             ))}
+          </div>
+          <div className="garden-bouquet" aria-live="polite">
+            <div aria-hidden="true">
+              {bouquet.map((index) => (
+                <Branch key={index} className={"sprig-" + index} />
+              ))}
+            </div>
+            <p>
+              {bouquet.length === 3
+                ? "Ya tienes las tres ramas de nuestro ramo. Llévalas contigo hasta el invernadero."
+                : "Toca las ramas para reunir los recuerdos de nuestro ramo."}
+            </p>
           </div>
           <div id="garden-memory" className="garden-memory" aria-live="polite">
             <div
@@ -123,6 +152,7 @@ export function Garden({ demo }: DemoProps) {
         </div>
       </section>
 
+      <DemoGallery demo={demo} />
       <section
         className="garden-day"
         id={`datos-${demo.id}`}
@@ -138,8 +168,8 @@ export function Garden({ demo }: DemoProps) {
           <img
             src={asset("images/portraits/jardin-detail.webp")}
             alt="Mesa larga con flores y velas bajo un invernadero al atardecer"
-            width="1600"
-            height="1000"
+            width="1536"
+            height="1024"
             loading="lazy"
           />
           <figcaption>Una mesa bajo el invernadero</figcaption>
@@ -166,6 +196,13 @@ export function Garden({ demo }: DemoProps) {
                 <span>{site.area}</span>
                 <a href={site.mapUrl} target="_blank" rel="noreferrer">
                   Abrir el mapa ↗
+                </a>
+                <a
+                  href={googleDemoCalendar(demo, site)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Google Calendar ↗
                 </a>
               </div>
               {access && <p>{access}</p>}

@@ -1,13 +1,14 @@
-import { useState } from "react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   demoLogistics,
   formatDemoTime,
   googleDemoCalendar,
 } from "../lib/demo-logistics";
-import { Calendar, Countdown, DateText, Feature, Jump } from "./demo-parts";
+import type { DemoSite } from "../lib/demo-logistics";
+import { Calendar, Countdown, Jump } from "./demo-parts";
 import type { DemoProps } from "./demo-parts";
 import { DemoConfirmation } from "./DemoGuestDetails";
+import { DemoGallery } from "./DemoGallery";
 import { WeddingPortrait } from "./WeddingPortrait";
 import "../wedding-editorial.css";
 
@@ -26,227 +27,200 @@ function WeddingDate({ demo }: DemoProps) {
   );
 }
 
-function WeddingProgram({ demo }: DemoProps) {
-  const { agenda } = demoLogistics(demo);
-  return (
-    <div className="wedding-program">
-      <h3>Itinerario</h3>
-      <ol>
-        {agenda.map(({ label, date }) => (
-          <li key={label}>
-            <time dateTime={date.toISOString()}>{formatDemoTime(date)}</time>
-            <span>{label}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
+function Time({ date }: { date: Date }) {
+  return <time dateTime={date.toISOString()}>{formatDemoTime(date)}</time>;
 }
 
-function WeddingVenues({ demo }: DemoProps) {
-  const { sites, access, travel } = demoLogistics(demo);
+function Directions({ demo, site }: DemoProps & { site: DemoSite }) {
   return (
-    <div className="wedding-venues">
-      {sites.map((site) => (
-        <div key={site.name} className="wedding-site">
-          <span className="wedding-kicker">{site.title}</span>
-          <h3>{site.name}</h3>
-          <p>{site.area}</p>
-          <time dateTime={site.arrival.toISOString()}>
-            {formatDemoTime(site.arrival)}
-          </time>
-          <a href={site.mapUrl} target="_blank" rel="noreferrer">
-            Cómo llegar <span aria-hidden="true">↗</span>
-          </a>
-          <a
-            href={googleDemoCalendar(demo, site)}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Google Calendar: ${site.title}`}
-          >
-            Google Calendar <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      ))}
-      {(access || travel) && (
-        <div className="wedding-visit">
-          <h3>Antes de salir</h3>
-          <p>{access}</p>
-          {travel && <p>{travel}</p>}
-        </div>
-      )}
+    <div className="wed-directions">
+      <a
+        href={site.mapUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={"Abrir en Google Maps: " + site.title}
+      >
+        Cómo llegar <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        href={googleDemoCalendar(demo, site)}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={"Google Calendar: " + site.title}
+      >
+        Google Calendar <span aria-hidden="true">↗</span>
+      </a>
     </div>
-  );
-}
-
-function WeddingFacts({
-  demo,
-  title,
-  children,
-  programFirst = false,
-}: DemoProps & {
-  title: string;
-  children?: ReactNode;
-  programFirst?: boolean;
-}) {
-  const { gifts } = demoLogistics(demo);
-  const itinerary = (
-    <div>
-      <WeddingProgram demo={demo} />
-      <dl className="wedding-attire">
-        <dt>Vestuario</dt>
-        <dd>{demo.dress}</dd>
-        {gifts && (
-          <>
-            <dt>Regalos</dt>
-            <dd>{gifts}</dd>
-          </>
-        )}
-      </dl>
-    </div>
-  );
-  return (
-    <section
-      id={`datos-${demo.id}`}
-      className="wedding-facts"
-      aria-label="Datos del evento"
-      tabIndex={-1}
-    >
-      <header>
-        <WeddingDate demo={demo} />
-        <h3>{title}</h3>
-        <Calendar demo={demo} />
-      </header>
-      {children}
-      <div className="wedding-facts-columns">
-        {programFirst && itinerary}
-        <WeddingVenues demo={demo} />
-        {!programFirst && itinerary}
-      </div>
-    </section>
-  );
-}
-
-function WeddingClosing({
-  demo,
-  title,
-  children,
-  frame = "-story-2",
-  responseFirst = false,
-}: DemoProps & {
-  title: string;
-  children: ReactNode;
-  frame?: string;
-  responseFirst?: boolean;
-}) {
-  return (
-    <section className="wedding-closing">
-      {responseFirst && <DemoConfirmation demo={demo} />}
-      <div className="wedding-closing-intro">
-        <WeddingPortrait demo={demo} suffix={frame} />
-        <div>
-          <h3>{title}</h3>
-          <p>{children}</p>
-          <Jump to={`album-${demo.id}`}>
-            Ver nuestras fotos <span aria-hidden="true">↗</span>
-          </Jump>
-        </div>
-      </div>
-      {!responseFirst && <DemoConfirmation demo={demo} />}
-    </section>
   );
 }
 
 function focusInvitationSection(button: HTMLButtonElement, targetId: string) {
   const element = button
     .closest(".experience")
-    ?.querySelector<HTMLElement>(`[id="${targetId}"]`);
+    ?.querySelector<HTMLElement>("#" + targetId);
   element?.focus({ preventScroll: true });
   element?.scrollIntoView({ block: "start" });
 }
 
 export function Cinema({ demo }: DemoProps) {
-  const [scene, setScene] = useState(0);
   const [chapter, setChapter] = useState(0);
-  const scenes = ["Tráiler", "Estreno", "Entrada"];
+  const [playing, setPlaying] = useState(false);
+  const { agenda, sites, access, gifts, travel } = demoLogistics(demo);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => {
+      if (chapter === 2) setPlaying(false);
+      else setChapter(chapter + 1);
+    }, 5400);
+    return () => window.clearTimeout(timer);
+  }, [chapter, playing]);
 
   return (
-    <div className="cinema-house">
-      <header className="cinema-opening">
-        <WeddingPortrait demo={demo} eager />
-        <div className="cinema-opening-copy">
+    <div className="cine-premiere wed">
+      <header className="cine-poster">
+        <div className="cine-billing">
           <span>{demo.names} presentan</span>
           <h2>{demo.title}</h2>
           <WeddingDate demo={demo} />
         </div>
+        <div className="cine-theatre">
+          <WeddingPortrait demo={demo} eager />
+          <i aria-hidden="true" />
+          <i aria-hidden="true" />
+        </div>
       </header>
-      <div className="cinema-marquee" role="group" aria-label="Cartelera">
-        {scenes.map((label, index) => (
+      <nav className="cine-reel" aria-label="Cartelera">
+        {["Tráiler", "Estreno", "Entrada"].map((label, index) => (
           <button
             key={label}
             type="button"
-            aria-pressed={scene === index}
             onClick={(event) => {
-              setScene(index);
+              if (!index) {
+                setPlaying(true);
+                setChapter(0);
+              }
               focusInvitationSection(
                 event.currentTarget,
-                ["cine-trailer", `datos-${demo.id}`, "cine-box-office"][index],
+                ["cine-trailer", "datos-cine", "cine-box-office"][index],
               );
             }}
           >
-            {label}
+            <span aria-hidden="true">{["▶", "✦", "▰"][index]}</span> {label}
           </button>
         ))}
-      </div>
-      <section
-        className="cinema-trailer"
-        aria-label="Tráiler"
-        id="cine-trailer"
-        tabIndex={-1}
-      >
-        <p className="cinema-logline">{demo.invitation}</p>
-        <div className="cinema-story-frames">
+      </nav>
+      <section id="cine-trailer" tabIndex={-1} className="cine-montage">
+        <div className="cine-projector">
           <WeddingPortrait
             demo={demo}
             suffix={storyFrames[chapter]}
-            className="cinema-story-still"
+            key={chapter}
           />
-          <Feature demo={demo} onProgress={setChapter} />
+        </div>
+        <div>
+          <p className="cine-invitation">{demo.invitation}</p>
+          <div aria-live="polite" className="cine-scene" key={chapter}>
+            <h3>{demo.moments[chapter][0]}</h3>
+            <p>{demo.moments[chapter][1]}</p>
+          </div>
+          <div
+            className="cine-controls"
+            role="group"
+            aria-label="Reproductor del tráiler"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                if (!playing && chapter === 2) setChapter(0);
+                setPlaying(!playing);
+              }}
+            >
+              {playing ? "Ⅱ Pausar" : "▶ Ver tráiler"}
+            </button>
+            {demo.moments.map(([label], index) => (
+              <button
+                key={label}
+                aria-label={label}
+                type="button"
+                aria-pressed={chapter === index}
+                onClick={() => {
+                  setPlaying(false);
+                  setChapter(index);
+                }}
+              >
+                0{index + 1}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
-      <div className="cinema-screen">
-        <WeddingFacts demo={demo} title="Única función">
-          <WeddingPortrait demo={demo} detail className="cinema-venue-still" />
-        </WeddingFacts>
+      <section
+        className="cine-listings"
+        id="datos-cine"
+        aria-label="Datos del evento"
+        tabIndex={-1}
+      >
+        <div className="cine-ticket-title">
+          <h3>Itinerario</h3>
+          <WeddingDate demo={demo} />
+          <Calendar demo={demo} />
+        </div>
+        <div className="cine-tickets">
+          {sites.map((site) => (
+            <article key={site.name}>
+              <div className="cine-ticket-stub">
+                <span>{site.title}</span>
+                <Time date={site.arrival} />
+              </div>
+              <h4>{site.name}</h4>
+              <p>
+                {site.area} · {demo.city}
+              </p>
+              <Directions demo={demo} site={site} />
+              <ol>
+                {agenda
+                  .filter((slot) => slot.site.name === site.name)
+                  .map(({ date, label }) => (
+                    <li key={label}>
+                      <Time date={date} /> {label}
+                    </li>
+                  ))}
+              </ol>
+            </article>
+          ))}
+        </div>
+        <div className="cine-notes">
+          <p>
+            {access} {travel}
+          </p>
+          <p>
+            <b>Vestuario del estreno</b> · {demo.dress} {gifts}
+          </p>
+        </div>
         <button
           type="button"
-          className="cinema-pass"
-          onClick={(event) => {
-            setScene(2);
-            focusInvitationSection(event.currentTarget, `rsvp-${demo.id}`);
-          }}
+          className="cine-to-ticket"
+          onClick={(event) =>
+            focusInvitationSection(event.currentTarget, "cine-box-office")
+          }
         >
           Pasar a la taquilla →
         </button>
-      </div>
-      <section
-        className="cinema-box-office"
-        aria-label="Taquilla de la función"
-        id="cine-box-office"
-        tabIndex={-1}
-      >
+      </section>
+      <DemoGallery demo={demo} />
+      <section className="cine-counter" id="cine-box-office" tabIndex={-1}>
         <div>
-          <span className="wedding-kicker">Taquilla de la función</span>
+          <p>Taquilla de la función</p>
           <h3>En primera fila.</h3>
           <button
             type="button"
             onClick={(event) =>
-              focusInvitationSection(event.currentTarget, `rsvp-${demo.id}`)
+              focusInvitationSection(event.currentTarget, "rsvp-cine")
             }
           >
             Reservar mi entrada
           </button>
-          <Jump to={`album-${demo.id}`}>Ver las escenas del rodaje ↗</Jump>
+          <Countdown demo={demo} />
         </div>
         <DemoConfirmation demo={demo} />
       </section>
@@ -256,426 +230,809 @@ export function Cinema({ demo }: DemoProps) {
 
 export function Tide({ demo }: DemoProps) {
   const [phase, setPhase] = useState(1);
-  const photos = ["-story-1", "-detail", "-story-2"];
-  const moments = ["Llegada", "La puesta del sol", "La fiesta"];
-  const { agenda } = demoLogistics(demo);
+  const { agenda, sites, access, travel, gifts } = demoLogistics(demo);
   return (
-    <div className={`tide-board tide-${phase}`}>
-      <header className="tide-postcard">
-        <div className="tide-front">
-          <span>De Cartagena, con amor</span>
-          <h2>{demo.title}</h2>
-          <p>{demo.names}</p>
-          <WeddingDate demo={demo} />
+    <div className={"coast wed sea-" + phase}>
+      <header className="coast-sky">
+        <div className="coast-horizon" aria-hidden="true">
+          <i />
+          <b />
+          <b />
+          <b />
         </div>
-        <WeddingPortrait demo={demo} eager />
+        <span>
+          Cartagena de Indias · <WeddingDate demo={demo} />
+        </span>
+        <h2>{demo.title}</h2>
+        <WeddingPortrait demo={demo} eager caption={demo.names} />
+        <nav aria-label="Recorrido por la costa">
+          <Jump to="coast-sunset">Seguir el sol ↓</Jump>
+          <Jump to="datos-marea">Ver las dos paradas</Jump>
+        </nav>
       </header>
-      <section className="tide-deck">
-        <p className="tide-dedication">{demo.invitation}</p>
-        <div className="tide-horizon">
+      <section className="coast-tide" id="coast-sunset" tabIndex={-1}>
+        <div className="coast-moment">
+          <p>{demo.invitation}</p>
+          <div className="coast-sundial" aria-hidden="true">
+            <i />
+          </div>
+          <label>
+            Desliza desde el sol hasta la luna
+            <input
+              type="range"
+              min="0"
+              max="2"
+              aria-valuetext={demo.moments[phase][0]}
+              value={phase}
+              onChange={(event) => setPhase(event.currentTarget.valueAsNumber)}
+            />
+          </label>
+          <div className="coast-times">
+            {demo.moments.map(([title], i) => (
+              <button
+                type="button"
+                aria-pressed={i === phase}
+                key={title}
+                onClick={() => setPhase(i)}
+              >
+                {title}
+              </button>
+            ))}
+          </div>
+        </div>
+        <article className="coast-print" aria-live="polite" key={phase}>
           <WeddingPortrait
             demo={demo}
-            suffix={photos[phase]}
-            className="tide-window"
+            suffix={["-story-1", "-detail", "-story-2"][phase]}
           />
-          <div className="tide-controls">
-            <label>
-              <span>Desliza por la tarde</span>
-              <input
-                type="range"
-                min="0"
-                max="2"
-                value={phase}
-                aria-valuetext={moments[phase]}
-                onChange={(event) =>
-                  setPhase(event.currentTarget.valueAsNumber)
-                }
-              />
-            </label>
-            <div className="tide-hours" aria-label="Momentos de la boda">
-              {moments.map((moment, index) => (
-                <button
-                  type="button"
-                  key={moment}
-                  aria-pressed={index === phase}
-                  onClick={() => setPhase(index)}
-                >
-                  {moment}
-                </button>
-              ))}
-            </div>
-          </div>
-          <article className="tide-stage" aria-live="polite">
-            <time dateTime={agenda[phase].date.toISOString()}>
-              {formatDemoTime(agenda[phase].date)}
-            </time>
-            <h3>{agenda[phase].label}</h3>
-            <p>{demo.moments[phase][1]}</p>
-            {phase === 1 && <Countdown demo={demo} />}
-          </article>
+          <Time date={agenda[phase].date} />
+          <h3>{agenda[phase].label}</h3>
+          <p>{demo.moments[phase][1]}</p>
+        </article>
+      </section>
+      <section
+        className="coast-journey"
+        id="datos-marea"
+        aria-label="Datos del evento"
+        tabIndex={-1}
+      >
+        <h3>De la muralla a la mesa</h3>
+        <WeddingDate demo={demo} />
+        <div className="coast-ports">
+          {sites.map((site, i) => (
+            <article key={site.name}>
+              <h4>{site.name}</h4>
+              <p>{site.area}</p>
+              {agenda
+                .filter((slot) => slot.site.name === site.name)
+                .map(({ date, label }) => (
+                  <p key={label}>
+                    <Time date={date} /> · {label}
+                  </p>
+                ))}
+              <Directions demo={demo} site={site} />
+              <p>{i ? travel : access}</p>
+            </article>
+          ))}
+        </div>
+        <div className="coast-kit">
+          <Calendar demo={demo} label="Guardar todo el recorrido" />
+          <p>{demo.dress}</p>
+          <p>{gifts}</p>
         </div>
       </section>
-      <WeddingFacts demo={demo} title="De la muralla a la mesa" />
-      <WeddingClosing
-        demo={demo}
-        title="Nos vemos junto al mar"
-        frame="-detail"
-      >
-        Guarda un rato para ver cómo cambia el cielo. El resto de la noche es
-        para bailar.
-      </WeddingClosing>
+      <div className="coast-night">
+        <h3>Nos vemos junto al mar</h3>
+        <Countdown demo={demo} />
+        <DemoConfirmation demo={demo} />
+      </div>
+      <DemoGallery demo={demo} />
     </div>
   );
 }
 
 export function Letters({ demo }: DemoProps) {
   const [open, setOpen] = useState(false);
+  const {
+    agenda,
+    sites: [site],
+    access,
+    gifts,
+  } = demoLogistics(demo);
   return (
-    <div className="mail-desk">
-      <header className="mail-stationery">
-        <div className="mail-address">
+    <div className="post wed" data-open={open}>
+      <header className="post-desk">
+        <div className="post-sender">
           <span>De {demo.names}, para ti</span>
           <h2>{demo.title}</h2>
           <WeddingDate demo={demo} />
-          <button
-            className="route-envelope"
-            type="button"
-            aria-expanded={open}
-            aria-controls="wedding-letters"
-            onClick={() => setOpen(!open)}
-          >
-            <span aria-hidden="true">✉</span>
+        </div>
+        <button
+          className="post-envelope"
+          type="button"
+          aria-expanded={open}
+          aria-controls="post-letter"
+          onClick={() => setOpen(!open)}
+        >
+          <span className="post-object" aria-hidden="true">
+            <span className="post-card">
+              <b>¡Nos casamos!</b>
+              <i>Paula &amp; Nico</i>
+            </span>
+            <span className="post-front" />
+            <span className="post-flap" />
+            <span className="post-seal">P·N</span>
+          </span>
+          <span className="post-label">
             {open ? "Cerrar el sobre" : "Romper el sello"}
-          </button>
-        </div>
-        <WeddingPortrait demo={demo} eager />
+          </span>
+        </button>
       </header>
-      <section className="mail-paper" id="wedding-letters" hidden={!open}>
-        <div className="mail-letterhead">
-          <h3>La última carta que faltaba</h3>
-          <p>{demo.invitation}</p>
-        </div>
-        <div className="mail-postcards">
-          {demo.moments.map(([name, text], index) => (
-            <details key={name}>
-              <summary>{name}</summary>
-              <p>{text}</p>
+      <section className="post-letter" id="post-letter" hidden={!open}>
+        <h3>La última carta que faltaba</h3>
+        <p>{demo.invitation}</p>
+        {demo.moments.map(([label, text], index) => (
+          <details key={label}>
+            <summary>
+              {label} <span aria-hidden="true">⌄</span>
+            </summary>
+            <div>
+              <blockquote>{text}</blockquote>
               <WeddingPortrait demo={demo} suffix={storyFrames[index]} />
-            </details>
-          ))}
-        </div>
+            </div>
+          </details>
+        ))}
       </section>
-      <WeddingFacts demo={demo} title="Postal del encuentro">
-        <WeddingPortrait demo={demo} detail className="mail-postmark" />
-      </WeddingFacts>
-      <WeddingClosing
-        demo={demo}
-        title="Con cariño, Paula y Nico"
-        responseFirst
+      <div
+        className="post-address"
+        id="datos-correo"
+        role="region"
+        aria-label="Datos del evento"
+        tabIndex={-1}
       >
-        En la entrada habrá un buzón. Si nos dejas una nota, será la primera que
-        leamos al volver del viaje.
-      </WeddingClosing>
+        <div className="post-picture">
+          <WeddingPortrait
+            demo={demo}
+            eager
+            caption={"Nos vemos en " + demo.city}
+          />
+          <p>{access}</p>
+        </div>
+        <div className="post-itinerary">
+          <div className="postmark" aria-hidden="true">
+            06 NOV
+            <br />
+            2027
+          </div>
+          <WeddingDate demo={demo} />
+          <h3>{site.name}</h3>
+          <p>{site.area}</p>
+          <Directions demo={demo} site={site} />
+          <ol>
+            {agenda.map(({ label, date }) => (
+              <li key={label}>
+                <Time date={date} />
+                <span>{label}</span>
+              </li>
+            ))}
+          </ol>
+          <p>{demo.dress}</p>
+          <Calendar demo={demo} label="Guardar la fecha" />
+        </div>
+      </div>
+      <DemoGallery demo={demo} />
+      <article className="post-reply">
+        <h3>Una carta de vuelta</h3>
+        <p>{gifts}</p>
+        <DemoConfirmation demo={demo} />
+        <p className="post-ps">Con cariño, {demo.names}</p>
+      </article>
     </div>
   );
 }
 
 export function Mountain({ demo }: DemoProps) {
   const [stop, setStop] = useState(0);
+  const { agenda, sites, access, travel, gifts } = demoLogistics(demo);
   return (
-    <div className="mountain-map">
-      <header className="mountain-opening">
-        <WeddingPortrait demo={demo} eager />
-        <div className="mountain-opening-copy">
-          <span>{demo.city} · Colombia</span>
-          <h2>{demo.title}</h2>
-          <p>{demo.names}</p>
-          <WeddingDate demo={demo} />
-        </div>
+    <div className={"trail wed stop-" + stop}>
+      <header className="trail-heading">
+        <span>{demo.names} · Quindío, Colombia</span>
+        <WeddingDate demo={demo} />
       </header>
-      <p className="mountain-logline">{demo.invitation}</p>
-      <section className="mountain-expedition" aria-label="Guía del recorrido">
-        <div className="map-field" role="group" aria-label="Paradas del mapa">
-          {demo.moments.map(([name], index) => (
-            <button
-              type="button"
-              aria-pressed={stop === index}
-              key={name}
-              onClick={() => setStop(index)}
+      <div className="trail-atlas">
+        <aside className="trail-map">
+          <h2>{demo.title}</h2>
+          <p>{demo.invitation}</p>
+          <div
+            className="trail-paper"
+            role="group"
+            aria-label="Paradas del mapa"
+          >
+            <svg
+              viewBox="0 0 300 200"
+              aria-hidden="true"
+              preserveAspectRatio="none"
             >
-              <span aria-hidden="true">{index + 1}</span> {name}
-            </button>
+              <path
+                d="M20 152 Q100 200 119 129 T236 98 Q264 115 274 30"
+                strokeDasharray="4 5"
+              />
+              <path
+                d="M20 152 Q100 200 119 129 T236 98 Q264 115 274 30"
+                pathLength="100"
+              />
+            </svg>
+            {demo.moments.map(([name], i) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={stop === i}
+                onClick={() => setStop(i)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <Jump to="datos-cordillera">Ver mapa de llegada ↗</Jump>
+        </aside>
+        <section className="trail-log" aria-label="Cuaderno de ruta">
+          <WeddingPortrait demo={demo} eager />
+          <div key={stop} className="trail-excerpt">
+            <div aria-live="polite">
+              <h3>{demo.moments[stop][0]}</h3>
+              <p>{demo.moments[stop][1]}</p>
+            </div>
+            <WeddingPortrait demo={demo} suffix={storyFrames[stop]} />
+          </div>
+        </section>
+      </div>
+      <section
+        className="trail-trek"
+        id="datos-cordillera"
+        tabIndex={-1}
+        aria-label="Datos del evento"
+      >
+        <h3>Cómo llegar al valle</h3>
+        <div className="trail-stops">
+          {sites.map((site, i) => (
+            <article key={site.name}>
+              <span>{site.title}</span>
+              <h4>{site.name}</h4>
+              <p>{site.area}</p>
+              <Directions demo={demo} site={site} />
+              <p>{i ? access : travel}</p>
+              {agenda
+                .filter((slot) => slot.site.name === site.name)
+                .map(({ label, date }) => (
+                  <div key={label}>
+                    <Time date={date} /> · {label}
+                  </div>
+                ))}
+            </article>
           ))}
         </div>
-        <article className="map-logbook" aria-live="polite">
-          <WeddingPortrait demo={demo} suffix={storyFrames[stop]} />
-          <div>
-            <h3>{demo.moments[stop][0]}</h3>
-            <p>{demo.moments[stop][1]}</p>
-            <Jump to={`datos-${demo.id}`}>Ver horarios y cómo llegar ↗</Jump>
-          </div>
-        </article>
+        <aside className="trail-pack">
+          <h4>En la mochila</h4>
+          <p>
+            {demo.dress} {gifts}
+          </p>
+          <Calendar demo={demo} label="Guardar la ruta" />
+        </aside>
       </section>
-      <WeddingFacts demo={demo} title="Cuaderno de ruta" programFirst />
-      <WeddingClosing demo={demo} title="¿Te sumas a la ruta?">
-        Trae una capa para el frío y ganas de quedarte a bailar. Nos vemos en el
-        valle.
-      </WeddingClosing>
+      <section className="trail-camp">
+        <DemoConfirmation demo={demo} />
+        <div>
+          <h3>Nos vemos en el valle.</h3>
+          <Countdown demo={demo} />
+          <Jump to="album-cordillera">Recorrer el diario fotográfico ↘</Jump>
+        </div>
+      </section>
+      <DemoGallery demo={demo} />
     </div>
   );
 }
 
 export function Vinyl({ demo }: DemoProps) {
   const [track, setTrack] = useState(0);
+  const [spinning, setSpinning] = useState(false);
+  const [error, setError] = useState("");
+  const playerRef = useRef<HTMLAudioElement | null>(null);
+  const sleeve = useRef<HTMLDivElement>(null);
+  const {
+    agenda,
+    sites: [site],
+    access,
+    gifts,
+  } = demoLogistics(demo);
+  useEffect(() => {
+    const audio = sleeve.current
+      ?.closest(".experience")
+      ?.querySelector("audio");
+    if (!audio) return;
+    playerRef.current = audio;
+    const reflect = () => setSpinning(!audio.paused);
+    audio.addEventListener("play", reflect);
+    audio.addEventListener("playing", reflect);
+    audio.addEventListener("pause", reflect);
+    return () => {
+      audio.removeEventListener("play", reflect);
+      audio.removeEventListener("playing", reflect);
+      audio.removeEventListener("pause", reflect);
+    };
+  }, []);
+  async function turntable(index: number, toggle = false) {
+    setTrack(index);
+    const player = playerRef.current;
+    if (!player) return;
+    if (toggle && !player.paused) {
+      player.pause();
+      return;
+    }
+    try {
+      setError("");
+      if (player.paused) await player.play();
+      if (!toggle && Number.isFinite(player.duration))
+        player.currentTime = (player.duration * index) / 3;
+    } catch {
+      setSpinning(false);
+      setError("Activa el sonido de tu navegador para escuchar el disco.");
+    }
+  }
   return (
-    <div className="vinyl-console">
-      <header className="vinyl-sleeve">
-        <WeddingPortrait demo={demo} eager />
-        <div className="vinyl-sleeve-copy">
+    <div
+      className={"lp wed track-" + track}
+      ref={sleeve}
+      data-playing={spinning}
+    >
+      <div className="lp-front">
+        <header>
           <span>{demo.names} · En vivo</span>
           <h2>{demo.title}</h2>
           <WeddingDate demo={demo} />
-          <p>{demo.invitation}</p>
+        </header>
+        <section className="lp-player" aria-label="Tornamesa">
+          <button
+            type="button"
+            className="lp-vinyl"
+            aria-label={
+              spinning ? "Detener el vinilo" : "Encender la tornamesa"
+            }
+            onClick={() => void turntable(track, true)}
+          >
+            <span className="lp-spin" aria-hidden="true">
+              <b>S + T</b>
+            </span>
+            <span className="lp-arm" aria-hidden="true" />
+            <span className="lp-play">
+              {spinning ? "Ⅱ Pausar el disco" : "▶ Escuchar el disco"}
+            </span>
+          </button>
+          <div className="lp-tracks">
+            <p>{demo.invitation}</p>
+            {demo.moments.map(([name], index) => (
+              <button
+                type="button"
+                key={name}
+                aria-pressed={track === index}
+                onClick={() => void turntable(index)}
+              >
+                <span>{name}</span>
+                <i aria-hidden="true">▮▮▮▮</i>
+              </button>
+            ))}
+            <p aria-live="polite">{error || demo.moments[track][1]}</p>
+          </div>
+        </section>
+        <div className="lp-contact">
+          <WeddingPortrait demo={demo} eager />
+          <WeddingPortrait
+            demo={demo}
+            key={track}
+            suffix={storyFrames[track]}
+          />
         </div>
-      </header>
-      <section className="vinyl-liner" aria-label="El disco de nuestra boda">
-        <Feature demo={demo} onProgress={setTrack} />
-        <WeddingPortrait
-          demo={demo}
-          suffix={storyFrames[track]}
-          caption={demo.moments[track][0]}
-          className="vinyl-contact"
-        />
+      </div>
+      <DemoGallery demo={demo} />
+      <section
+        id="datos-vinilo"
+        aria-label="Datos del evento"
+        className="lp-back"
+        tabIndex={-1}
+      >
+        <div className="lp-poster">
+          <h3>En concierto</h3>
+          <WeddingDate demo={demo} />
+          <h4>{site.name}</h4>
+          <p>
+            {site.area} · {demo.city}
+          </p>
+          <Directions demo={demo} site={site} />
+          <Calendar demo={demo} label="Añadir al calendario" />
+        </div>
+        <div className="lp-set">
+          <ol>
+            {agenda.map(({ label, date }, i) => (
+              <li key={label}>
+                <b>A{i + 1}</b>
+                <span>{label}</span>
+                <Time date={date} />
+              </li>
+            ))}
+          </ol>
+          <p>{access}</p>
+          <p>
+            {demo.dress} {gifts}
+          </p>
+        </div>
+        <DemoConfirmation demo={demo} />
       </section>
-      <WeddingFacts demo={demo} title="Orden de las pistas" programFirst />
-      <WeddingClosing demo={demo} title="Nos vemos en la pista" frame="-detail">
-        Al final del lado A sonarán las canciones que bailamos contigo.
-      </WeddingClosing>
     </div>
   );
 }
 
 export function Newspaper({ demo }: DemoProps) {
   const [edition, setEdition] = useState(false);
+  const {
+    agenda,
+    sites: [site],
+    access,
+    gifts,
+  } = demoLogistics(demo);
   return (
-    <article className="newspaper-sheet">
-      <header className="newspaper-masthead">
-        <WeddingDate demo={demo} />
+    <article className="gazette wed" data-extra={edition}>
+      <header className="gazette-head">
+        <div>
+          <span>Bogotá</span>
+          <WeddingDate demo={demo} />
+        </div>
         <h2>{demo.title}</h2>
         <p>El diario de {demo.names}</p>
       </header>
       <nav aria-label="Secciones del diario">
         <Jump to="cronica">Crónica</Jump>
-        <Jump to={`datos-${demo.id}`}>Servicios</Jump>
-        <Jump to={`rsvp-${demo.id}`}>Respuesta del lector</Jump>
+        <Jump to="datos-archivo">Servicios</Jump>
+        <Jump to="rsvp-archivo">Carta al editor</Jump>
       </nav>
-      <div className="newspaper-columns">
-        <section id="cronica" tabIndex={-1} className="newspaper-cronica">
-          <div className="newspaper-lead">
-            <WeddingPortrait
-              demo={demo}
-              eager
-              caption={`${demo.names} · Retrato de portada`}
-            />
-          </div>
-          <h3>La noticia del día</h3>
+      <div className="gazette-columns">
+        <section id="cronica" tabIndex={-1}>
+          <h3>Camila y Leo anuncian su boda</h3>
           <p>{demo.invitation}</p>
-          <p>{demo.moments[0][1]}</p>
+          <WeddingPortrait demo={demo} eager caption={demo.moments[0][1]} />
           <button
             type="button"
             aria-expanded={edition}
+            aria-controls="gazette-extra"
             onClick={() => setEdition(!edition)}
           >
-            {edition ? "Cerrar edición extra" : "Leer la edición extra"}
+            {edition ? "Volver a la portada" : "Leer la edición extra"}{" "}
+            <span aria-hidden="true">↝</span>
           </button>
-          {edition && (
-            <div className="newspaper-extra">
-              <WeddingPortrait demo={demo} suffix="-story-1" />
-              <blockquote>{demo.moments[1][1]}</blockquote>
-            </div>
-          )}
+          <div className="gazette-extra" id="gazette-extra" hidden={!edition}>
+            <WeddingPortrait demo={demo} suffix="-story-1" />
+            <blockquote>{demo.moments[1][1]}</blockquote>
+            <WeddingPortrait demo={demo} suffix="-story-2" />
+          </div>
         </section>
-        <aside className="newspaper-brief">
+        <aside
+          className="gazette-services"
+          id="datos-archivo"
+          aria-label="Datos del evento"
+          tabIndex={-1}
+        >
+          <h3>Agenda de domingo</h3>
+          <WeddingDate demo={demo} />
+          <dl>
+            {agenda.map(({ date, label }) => (
+              <div key={label}>
+                <dt>
+                  <Time date={date} />
+                </dt>
+                <dd>{label}</dd>
+              </div>
+            ))}
+          </dl>
+          <Calendar demo={demo} label="Guardar la agenda" />
+          <h4>{site.name}</h4>
+          <p>{site.area}</p>
+          <Directions demo={demo} site={site} />
+          <p>{access}</p>
+          <h4>Sociedad</h4>
+          <p>
+            {demo.dress} {gifts}
+          </p>
+        </aside>
+      </div>
+      <section className="gazette-newsroom">
+        <aside>
           <WeddingPortrait demo={demo} detail />
           <h3>Al cierre de esta edición</h3>
           <p>{demo.moments[2][1]}</p>
-          <Jump to={`album-${demo.id}`}>Ir al archivo fotográfico ↗</Jump>
+          <Jump to="album-archivo">Archivo fotográfico ↗</Jump>
         </aside>
-      </div>
-      <WeddingFacts demo={demo} title="Información de servicio" />
-      <WeddingClosing demo={demo} title="Carta al editor" responseFirst>
-        Dinos si vendrás. Guardaremos una copia de esta edición para ti.
-      </WeddingClosing>
+        <DemoConfirmation demo={demo} />
+      </section>
+      <DemoGallery demo={demo} />
     </article>
   );
 }
 
 export function Dinner({ demo }: DemoProps) {
   const [course, setCourse] = useState(0);
+  const {
+    agenda,
+    sites: [site],
+    access,
+    gifts,
+  } = demoLogistics(demo);
   return (
-    <div className="dinner-table">
-      <header className="dinner-portrait-wrap">
-        <WeddingPortrait demo={demo} eager />
-        <div className="dinner-title">
-          <span>Cena de boda · {demo.city}</span>
-          <h2>{demo.title}</h2>
-          <p>{demo.names}</p>
-          <DateText demo={demo} />
+    <div className={"supper wed course-" + course}>
+      <header className="supper-welcome">
+        <div className="supper-candles" aria-hidden="true">
+          <i />
+          <i />
+          <i />
         </div>
+        <span>Cena de boda · {demo.city}</span>
+        <h2>{demo.title}</h2>
+        <p>{demo.names}</p>
+        <WeddingDate demo={demo} />
+        <WeddingPortrait demo={demo} eager />
+        <blockquote>{demo.invitation}</blockquote>
       </header>
-      <p className="dinner-dedication">{demo.invitation}</p>
-      <section className="dinner-menu">
-        <div className="dinner-card">
+      <section
+        className="supper-menu"
+        id="datos-atelier"
+        aria-label="Datos del evento"
+        tabIndex={-1}
+      >
+        <div className="supper-table">
+          <div className="supper-plate" aria-hidden="true">
+            <span>{["I", "II", "III"][course]}</span>
+          </div>
+          <WeddingPortrait
+            demo={demo}
+            suffix={storyFrames[course]}
+            key={course}
+          />
+        </div>
+        <div className="supper-card">
           <h3>Menú de la noche</h3>
-          <div
-            className="dinner-courses"
-            role="group"
-            aria-label="Tiempos del menú"
-          >
-            {demo.moments.map(([name], index) => (
-              <button
-                type="button"
-                key={name}
-                aria-pressed={course === index}
-                onClick={() => setCourse(index)}
-              >
-                {name}
-              </button>
+          <p>Elige un tiempo para descubrirlo.</p>
+          <div role="group" aria-label="Tiempos del menú">
+            {demo.moments.map(([name, text], i) => (
+              <div key={name} className="supper-course">
+                <button
+                  type="button"
+                  aria-expanded={course === i}
+                  onClick={() => setCourse(i)}
+                >
+                  <span>{name}</span>
+                  <Time date={agenda[i].date} />
+                </button>
+                <p>{agenda[i].label}</p>
+                {course === i && (
+                  <p className="supper-recipe" aria-live="polite">
+                    {text}
+                  </p>
+                )}
+              </div>
             ))}
           </div>
-          <p aria-live="polite">{demo.moments[course][1]}</p>
-          <Jump to={`rsvp-${demo.id}`}>Reserva un lugar a la mesa ↘</Jump>
+          <Jump to="rsvp-atelier">Reserva un lugar a la mesa ↘</Jump>
         </div>
-        <WeddingPortrait
-          demo={demo}
-          suffix={storyFrames[course]}
-          className="dinner-still-life"
-        />
       </section>
-      <WeddingFacts demo={demo} title="La mesa está servida" programFirst />
-      <WeddingClosing demo={demo} title="Comamos despacio">
-        Queremos sentarnos a una mesa larga para escuchar todas las historias de
-        quienes queremos.
-      </WeddingClosing>
+      <section className="supper-reservation">
+        <div>
+          <h3>{site.name}</h3>
+          <p>{site.area}</p>
+          <Directions demo={demo} site={site} />
+          <p>{access}</p>
+          <Calendar demo={demo} label="Guardar la cena en mi calendario" />
+        </div>
+        <div>
+          <p>{demo.dress}</p>
+          <p>{gifts}</p>
+          <p>Si tienes una restricción alimentaria, cuéntanos al confirmar.</p>
+        </div>
+      </section>
+      <DemoGallery demo={demo} />
+      <div className="supper-guest">
+        <h3>La silla que guardamos para ti</h3>
+        <DemoConfirmation demo={demo} />
+      </div>
     </div>
   );
 }
 
 export function Fold({ demo }: DemoProps) {
   const [fold, setFold] = useState(0);
+  const {
+    agenda,
+    sites: [site],
+    access,
+    gifts,
+  } = demoLogistics(demo);
   return (
-    <div className={`fold-table sheet-${fold}`}>
-      <header className="fold-heading">
-        <span className="wedding-kicker">{demo.names}</span>
+    <div className={"crane wed sheet-" + fold}>
+      <header className="crane-cover">
+        <div className="crane-bird" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+        <span>{demo.names}</span>
         <h2>{demo.title}</h2>
+        <WeddingDate demo={demo} />
         <p>{demo.invitation}</p>
       </header>
-      <section className="fold-object" aria-label="Pliegues">
-        <div className="fold-photograph">
+      <section className="crane-folds" aria-label="Pliegues">
+        <div className="crane-paper" key={fold}>
           <WeddingPortrait
             demo={demo}
-            suffix={["", "-story-1", "-story-2"][fold]}
             eager={fold === 0}
+            suffix={["", "-story-1", "-story-2"][fold]}
           />
-          <div className="fold-table-paper" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
+          <article aria-live="polite">
+            <h3>{demo.moments[fold][0]}</h3>
+            <p>{demo.moments[fold][1]}</p>
+            {fold === 1 && <Countdown demo={demo} />}
+            {fold === 2 && (
+              <button
+                type="button"
+                onClick={(event) =>
+                  focusInvitationSection(event.currentTarget, "rsvp-origami")
+                }
+              >
+                Dejo mi grulla
+              </button>
+            )}
+          </article>
         </div>
-        <div className="fold-copy">
-          <h3>{demo.moments[fold][0]}</h3>
-          <p role="status">{demo.moments[fold][1]}</p>
-          {fold === 1 && <Countdown demo={demo} />}
-          {fold === 2 && (
-            <button
-              type="button"
-              onClick={(event) =>
-                focusInvitationSection(event.currentTarget, `rsvp-${demo.id}`)
-              }
-            >
-              Dejo mi grulla
-            </button>
-          )}
-        </div>
-        <div className="fold-bookmark">
+        <nav className="crane-bookmark" aria-label="Pasar por los pliegues">
           <button
             type="button"
-            disabled={fold === 0}
+            disabled={!fold}
             onClick={() => setFold(fold - 1)}
           >
             Plegar
           </button>
           <span>{fold + 1} / 3</span>
-          <button
-            type="button"
-            onClick={() => setFold(fold === 2 ? 0 : fold + 1)}
-          >
+          <button type="button" onClick={() => setFold((fold + 1) % 3)}>
             {fold === 2 ? "Volver a plegar" : "Desdoblar"}
           </button>
-        </div>
+        </nav>
       </section>
-      <WeddingFacts demo={demo} title="Al abrir el papel" />
-      <WeddingClosing
-        demo={demo}
-        title="Una grulla para ti"
-        frame="-detail"
-        responseFirst
+      <div
+        id="datos-origami"
+        className="crane-cards"
+        role="region"
+        tabIndex={-1}
+        aria-label="Datos del evento"
       >
-        Toma una al llegar. Las doblamos para recordar el viaje que nos trajo
-        hasta aquí.
-      </WeddingClosing>
+        <section>
+          <WeddingDate demo={demo} />
+          <h3>{site.name}</h3>
+          <p>
+            {site.area} · {demo.city}
+          </p>
+          <Directions demo={demo} site={site} />
+          <p>{access}</p>
+        </section>
+        <section>
+          <h3>El día</h3>
+          {agenda.map(({ date, label }) => (
+            <p key={label}>
+              <Time date={date} /> · {label}
+            </p>
+          ))}
+          <Calendar demo={demo} label="Guardar el día" />
+        </section>
+        <section>
+          <WeddingPortrait demo={demo} detail />
+          <p>
+            {demo.dress} {gifts}
+          </p>
+        </section>
+      </div>
+      <DemoGallery demo={demo} />
+      <div className="crane-keepsake">
+        <DemoConfirmation demo={demo} />
+        <p>
+          Al llegar encontrarás una grulla de papel. Llévala contigo para
+          recordar este día.
+        </p>
+      </div>
     </div>
   );
 }
 
+const gems = ["Ámbar", "Esmeralda", "Rubí"];
 export function Glass({ demo }: DemoProps) {
   const [pane, setPane] = useState(0);
+  const {
+    agenda,
+    sites: [site],
+    access,
+    gifts,
+  } = demoLogistics(demo);
   return (
-    <div className={`glass-chapel pane-${pane}`}>
-      <header className="glass-opening">
-        <WeddingPortrait demo={demo} eager />
-        <div className="glass-opening-copy">
-          <span>
-            {demo.names} · {demo.city}
-          </span>
-          <h2>{demo.title}</h2>
-          <WeddingDate demo={demo} />
+    <div className={"lancet wed light-" + pane}>
+      <header className="lancet-window">
+        <div className="lancet-pane" aria-hidden="true">
+          <div className="lancet-rose">
+            {Array.from({ length: 12 }, (_, i) => (
+              <i key={i} style={{ transform: "rotate(" + i * 30 + "deg)" }} />
+            ))}
+          </div>
         </div>
-      </header>
-      <div className="glass-prologue">
+        <span>{demo.names} · Bogotá</span>
+        <h2>{demo.title}</h2>
+        <WeddingDate demo={demo} />
         <p>{demo.invitation}</p>
-      </div>
-      <section className="glass-transept" aria-label="Piezas del vitral">
-        <div className="chapel-window">
-          {demo.moments.map(([name], index) => (
+        <div
+          className="lancet-choices"
+          role="group"
+          aria-label="Elige el color del vitral"
+        >
+          {gems.map((name, i) => (
             <button
-              type="button"
               key={name}
-              aria-pressed={pane === index}
-              onClick={() => setPane(index)}
+              type="button"
+              aria-pressed={pane === i}
+              onClick={() => setPane(i)}
             >
-              <span>{name}</span>
+              {name}
             </button>
           ))}
         </div>
-        <article className="glass-light" aria-live="polite">
-          <WeddingPortrait
-            demo={demo}
-            suffix={storyFrames[pane]}
-            className="glass-light-detail"
-          />
+      </header>
+      <section className="lancet-piece">
+        <WeddingPortrait demo={demo} eager />
+        <div key={pane} className="lancet-memory" aria-live="polite">
+          <WeddingPortrait demo={demo} suffix={storyFrames[pane]} />
           <div>
             <h3>{demo.moments[pane][0]}</h3>
             <p>{demo.moments[pane][1]}</p>
           </div>
-        </article>
+        </div>
       </section>
-      <WeddingFacts demo={demo} title="Cuando cambie la luz" />
-      <WeddingClosing demo={demo} title="Entre luces y brindis">
-        Lleva ese color que siempre te hace sentir tú. Queremos ver todos los
-        tonos juntos en la pista.
-      </WeddingClosing>
+      <section
+        id="datos-vitral"
+        aria-label="Datos del evento"
+        tabIndex={-1}
+        className="lancet-day"
+      >
+        <h3>Cuando cambie la luz</h3>
+        <WeddingDate demo={demo} />
+        <ol>
+          {agenda.map(({ label, date }, i) => (
+            <li key={label} data-lit={pane === i}>
+              <Time date={date} />
+              <span>{label}</span>
+            </li>
+          ))}
+        </ol>
+        <h4>{site.name}</h4>
+        <p>{site.area}</p>
+        <Directions demo={demo} site={site} />
+        <p>{access}</p>
+        <Calendar demo={demo} label="Guardar la fecha" />
+      </section>
+      <div className="lancet-gathering">
+        <aside>
+          <h3>Una pista de todos los colores</h3>
+          <p>
+            {demo.dress} {gifts}
+          </p>
+          <Countdown demo={demo} />
+        </aside>
+        <DemoConfirmation demo={demo} />
+      </div>
+      <DemoGallery demo={demo} />
     </div>
   );
 }

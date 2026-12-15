@@ -8,12 +8,18 @@ export function DemoArt({
   demo: Demo;
   eager?: boolean;
 }) {
+  const wedding = demo.type === "Bodas";
   return (
-    <div className={`demo-art art-${demo.id}`} aria-hidden="true">
+    <div
+      className={`demo-art art-${demo.id} ${wedding ? "art-wide" : "art-square"}`}
+      aria-hidden="true"
+    >
       <img
         src={asset(`images/portraits/${demo.id}-thumb.webp`)}
         width="480"
-        height="320"
+        height={wedding ? 320 : 480}
+        srcSet={`${asset(`images/portraits/${demo.id}-thumb.webp`)} 480w, ${asset(`images/portraits/${demo.id}.webp`)} ${wedding ? 1536 : 1254}w`}
+        sizes="(max-width: 600px) 80vw, (max-width: 1000px) 43vw, 340px"
         alt=""
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : "auto"}

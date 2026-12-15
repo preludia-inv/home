@@ -197,6 +197,14 @@ export function Jump({ to, children }: { to: string; children: ReactNode }) {
         const target = event.currentTarget
           .closest(".experience")
           ?.querySelector<HTMLElement>(`[id="${to}"]`);
+        const preview = target?.closest<HTMLDialogElement>(
+          "dialog.pass-preview",
+        );
+        if (preview) {
+          preview.showModal();
+          preview.scrollTop = 0;
+          return;
+        }
         target?.focus({ preventScroll: true });
         target?.scrollIntoView({ block: "start" });
       }}

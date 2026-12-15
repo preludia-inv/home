@@ -149,36 +149,6 @@
 .experience .experience-label small {
   color: var(--scene-accent, #dfd2bd);
 }
-.experience .demo-album,
-.experience .album-photo figcaption {
-  background: var(--scene-base, #171611);
-  color: var(--scene-ink, #f9f3e7);
-}
-.experience .album-heading p {
-  color: var(--scene-accent, #f9f3e7);
-}
-.experience .album-choices button {
-  border-color: var(--scene-accent, #ad977c);
-  color: var(--scene-ink, #fbf1dd);
-}
-.experience .album-choices button[aria-pressed="true"] {
-  background: var(--scene-accent, #fbf1dd);
-  color: var(--scene-base, #211b15);
-}
-.album-navigation {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 3vw, 30px);
-  margin-top: 13px;
-}
-.album-navigation button {
-  color: inherit;
-  background: transparent;
-  border: 1px solid currentColor;
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 50%;
-}
 .experience .experience-end {
   background: var(--scene-base, #27241c);
   color: var(--scene-ink, #f9f3e7);

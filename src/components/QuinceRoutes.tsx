@@ -1,19 +1,16 @@
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import { asset } from "../config";
-import { demoLogistics, formatDemoTime } from "../lib/demo-logistics";
 import {
-  Agenda,
-  Attire,
-  Calendar,
-  Countdown,
-  DateText,
-  Feature,
-  Jump,
-  Place,
-  Reply,
-  Ticket,
-} from "./demo-parts";
+  demoLogistics,
+  formatDemoDateTime,
+  formatDemoTime,
+  googleDemoCalendar,
+} from "../lib/demo-logistics";
+import { Calendar, Countdown, Jump } from "./demo-parts";
 import type { DemoProps } from "./demo-parts";
+import { DemoConfirmation } from "./DemoGuestDetails";
+import { DemoGallery } from "./DemoGallery";
 import "../quince-editorial.css";
 
 export { Orbit } from "./OrbitInvitation";
@@ -23,8 +20,8 @@ function Portrait({ demo }: DemoProps) {
     <img
       className="quince-portrait"
       src={asset(`images/portraits/${demo.id}.webp`)}
-      width="768"
-      height="1024"
+      width="1254"
+      height="1254"
       fetchPriority="high"
       decoding="async"
       alt={`Retrato ficticio de ${demo.names} para sus quince años`}
@@ -36,50 +33,192 @@ function Scene({
   demo,
   alt,
   caption,
-  className = "",
   suffix = "-detail",
-}: DemoProps & {
-  alt: string;
-  caption: string;
-  className?: string;
-  suffix?: string;
-}) {
+}: DemoProps & { alt: string; caption: string; suffix?: string }) {
+  const wide =
+    suffix === "-detail" && ["mariposa", "arcade", "runway"].includes(demo.id);
   return (
-    <figure className={`quince-scene ${className}`}>
+    <figure className={wide ? "quince-scene scene-wide" : "quince-scene"}>
       <img
-        src={asset(`images/portraits/${demo.id}${suffix}.webp`)}
-        alt={alt}
-        width="768"
-        height="768"
         loading="lazy"
         decoding="async"
+        src={asset(`images/portraits/${demo.id}${suffix}.webp`)}
+        width={wide ? 1000 : 440}
+        height={wide ? 498 : 440}
+        alt={alt}
       />
       <figcaption>{caption}</figcaption>
     </figure>
   );
 }
-
-export function Arcade({ demo }: DemoProps) {
-  const [unlocked, setUnlocked] = useState<number[]>([]);
-  const [screen, setScreen] = useState<"play" | "lobby" | "score">("play");
+function Arrival({ demo }: DemoProps) {
+  const date = demoLogistics(demo).sites[0].arrival;
+  return <time dateTime={date.toISOString()}>{formatDemoDateTime(date)}</time>;
+}
+function Doors({ demo }: DemoProps) {
+  const { sites, access, travel } = demoLogistics(demo);
   return (
-    <div className="arcade-machine">
-      <header className="arcade-select">
-        <div className="arcade-player">
-          <Portrait demo={demo} />
-        </div>
-        <div className="quince-hero-copy">
-          <p>Personaje principal · {demo.names}</p>
+    <div className="xv-doors">
+      {sites.map((site) => (
+        <article key={site.name}>
+          <span>
+            {site.title} · {formatDemoTime(site.arrival)}
+          </span>
+          <h4>{site.name}</h4>
+          <p>
+            {site.area} · {demo.city}
+          </p>
+          <div className="xv-directions">
+            <a
+              href={site.mapUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Abrir en Google Maps: ${site.title}`}
+            >
+              Google Maps ↗
+            </a>
+            <a
+              href={googleDemoCalendar(demo, site)}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Google Calendar: ${site.title}`}
+            >
+              Google Calendar ↗
+            </a>
+          </div>
+        </article>
+      ))}
+      <p>{access}</p>
+      {travel && <p>{travel}</p>}
+    </div>
+  );
+}
+function Sequence({ demo }: DemoProps) {
+  return (
+    <ol className="xv-sequence">
+      {demoLogistics(demo).agenda.map(({ date, label }) => (
+        <li key={label}>
+          <time dateTime={date.toISOString()}>{formatDemoTime(date)}</time>
+          <span>{label}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+function Notes({ demo }: DemoProps) {
+  const { gifts } = demoLogistics(demo);
+  return (
+    <dl className="xv-notes">
+      <dt>Vestuario</dt>
+      <dd>{demo.dress}</dd>
+      {gifts && (
+        <>
+          <dt>Regalos</dt>
+          <dd>{gifts}</dd>
+        </>
+      )}
+    </dl>
+  );
+}
+
+function QuickReply({
+  title,
+  yes,
+  no,
+  answer,
+  onChange,
+}: {
+  title: string;
+  yes: string;
+  no: string;
+  answer: boolean | null;
+  onChange: (choice: boolean) => void;
+}) {
+  return (
+    <div className="xv-quick-reply" role="group" aria-label={title}>
+      <h3>{title}</h3>
+      <div>
+        <button
+          type="button"
+          aria-pressed={answer === true}
+          onClick={() => onChange(true)}
+        >
+          {yes}
+        </button>
+        <button
+          type="button"
+          aria-pressed={answer === false}
+          onClick={() => onChange(false)}
+        >
+          {no}
+        </button>
+      </div>
+      <p role="status">
+        {answer === null
+          ? "Prueba tu respuesta. Solo se verá en esta página."
+          : answer
+            ? "Ejemplo de respuesta: asistiré."
+            : "Ejemplo de respuesta: no asistiré."}
+      </p>
+    </div>
+  );
+}
+
+const rounds = [
+  [
+    "En mi primera partida nunca lograba pasar del segundo nivel.",
+    "Mi hermano guardaba una ficha en el bolsillo para que pudiera intentarlo otra vez.",
+  ],
+  [
+    "En casa tenemos una regla.",
+    "Quien gana la partida elige la siguiente canción. Esta vez te toca a ti.",
+  ],
+  [
+    "¿Y si bailamos?",
+    "Voy a guardar la última ficha para ti. Nos vemos frente a las luces verdes.",
+  ],
+] as const;
+export function Arcade({ demo }: DemoProps) {
+  const [answer, setAnswer] = useState<boolean | null>(null);
+  const [round, setRound] = useState(0);
+  const [tokens, setTokens] = useState<number[]>([]);
+  const [screen, setScreen] = useState<"play" | "lobby" | "score">("play");
+  const completed = tokens.length === 3;
+  function press(index: number) {
+    setRound(index);
+    setTokens((old) => (old.includes(index) ? old : [...old, index]));
+  }
+  return (
+    <div className="stars-arcade xv-route">
+      <header className="arcade-board">
+        <div className="arcade-title">
+          <p>Isabela · 15 años</p>
           <h2>{demo.title}</h2>
-          <DateText demo={demo} />
-          <span>Nivel {unlocked.length} / 3</span>
-          <Jump to="consola">
-            Jugar <span aria-hidden="true">↓</span>
-          </Jump>
-          <Jump to={`datos-${demo.id}`}>Ver fecha y lugar</Jump>
+          <Arrival demo={demo} />
+          <p>{demo.invitation}</p>
+          <nav aria-label="Inicio de la partida">
+            <Jump to="consola">
+              <span aria-hidden="true">▶</span> Iniciar partida
+            </Jump>
+            <Jump to="datos-arcade">Ir al evento</Jump>
+          </nav>
+        </div>
+        <figure className="arcade-display">
+          <Portrait demo={demo} />
+          <figcaption>JUGADORA 01 · ISA</figcaption>
+        </figure>
+        <div
+          className="arcade-hearts"
+          aria-label={`${tokens.length} de 3 fichas`}
+        >
+          {[0, 1, 2].map((i) => (
+            <span key={i} data-earned={tokens.includes(i)} aria-hidden="true">
+              ♥
+            </span>
+          ))}
         </div>
       </header>
-      <div id="consola" tabIndex={-1} className="arcade-window">
+      <section id="consola" className="arcade-cabinet" tabIndex={-1}>
         <nav aria-label="Pantallas del juego">
           <button
             type="button"
@@ -103,72 +242,111 @@ export function Arcade({ demo }: DemoProps) {
             Mi pase
           </button>
         </nav>
-        <div hidden={screen !== "play"}>
-          <p>{demo.invitation}</p>
-          <Feature
-            demo={demo}
-            onProgress={(index) =>
-              setUnlocked((current) =>
-                current.includes(index) ? current : [...current, index],
-              )
-            }
-          />
-          {unlocked.length === 3 && (
-            <div className="arcade-unlock">
-              <Scene
-                demo={demo}
-                suffix="-story-1"
-                alt="Isabela juega en una máquina arcade"
-                caption="Primera partida completada."
-              />
-              <div>
-                <h3>La última ficha es tuya</h3>
-                <p>
-                  En mi primera partida siempre perdía en el mismo nivel. Mi
-                  hermano guardaba una ficha para que pudiera intentarlo otra
-                  vez. Esa noche quiero guardar la última para ti.
-                </p>
-                <button type="button" onClick={() => setScreen("score")}>
+        {screen === "play" && (
+          <div className="arcade-play">
+            <div className="arcade-game">
+              <h3>Gana tres fichas</h3>
+              <p>Toca cada mando para descubrir un recuerdo de Isa.</p>
+              <div
+                className="arcade-levels"
+                aria-label="Mandos de Isabela"
+                role="group"
+              >
+                {demo.moments.map(([label], index) => (
+                  <button
+                    type="button"
+                    key={label}
+                    aria-pressed={tokens.includes(index)}
+                    onClick={() => press(index)}
+                  >
+                    <strong aria-hidden="true">{label[0]}</strong>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <p role="status">
+                {completed
+                  ? "¡Nivel quince desbloqueado!"
+                  : `${tokens.length} de 3 niveles descubiertos`}
+              </p>
+              {completed && (
+                <button
+                  type="button"
+                  className="arcade-reward"
+                  onClick={() => setScreen("score")}
+                >
                   Abrir pase desbloqueado →
                 </button>
-              </div>
+              )}
             </div>
-          )}
-        </div>
+            <div key={round} className="arcade-flash" aria-live="polite">
+              <Scene
+                demo={demo}
+                suffix={["-story-1", "-detail", "-story-2"][round]}
+                alt={
+                  [
+                    "Isabela en una partida arcade",
+                    "Sala de máquinas de neón",
+                    "Isabela en la pista",
+                  ][round]
+                }
+                caption={demo.schedule[round]}
+              />
+              <h4>{rounds[round][0]}</h4>
+              <p>{rounds[round][1]}</p>
+            </div>
+          </div>
+        )}
         {screen === "lobby" && (
-          <div className="arcade-lobby">
-            <Scene
-              demo={demo}
-              alt="Sala de juegos con máquinas arcade y luces de neón"
-              caption="El salón antes de que lleguen los jugadores."
-            />
-            <div>
-              <Ticket demo={demo} />
-              <Agenda demo={demo} variant="expandable" />
-              <Attire demo={demo} />
-            </div>
+          <div className="arcade-lobby-screen">
+            <h3>Itinerario</h3>
+            <Sequence demo={demo} />
+            <Jump to="datos-arcade">Abrir mapa y horario →</Jump>
           </div>
         )}
         {screen === "score" && (
-          <div className="arcade-scorecard">
-            <Scene
-              demo={demo}
-              suffix="-story-2"
-              alt="Isabela bajo las luces de la pista de baile"
-              caption="Nos vemos en la pista."
+          <div className="arcade-score">
+            <p>
+              {completed
+                ? "¡Guardé una ficha para ti!"
+                : "Puedes venir aunque te falten fichas."}
+            </p>
+            <QuickReply
+              answer={answer}
+              onChange={setAnswer}
+              title="Registra tu pase de jugador"
+              yes="Me uno a la partida"
+              no="No podré jugar"
             />
-            <div>
-              <p>Progreso de esta partida: {unlocked.length}/3.</p>
-              <Reply
-                title="Registra tu pase de jugador"
-                yes="Me uno a la partida"
-                no="No podré jugar"
-              />
-              <Jump to={`rsvp-${demo.id}`}>Confirmar con acompañantes ↘</Jump>
-            </div>
+            <Jump to="rsvp-arcade">Revisar mi pase ↘</Jump>
           </div>
         )}
-      </div>
+      </section>
+      <section
+        id="datos-arcade"
+        aria-label="Datos del evento"
+        className="arcade-pass"
+        tabIndex={-1}
+      >
+        <div>
+          <h3>Acceso de jugadores</h3>
+          <Arrival demo={demo} />
+          <Countdown demo={demo} />
+          <Doors demo={demo} />
+          <Calendar demo={demo} />
+        </div>
+        <div>
+          <h3>Tu misión</h3>
+          <Sequence demo={demo} />
+          <Notes demo={demo} />
+        </div>
+        <DemoConfirmation
+          demo={demo}
+          attending={answer ?? true}
+          onAttendanceChange={setAnswer}
+        />
+      </section>
+      <DemoGallery demo={demo} />
     </div>
   );
 }
@@ -196,101 +374,111 @@ const runwayLooks = [
 
 export function Runway({ demo }: DemoProps) {
   const [look, setLook] = useState(0);
+  const [flash, setFlash] = useState(0);
   const page = runwayLooks[look];
-  const { sites } = demoLogistics(demo);
   return (
-    <div className="runway-editorial">
-      <div className="runway-spread runway-issue-cover">
-        <figure className="runway-model">
-          <Portrait demo={demo} />
-          <figcaption>{demo.names} / Edición 15</figcaption>
-        </figure>
-        <div className="runway-index">
-          <p>Invitación de quince años</p>
-          <h2>{demo.title}</h2>
-          <DateText demo={{ ...demo, date: sites[0].arrival.toISOString() }} />
-          <nav aria-label="Índice de la revista">
-            <Jump to="looks">Pasarela ↘</Jump>
-            <Jump to="backstage">Backstage ↘</Jump>
-            <Jump to="lista">Lista de entrada ↘</Jump>
-          </nav>
-        </div>
-      </div>
-      <section id="looks" tabIndex={-1} className="runway-looks">
-        <div className="runway-introduction">
-          <h3>La colección en tres actos</h3>
+    <div className="xv-route vogue-issue">
+      <header className="runway-issue-cover">
+        <div className="runway-masthead">
+          <span>RENATA</span>
           <p>
-            Desde niña guardo las portadas de mis revistas favoritas dentro de
-            un cuaderno. Esta edición se imprime una sola vez y ustedes salen en
-            ella.
+            Edición de colección
+            <br />
+            Mis quince años
           </p>
         </div>
-        <div className={`runway-story runway-story-${look}`}>
+        <figure className="runway-cover-shot">
+          <Portrait demo={demo} />
+          <span key={flash} aria-hidden="true" />
+        </figure>
+        <h2>{demo.title}</h2>
+        <div className="runway-teaser">
+          <Arrival demo={demo} />
+          <p>{demo.invitation}</p>
+          <button type="button" onClick={() => setFlash((value) => value + 1)}>
+            Disparar el flash <span aria-hidden="true">✷</span>
+          </button>
+        </div>
+        <nav aria-label="Índice de la revista">
+          <Jump to="looks">
+            01 <em>Colección</em>
+          </Jump>
+          <Jump to="datos-runway">
+            02 <em>Agenda</em>
+          </Jump>
+          <Jump to="album-runway">
+            03 <em>Fotografías</em>
+          </Jump>
+        </nav>
+      </header>
+      <section className="runway-book" id="looks" tabIndex={-1}>
+        <div
+          className="runway-swatches"
+          role="group"
+          aria-label="Estilismos de Renata"
+        >
+          {demo.moments.map(([label], index) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={look === index}
+              onClick={() => setLook(index)}
+            >
+              <i aria-hidden="true" />
+              {label}
+            </button>
+          ))}
+        </div>
+        <div key={page.suffix} className="runway-page">
           <Scene
-            key={page.suffix}
             demo={demo}
             suffix={page.suffix}
             alt={page.alt}
             caption={demo.schedule[look]}
           />
-          <div className="runway-story-copy">
-            <div aria-live="polite">
-              <p className="runway-folio">
-                {String(look + 1).padStart(2, "0")} / 03
-              </p>
-              <h4>{page.title}</h4>
-              <p>{page.note}</p>
-            </div>
-            <div
-              className="runway-story-index"
-              role="group"
-              aria-label="Estilismos de Renata"
+          <div aria-live="polite">
+            <span>Editorial · 0{look + 1}</span>
+            <h3>{page.title}</h3>
+            <p>{page.note}</p>
+            <button
+              type="button"
+              onClick={() => setLook((index) => (index + 1) % 3)}
             >
-              {demo.moments.map(([label], index) => (
-                <button
-                  key={label}
-                  type="button"
-                  aria-pressed={look === index}
-                  onClick={() => setLook(index)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+              {look === 2 ? "Volver al primer look" : "Pasar la página"} ↗
+            </button>
           </div>
         </div>
       </section>
-      <div className="runway-backstage">
-        <section id="backstage" tabIndex={-1}>
-          <h3>Antes de salir al telón</h3>
-          <p>
-            Encontrarás una cámara en la entrada. Pasa primero por el espejo,
-            ajusta tu look y haz una foto con alguien querido antes de que
-            comience la pasarela.
-          </p>
-          <Attire demo={demo} />
-          <Jump to={`datos-${demo.id}`}>Ver cómo llegar a cada lugar ↘</Jump>
-        </section>
-        <aside id="lista" tabIndex={-1}>
-          <ul className="runway-call-list">
-            {sites.map((site) => (
-              <li key={site.name}>
-                <time dateTime={site.arrival.toISOString()}>
-                  {formatDemoTime(site.arrival)}
-                </time>
-                <span>
-                  {site.title} · {site.name}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <h3>Tu nombre en la última página</h3>
-          <p>
-            Apúntate y ven listo para la foto de cierre. El estilismo es tuyo.
-          </p>
-          <Jump to={`rsvp-${demo.id}`}>Confirmar mi entrada ↘</Jump>
-        </aside>
-      </div>
+      <section
+        id="datos-runway"
+        aria-label="Datos del evento"
+        className="runway-list"
+        tabIndex={-1}
+      >
+        <header>
+          <h3>Orden de salida</h3>
+          <div className="guest-datetime">
+            <Arrival demo={demo} />
+            <Calendar label="Añadir al calendario" demo={demo} />
+          </div>
+        </header>
+        <Sequence demo={demo} />
+        <div className="runway-addresses">
+          <Doors demo={demo} />
+          <div>
+            <Notes demo={demo} />
+            <Countdown demo={demo} />
+          </div>
+        </div>
+        <div className="runway-colophon">
+          <blockquote>
+            Mi foto favorita siempre es la última, cuando ya nadie está posando.
+            ¿Me guardas ese momento? <em>Renata</em>
+          </blockquote>
+          <DemoConfirmation demo={demo} />
+        </div>
+      </section>
+      <DemoGallery demo={demo} />
     </div>
   );
 }
@@ -317,76 +505,106 @@ const wingMoments = [
 ] as const;
 
 export function Wings({ demo }: DemoProps) {
-  const [stage, setStage] = useState(0);
+  const [amount, setAmount] = useState(0);
+  const stage = amount < 34 ? 0 : amount < 67 ? 1 : 2;
   const chapter = wingMoments[stage];
-  const { sites } = demoLogistics(demo);
+  const [wish, setWish] = useState(false);
   return (
-    <div className="wing-garden">
-      <header className="wing-photo-opening">
-        <span className="wing-wing wing-left" aria-hidden="true" />
-        <span className="wing-wing wing-right" aria-hidden="true" />
-        <figure>
+    <div
+      className="xv-route petal-garden"
+      style={{ "--unfold": `${64 - amount * 0.64}deg` } as CSSProperties}
+    >
+      <header className="garden-rise">
+        <span>Mis quince • Emilia</span>
+        <h2>{demo.title}</h2>
+        <div className="petal-flight">
+          <i className="petal-left" aria-hidden="true" />
           <Portrait demo={demo} />
-        </figure>
-        <div className="quince-hero-copy">
-          <p>Los quince años de {demo.names}</p>
-          <h2>{demo.title}</h2>
-          <p>{demo.invitation}</p>
-          <Jump to="alas">
-            Abre las alas <span aria-hidden="true">↓</span>
-          </Jump>
-          <Jump to={`datos-${demo.id}`}>Ver fecha y lugar</Jump>
+          <i className="petal-right" aria-hidden="true" />
+        </div>
+        <p>{demo.invitation}</p>
+        <Arrival demo={demo} />
+        <label className="petal-slide">
+          Apertura de las alas
+          <input
+            type="range"
+            value={amount}
+            min={0}
+            max={100}
+            onChange={(event) => setAmount(event.currentTarget.valueAsNumber)}
+            aria-valuetext={`${amount}%, ${demo.moments[stage][0]}`}
+          />
+        </label>
+        <div
+          role="group"
+          className="petal-bloom"
+          aria-label="Momentos del vuelo"
+        >
+          {demo.moments.map(([label], index) => (
+            <button
+              type="button"
+              key={label}
+              aria-pressed={stage === index}
+              onClick={() => setAmount(index * 50)}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </header>
-      <div id="alas" tabIndex={-1} className="wing-layout">
-        <Feature demo={demo} onProgress={setStage} />
-        <div className={`wing-reveal wing-reveal-${stage}`}>
-          <Scene
-            key={chapter.suffix}
-            demo={demo}
-            suffix={chapter.suffix}
-            alt={chapter.alt}
-            caption={chapter.caption}
-          />
-          <div aria-live="polite">
-            <h3>{demo.schedule[stage]}</h3>
-            <p>{chapter.text}</p>
+      <div key={chapter.suffix} className="petal-chapter">
+        <div aria-live="polite">
+          <h3>{demo.schedule[stage]}</h3>
+          <p>{chapter.text}</p>
+        </div>
+        <Scene
+          demo={demo}
+          suffix={chapter.suffix}
+          alt={chapter.alt}
+          caption={chapter.caption}
+        />
+      </div>
+      <section
+        id="datos-mariposa"
+        aria-label="Datos del evento"
+        tabIndex={-1}
+        className="petal-route"
+      >
+        <h3>Dos paradas para encontrarnos</h3>
+        <Arrival demo={demo} />
+        <Countdown demo={demo} />
+        <Doors demo={demo} />
+        <div className="petal-schedule">
+          <Sequence demo={demo} />
+          <div>
+            <Notes demo={demo} />
+            <Calendar demo={demo} />
           </div>
-          {stage === 0 && (
-            <>
-              <p className="wing-meeting">
-                {sites.map((site) => (
-                  <span key={site.name}>
-                    <time dateTime={site.arrival.toISOString()}>
-                      {formatDemoTime(site.arrival)}
-                    </time>{" "}
-                    · {site.name}
-                  </span>
-                ))}
-              </p>
-              <Jump to={`datos-${demo.id}`}>Ver direcciones y recorrido ↘</Jump>
-              <Countdown demo={demo} />
-            </>
-          )}
-          {stage === 1 && (
-            <>
-              <Attire demo={demo} />
-              <Calendar demo={demo} />
-            </>
-          )}
-          {stage === 2 && (
-            <Jump to={`rsvp-${demo.id}`}>Confirmar mi visita al jardín ↘</Jump>
+        </div>
+      </section>
+      <DemoGallery demo={demo} />
+      <section className="garden-wish">
+        <div>
+          <h3>Un deseo de papel</h3>
+          <button
+            type="button"
+            aria-pressed={wish}
+            onClick={() => setWish((open) => !open)}
+          >
+            <span aria-hidden="true">
+              <i />
+              <i />
+            </span>
+            {wish ? "Guardar de nuevo" : "Desdoblar la mariposa"}
+          </button>
+          {wish && (
+            <p>
+              En la salida habrá un ramo de flores de papel. Llévate una en
+              recuerdo de mi primer vuelo. Con amor, Emilia.
+            </p>
           )}
         </div>
-      </div>
-      <section className="wing-postcard">
-        <span aria-hidden="true">✿</span>
-        <h3>Para llevarte del jardín</h3>
-        <p>
-          En la salida habrá un ramo de flores de papel. Llévate una en recuerdo
-          del primer vuelo.
-        </p>
-        <Jump to={`rsvp-${demo.id}`}>¿Vienes a volar conmigo? ↘</Jump>
+        <DemoConfirmation demo={demo} />
       </section>
     </div>
   );
@@ -423,34 +641,37 @@ export function Tape({ demo }: DemoProps) {
   const [side, setSide] = useState(0);
   const track = tapeTracks[side];
   return (
-    <div className="tape-player">
-      <header className="tape-opening">
-        <figure className="tape-album">
-          <Portrait demo={demo} />
-          <figcaption>
-            {demo.names} <span>15</span>
-          </figcaption>
-        </figure>
-        <div className="quince-hero-copy">
-          <p>Una cinta de {demo.names}</p>
+    <div className="xv-route majo-studio">
+      <div className="majo-rack">
+        <header className="majo-sleeve">
+          <figure>
+            <Portrait demo={demo} />
+            <figcaption>{demo.names} / XV</figcaption>
+          </figure>
           <h2>{demo.title}</h2>
           <p>{demo.invitation}</p>
-          <Jump to="reproductor">
-            Poner el casete <span aria-hidden="true">↓</span>
-          </Jump>
-          <Jump to={`datos-${demo.id}`}>Ver fecha y lugar</Jump>
-        </div>
-      </header>
-      <div className="tape-spread">
-        <div id="reproductor" tabIndex={-1} className="tape-deck">
-          <div className="tape-deck-window" aria-hidden="true">
-            <span>{track.name}</span>
-            <i />
-            <i />
+          <Arrival demo={demo} />
+        </header>
+        <section className="majo-system" aria-label="Reproductor de casete">
+          <div className="majo-deck" key={side} aria-hidden="true">
+            <div>
+              <b>{track.name}</b>
+              <span>MAJO · 15</span>
+            </div>
+            <div className="majo-window">
+              <i />
+              <span />
+              <i />
+            </div>
+            <div className="majo-track">
+              <b />
+              <b />
+              <b />
+              <b />
+            </div>
           </div>
-          <p>La banda sonora se puede activar desde la nota musical.</p>
           <div
-            className="tape-track-buttons"
+            className="majo-controls"
             role="group"
             aria-label="Lados de la cinta"
           >
@@ -461,46 +682,58 @@ export function Tape({ demo }: DemoProps) {
                 aria-pressed={side === index}
                 onClick={() => setSide(index)}
               >
+                <span aria-hidden="true">{["◀◀", "▶▶", "✶"][index]}</span>
                 {name}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => setSide((index) => (index === 0 ? 1 : 0))}
+            >
+              <span aria-hidden="true">↻</span>Girar casete
+            </button>
           </div>
-          <button
-            className="tape-flip"
-            type="button"
-            onClick={() => setSide((index) => (index === 0 ? 1 : 0))}
-          >
-            Girar casete ↻
-          </button>
-        </div>
-        <article className="tape-booklet">
-          <div aria-live="polite">
-            <p className="tape-label">{track.name} · Notas de Majo</p>
-            <h3>{track.title}</h3>
-            <p>{track.note}</p>
-          </div>
-          <Scene
-            key={track.suffix}
-            demo={demo}
-            suffix={track.suffix}
-            alt={track.alt}
-            caption={track.caption}
-          />
-          {side === 0 && <DateText demo={demo} />}
-          {side === 1 && <Attire demo={demo} />}
-          {side === 2 && (
-            <Jump to={`rsvp-${demo.id}`}>Cuenta conmigo en la pista ↘</Jump>
-          )}
-        </article>
+          <article className="majo-liner" key={track.name}>
+            <div aria-live="polite">
+              <h3>{track.title}</h3>
+              <p>{track.note}</p>
+            </div>
+            <Scene
+              demo={demo}
+              suffix={track.suffix}
+              alt={track.alt}
+              caption={track.caption}
+            />
+          </article>
+        </section>
       </div>
-      <section className="tape-dedication">
-        <h3>Esta cinta también es tuya.</h3>
-        <p>
-          Grábate ese momento en la memoria. Te espero en la pista.{" "}
-          <i>— Majo</i>
-        </p>
-        <Jump to={`rsvp-${demo.id}`}>Confirmar asistencia ↘</Jump>
+      <section
+        id="datos-mixtape"
+        aria-label="Datos del evento"
+        tabIndex={-1}
+        className="majo-set"
+      >
+        <div className="majo-tracklist">
+          <h3>Orden de reproducción</h3>
+          <Arrival demo={demo} />
+          <Sequence demo={demo} />
+          <Countdown demo={demo} />
+        </div>
+        <div className="majo-venue">
+          <Doors demo={demo} />
+          <Calendar demo={demo} />
+          <Notes demo={demo} />
+        </div>
       </section>
+      <section className="majo-bonus">
+        <h3>Pista extra para ti</h3>
+        <p>
+          Quiero grabar en la memoria esa canción que nos hace dejar todo en la
+          mesa y salir corriendo a bailar.
+        </p>
+        <DemoConfirmation demo={demo} />
+      </section>
+      <DemoGallery demo={demo} />
     </div>
   );
 }
@@ -529,73 +762,83 @@ const comicFrames = [
 export function Comic({ demo }: DemoProps) {
   const [revealed, setRevealed] = useState<number[]>([]);
   return (
-    <div className="comic-issue">
-      <header className="comic-cover">
-        <Portrait demo={demo} />
-        <div className="quince-hero-copy">
-          <p>La historia de {demo.names}</p>
+    <div className="xv-route hana-book">
+      <div className="hana-panels">
+        <div className="hana-mast">
           <h2>{demo.title}</h2>
-          <p>{demo.invitation}</p>
-          <Jump to="vinyetas">
-            Pasar a las viñetas <span aria-hidden="true">↓</span>
-          </Jump>
-          <Jump to={`datos-${demo.id}`}>Ver fecha y lugar</Jump>
+          <p>Una historieta de Hana · Mis quince</p>
         </div>
-      </header>
-      <div id="vinyetas" tabIndex={-1} className="comic-pages">
-        {demo.moments.map(([name, text], index) => (
-          <article key={name} className={`comic-page issue-${index}`}>
-            <button
-              type="button"
-              aria-expanded={revealed.includes(index)}
-              aria-controls={`comic-frame-${index}`}
-              onClick={() =>
-                setRevealed((items) =>
-                  items.includes(index)
-                    ? items.filter((item) => item !== index)
-                    : [...items, index],
-                )
-              }
-            >
-              {name} <span aria-hidden="true">{["✦", "!", "♥"][index]}</span>
-            </button>
-            <div
-              id={`comic-frame-${index}`}
-              className="comic-frame"
-              hidden={!revealed.includes(index)}
-            >
-              <Scene
-                demo={demo}
-                suffix={comicFrames[index].suffix}
-                alt={comicFrames[index].alt}
-                caption={comicFrames[index].caption}
-              />
-              <blockquote>{comicFrames[index].dialogue}</blockquote>
-              <p className="comic-narration">{text}</p>
-              {index === 0 && <Ticket demo={demo} />}
-              {index === 1 && (
-                <>
-                  <Agenda demo={demo} />
-                  <Attire demo={demo} />
-                </>
-              )}
-              {index === 2 && (
-                <Jump to={`rsvp-${demo.id}`}>Sí, salgo en la foto ↘</Jump>
-              )}
-            </div>
-          </article>
-        ))}
+        <figure className="hana-front">
+          <Portrait demo={demo} />
+          <figcaption>{demo.invitation}</figcaption>
+        </figure>
+        <aside className="hana-prologue">
+          <Arrival demo={demo} />
+          <p>Abre las viñetas para descubrir quién llega a la fiesta.</p>
+          <button
+            type="button"
+            onClick={() => setRevealed(revealed.length === 3 ? [] : [0, 1, 2])}
+          >
+            {revealed.length === 3
+              ? "Cerrar viñetas"
+              : "Leer el capítulo completo"}{" "}
+            <span aria-hidden="true">→</span>
+          </button>
+        </aside>
+        {demo.moments.map(([label, text], index) => {
+          const open = revealed.includes(index);
+          const scene = comicFrames[index];
+          return (
+            <article key={label} className={`hana-panel hana-panel-${index}`}>
+              <button
+                type="button"
+                aria-controls={`hana-${index}`}
+                aria-expanded={open}
+                onClick={() =>
+                  setRevealed((items) =>
+                    open ? items.filter((i) => i !== index) : [...items, index],
+                  )
+                }
+              >
+                {label} <span aria-hidden="true">{["✦", "!", "♥"][index]}</span>
+              </button>
+              <div hidden={!open} id={`hana-${index}`} className="hana-reveal">
+                <Scene
+                  demo={demo}
+                  suffix={scene.suffix}
+                  alt={scene.alt}
+                  caption={scene.caption}
+                />
+                <blockquote>{scene.dialogue}</blockquote>
+                <p>{text}</p>
+              </div>
+            </article>
+          );
+        })}
       </div>
-      <button
-        type="button"
-        onClick={() => setRevealed(revealed.length === 3 ? [] : [0, 1, 2])}
+      <DemoGallery demo={demo} />
+      <section
+        className="hana-finale"
+        id="datos-manga"
+        aria-label="Datos del evento"
+        tabIndex={-1}
       >
-        {revealed.length === 3 ? "Cerrar viñetas" : "Leer el capítulo completo"}
-      </button>
-      <section className="comic-endnote">
-        <h3>Continuará en la fiesta.</h3>
-        <p>Trae la pose de tu personaje favorito para la foto final.</p>
-        <Jump to={`rsvp-${demo.id}`}>Aparece en la última viñeta ↘</Jump>
+        <div className="hana-loc">
+          <h3>Viñeta final</h3>
+          <Arrival demo={demo} />
+          <Doors demo={demo} />
+        </div>
+        <div className="hana-clock">
+          <Countdown demo={demo} />
+          <Sequence demo={demo} />
+          <Notes demo={demo} />
+          <Calendar demo={demo} />
+        </div>
+        <div className="hana-dialogue">
+          <h3>¡Faltas tú!</h3>
+          <p>Trae la pose de tu personaje favorito para la foto de grupo.</p>
+        </div>
+        <DemoConfirmation demo={demo} />
       </section>
     </div>
   );
@@ -624,31 +867,26 @@ const auroraCues = [
 
 export function Aurora({ demo }: DemoProps) {
   const [color, setColor] = useState(0);
+  const [intensity, setIntensity] = useState(72);
   const cue = auroraCues[color];
   return (
-    <div className={`aurora-stage light-${color}`}>
-      <header className="aurora-cinematic">
-        <Portrait demo={demo} />
-        <div className="aurora-ribbons" aria-hidden="true" />
-        <div className="quince-hero-copy">
-          <p>Los quince años de {demo.names}</p>
-          <h2>{demo.title}</h2>
-          <DateText demo={demo} />
-          <Jump to="luz">
-            Mezcla las luces <span aria-hidden="true">↓</span>
-          </Jump>
-          <Jump to={`datos-${demo.id}`}>Ver fecha y lugar</Jump>
+    <div
+      className={`xv-route luna-stage luna-tone-${color}`}
+      style={{ "--intensity": intensity / 100 } as CSSProperties}
+    >
+      <header className="luna-horizon">
+        <div className="luna-lights" key={color} aria-hidden="true">
+          <i />
+          <i />
+          <i />
         </div>
-      </header>
-      <section id="luz" tabIndex={-1} className="aurora-scan">
-        <div className="aurora-console">
-          <h3>Prueba las luces de la pista</h3>
-          <p>
-            Elegí tres colores para tres momentos de mis quince. Toca uno y mira
-            cómo cambia el salón.
-          </p>
+        <div className="luna-mixer">
+          <span>Luna · Quince años</span>
+          <h2>{demo.title}</h2>
+          <p>{demo.invitation}</p>
+          <Arrival demo={demo} />
           <div
-            className="aurora-cues"
+            className="luna-switches"
             role="group"
             aria-label="Luces de la pista de Luna"
           >
@@ -656,33 +894,69 @@ export function Aurora({ demo }: DemoProps) {
               <button
                 type="button"
                 key={label}
-                aria-pressed={color === index}
                 onClick={() => setColor(index)}
+                aria-pressed={color === index}
               >
-                <span aria-hidden="true" /> {label}
+                <i aria-hidden="true" />
+                {label}
               </button>
             ))}
           </div>
-          <div className="aurora-channel" aria-live="polite">
-            <h4>{demo.schedule[color]}</h4>
+          <label>
+            Intensidad de la aurora
+            <input
+              type="range"
+              min={20}
+              max={100}
+              value={intensity}
+              onChange={(event) =>
+                setIntensity(event.currentTarget.valueAsNumber)
+              }
+            />
+          </label>
+        </div>
+        <figure className="luna-stage-photo">
+          <Portrait demo={demo} />
+        </figure>
+        <div key={cue.caption} className="luna-act">
+          <Scene
+            demo={demo}
+            suffix={cue.suffix}
+            alt={cue.alt}
+            caption={cue.caption}
+          />
+          <div aria-live="polite">
+            <h3>{demo.schedule[color]}</h3>
             <p>{cue.text}</p>
           </div>
         </div>
-        <Scene
-          key={cue.suffix}
-          demo={demo}
-          className="aurora-cue-image"
-          suffix={cue.suffix}
-          alt={cue.alt}
-          caption={cue.caption}
-        />
+      </header>
+      <section
+        className="luna-show"
+        id="datos-aurora"
+        aria-label="Datos del evento"
+        tabIndex={-1}
+      >
+        <div>
+          <h3>La primera luz</h3>
+          <Arrival demo={demo} />
+          <Countdown demo={demo} />
+          <Calendar demo={demo} />
+        </div>
+        <Doors demo={demo} />
+        <div>
+          <Sequence demo={demo} />
+          <Notes demo={demo} />
+        </div>
       </section>
-      <section className="aurora-encore">
-        <h3>Brilla en la última foto.</h3>
-        <Attire demo={demo} />
-        <Countdown demo={demo} />
-        <Jump to={`rsvp-${demo.id}`}>Enciendo mi luz ↘</Jump>
-      </section>
+      <DemoGallery demo={demo} />
+      <div className="luna-curtain">
+        <p>
+          Cuando se vuelva rosa el salón, busca mi mano. Quiero una foto contigo
+          en medio de la pista. <i>— Luna</i>
+        </p>
+        <DemoConfirmation demo={demo} />
+      </div>
     </div>
   );
 }
@@ -711,47 +985,37 @@ const clubStations = [
 export function Club({ demo }: DemoProps) {
   const [stamps, setStamps] = useState<number[]>([]);
   const [station, setStation] = useState(0);
+  const [flavour, setFlavour] = useState("cereza");
   const stop = clubStations[station];
   return (
-    <div className="club-door">
-      <header className="club-marquee">
-        <div className="quince-hero-copy">
-          <p>Lista de entrada · Fiesta de quince</p>
-          <h2>{demo.title}</h2>
-          <DateText demo={demo} />
-          <Jump to="pase-club">
-            Pedir mi credencial <span aria-hidden="true">↓</span>
-          </Jump>
-          <Jump to={`datos-${demo.id}`}>Ver fecha y lugar</Jump>
-        </div>
-        <figure className="club-id">
-          <Portrait demo={demo} />
-          <figcaption>
-            {demo.names}
-            <span>Fundadora del club</span>
-          </figcaption>
-        </figure>
+    <div className="xv-route diner">
+      <header className="diner-sign">
+        <p>Antonia invita · Mis quince años</p>
+        <h2>{demo.title}</h2>
+        <Arrival demo={demo} />
       </header>
-      <aside id="pase-club" tabIndex={-1}>
-        <h3>Pase de entrada</h3>
-        <Ticket demo={demo} />
-        <p>
-          Tu pase tiene tres espacios. Mira las estaciones y elige primero la
-          que más te guste.
-        </p>
-        <div className="club-punches" aria-hidden="true">
-          {demo.moments.map(([label], index) => (
-            <i key={label}>{stamps.includes(index) ? "♥" : "○"}</i>
-          ))}
-        </div>
-        <Jump to={`rsvp-${demo.id}`}>Pedir mi pase ↘</Jump>
-      </aside>
-      <section>
-        <p>{demo.invitation}</p>
-        <div className="club-rules">
-          <h3>Estaciones del club</h3>
+      <div className="diner-counter">
+        <aside className="diner-member">
+          <Portrait demo={demo} />
+          <h3>Credencial de Antonia</h3>
+          <p>
+            Bienvenida a mi club de los quince. ¿Me ayudas a llenar tu tarjeta
+            con los sellos de la fiesta?
+          </p>
+          <div className="diner-chits" aria-hidden="true">
+            {demo.moments.map(([label], index) => (
+              <b key={label}>{stamps.includes(index) && <i>✓</i>}</b>
+            ))}
+          </div>
+          <p role="status">
+            {stamps.length === 3
+              ? "Credencial completa. ¡Nos vemos en la pista!"
+              : `${stamps.length} de 3 sellos`}
+          </p>
+        </aside>
+        <section className="diner-orders">
           <div
-            className="club-station-buttons"
+            className="diner-picks"
             role="group"
             aria-label="Estaciones para sellar"
           >
@@ -762,34 +1026,65 @@ export function Club({ demo }: DemoProps) {
                 aria-pressed={station === index}
                 onClick={() => {
                   setStation(index);
-                  setStamps((current) =>
-                    current.includes(index) ? current : [...current, index],
+                  setStamps((items) =>
+                    items.includes(index) ? items : [...items, index],
                   );
                 }}
               >
                 <span aria-hidden="true">
-                  {stamps.includes(index) ? "♥ " : "○ "}
-                </span>
+                  {stamps.includes(index) ? "♥" : "○"}
+                </span>{" "}
                 {label}
               </button>
             ))}
           </div>
-          <p role="status">
-            {stamps.length === 3
-              ? "Credencial completa. ¡Nos vemos en la pista!"
-              : `${stamps.length} de 3 sellos`}
-          </p>
-          <Scene
-            key={stop.suffix}
-            demo={demo}
-            suffix={stop.suffix}
-            alt={stop.alt}
-            caption={stop.caption}
-          />
-          <p>{stop.text}</p>
-          <Attire demo={demo} />
-        </div>
-      </section>
+          <article key={stop.suffix}>
+            <Scene
+              demo={demo}
+              suffix={stop.suffix}
+              alt={stop.alt}
+              caption={stop.caption}
+            />
+            <div aria-live="polite">
+              <p>{stop.text}</p>
+            </div>
+            {station === 0 && (
+              <div className="diner-flavour">
+                <label>
+                  ¿De qué sabor será tu brindis?
+                  <select
+                    value={flavour}
+                    onChange={(event) => setFlavour(event.target.value)}
+                  >
+                    <option value="cereza">Cereza</option>
+                    <option value="vainilla">Vainilla</option>
+                    <option value="fresa">Fresa</option>
+                  </select>
+                </label>
+                <output>Malteada de {flavour} · ¡Salud!</output>
+              </div>
+            )}
+          </article>
+        </section>
+      </div>
+      <div className="diner-booth">
+        <section
+          className="diner-receipt"
+          tabIndex={-1}
+          id="datos-cereza"
+          aria-label="Datos del evento"
+        >
+          <h3>La cuenta del club</h3>
+          <Arrival demo={demo} />
+          <Countdown demo={demo} />
+          <Sequence demo={demo} />
+          <Doors demo={demo} />
+          <Notes demo={demo} />
+          <Calendar demo={demo} />
+        </section>
+        <DemoConfirmation demo={demo} />
+      </div>
+      <DemoGallery demo={demo} />
     </div>
   );
 }
@@ -818,83 +1113,115 @@ const forestStops = [
 export function Forest({ demo }: DemoProps) {
   const [spot, setSpot] = useState(0);
   const stop = forestStops[spot];
+  const [light, setLight] = useState({ x: 50, y: 55 });
   return (
-    <div className="forest-expedition">
-      <header className="forest-fieldnote">
-        <Portrait demo={demo} />
-        <div className="quince-hero-copy">
-          <p>Mis quince años</p>
-          <h2>{demo.title}</h2>
+    <div className="xv-route jade-journal">
+      <header className="jade-entrance">
+        <h2>{demo.title}</h2>
+        <div className="jade-glow" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, index) => (
+            <i
+              key={index}
+              style={{
+                left: `${(index * 37) % 97}%`,
+                top: `${(index * 19) % 90}%`,
+                animationDelay: `${index * -0.4}s`,
+              }}
+            />
+          ))}
+        </div>
+        <figure>
+          <Portrait demo={demo} />
+          <figcaption>Jade · Expedición de quince años</figcaption>
+        </figure>
+        <div>
           <p>{demo.invitation}</p>
+          <Arrival demo={demo} />
           <Jump to="sendero">
-            Entrar al sendero <span aria-hidden="true">↓</span>
+            Encender mi linterna <span aria-hidden="true">✧</span>
           </Jump>
-          <Jump to={`datos-${demo.id}`}>Ver fecha y lugar</Jump>
         </div>
       </header>
-      <div id="sendero" tabIndex={-1} className="forest-explorer">
-        <div className={`forest-spotlight spotlight-${spot}`}>
+      <section id="sendero" className="jade-map" tabIndex={-1}>
+        <nav aria-label="Paradas del sendero">
+          {demo.moments.map(([label], index) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={spot === index}
+              onClick={() => {
+                setSpot(index);
+                setLight({ x: 22 + index * 28, y: 50 });
+              }}
+            >
+              <i aria-hidden="true">{index + 1}</i>
+              {label}
+            </button>
+          ))}
+        </nav>
+        <div
+          className="jade-lightbox"
+          style={
+            { "--x": `${light.x}%`, "--y": `${light.y}%` } as CSSProperties
+          }
+          onPointerMove={(event) => {
+            const bounds = event.currentTarget.getBoundingClientRect();
+            setLight({
+              x: ((event.clientX - bounds.left) * 100) / bounds.width,
+              y: ((event.clientY - bounds.top) * 100) / bounds.height,
+            });
+          }}
+        >
           <Scene
-            key={stop.suffix}
+            key={spot}
             demo={demo}
             suffix={stop.suffix}
             alt={stop.alt}
             caption={stop.caption}
           />
-          <div className="forest-lamp" aria-hidden="true" />
         </div>
-        <div className="forest-find">
-          <label htmlFor="forest-light">Mover la linterna</label>
-          <input
-            id="forest-light"
-            type="range"
-            min="0"
-            max="2"
-            value={spot}
-            aria-valuetext={demo.moments[spot][0]}
-            onChange={(event) => setSpot(event.currentTarget.valueAsNumber)}
-          />
-          <div
-            className="forest-steps"
-            role="group"
-            aria-label="Paradas del sendero"
-          >
-            {demo.moments.map(([label], index) => (
-              <button
-                key={label}
-                type="button"
-                aria-pressed={spot === index}
-                onClick={() => setSpot(index)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+        <div className="jade-entry">
+          <label>
+            Mover la linterna
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={Math.round(light.x)}
+              onChange={(event) =>
+                setLight({ x: event.currentTarget.valueAsNumber, y: 50 })
+              }
+            />
+          </label>
           <div aria-live="polite">
             <h3>{demo.schedule[spot]}</h3>
             <p>{stop.text}</p>
           </div>
-          {spot === 0 && <Place demo={demo} />}
-          {spot === 1 && <Attire demo={demo} />}
-          {spot === 2 && (
-            <Jump to={`rsvp-${demo.id}`}>Nos vemos en el claro ↘</Jump>
-          )}
         </div>
-      </div>
-      <aside className="forest-field-card">
-        <h3>Mapa de bolsillo</h3>
-        <ol>
-          {demo.moments.map(([label]) => (
-            <li key={label}>{label}</li>
-          ))}
-        </ol>
-        <p>
-          Trae zapatos cómodos y busca la entrada señalada al llegar al jardín.
-        </p>
-        <Jump to={`datos-${demo.id}`}>
-          Dirección y programa de la expedición ↘
-        </Jump>
-      </aside>
+      </section>
+      <section
+        className="jade-field"
+        id="datos-selva"
+        tabIndex={-1}
+        aria-label="Datos del evento"
+      >
+        <div>
+          <h3>Mapa de bolsillo</h3>
+          <Arrival demo={demo} />
+          <Doors demo={demo} />
+          <Calendar demo={demo} />
+        </div>
+        <div>
+          <Sequence demo={demo} />
+          <Notes demo={demo} />
+          <Countdown demo={demo} />
+        </div>
+      </section>
+      <DemoGallery demo={demo} />
+      <section className="jade-camp">
+        <h3>¿Vienes a caminar conmigo?</h3>
+        <DemoConfirmation demo={demo} />
+      </section>
     </div>
   );
 }
@@ -915,67 +1242,136 @@ const cakeScenes = [
 ] as const;
 
 export function Cake({ demo }: DemoProps) {
-  const [layer, setLayer] = useState(0);
-  const done = layer === 2;
-  const memory = cakeScenes[Math.min(layer, 1)];
+  const [answer, setAnswer] = useState<boolean | null>(null);
+  const [layers, setLayers] = useState(0);
+  const [wish, setWish] = useState(false);
+  const done = layers === 3;
+  const memory = cakeScenes[Math.max(0, layers - 1) % 2];
   return (
-    <div className="cake-kitchen">
-      <header className="cake-cookbook">
-        <figure>
-          <Portrait demo={demo} />
-          <figcaption>De la cocina de {demo.names}, con cariño.</figcaption>
-        </figure>
-        <div className="quince-hero-copy">
-          <p>Mis quince años</p>
-          <h2>{demo.title}</h2>
-          <blockquote>{demo.invitation}</blockquote>
-          <Jump to="receta">
-            Arma la torta <span aria-hidden="true">↓</span>
-          </Jump>
-          <Jump to={`datos-${demo.id}`}>Ver fecha y lugar</Jump>
-        </div>
+    <div className="xv-route lola-recipe">
+      <header className="lola-header">
+        <span>De la cocina de {demo.names}</span>
+        <Arrival demo={demo} />
       </header>
-      <div id="receta" tabIndex={-1} className="cake-recipe">
-        <h3>La mesa de repostería</h3>
-        <Feature demo={demo} onProgress={setLayer} />
-        <article className="cake-recipe-note">
-          <Scene
-            key={memory.suffix}
-            demo={demo}
-            suffix={memory.suffix}
-            alt={memory.alt}
-            caption={memory.caption}
-          />
-          <p>{memory.note}</p>
+      <div className="lola-counter">
+        <article className="lola-notebook">
+          <h2>{demo.title}</h2>
+          <Portrait demo={demo} />
+          <blockquote>{demo.invitation}</blockquote>
+          <p>
+            Quince velas y una receta que heredé de mi abuela. ¿Me ayudas a
+            prepararla?
+          </p>
         </article>
-        {done && (
-          <div className="cake-candle">
-            <Scene
-              demo={demo}
-              alt="Torta de fresa y vainilla decorada con velas"
-              caption="La torta de Lola antes de soplar las velas."
-            />
-            <Reply
-              title="¿Soplas las velas con Lola?"
-              yes="Sí, quiero una porción"
-              no="Mando un deseo"
-            />
+        <section className="lola-workbench">
+          <h3>Mi primera torta de quince</h3>
+          <div className="lola-dessert" data-wish={wish} aria-hidden="true">
+            <div className="lola-platter" />
+            {demo.moments.map(
+              ([label], index) =>
+                layers > index && (
+                  <i className={`lola-layer lola-layer-${index}`} key={label} />
+                ),
+            )}
+            {done && (
+              <div className="lola-candles">
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+              </div>
+            )}
           </div>
-        )}
+          <div className="lola-tools">
+            {done ? (
+              <button type="button" onClick={() => setWish((value) => !value)}>
+                {wish ? "Encender las velas" : "Soplar las velas"}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setLayers((value) => Math.min(3, value + 1))}
+              >
+                Añadir {demo.moments[layers][0].toLowerCase()}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setLayers(0);
+                setWish(false);
+              }}
+            >
+              Volver a empezar
+            </button>
+          </div>
+          <p role="status">
+            {done ? "¡La torta está lista!" : `${layers} de 3 capas`}
+          </p>
+          {layers > 0 && <p key={layers}>{demo.moments[layers - 1][1]}</p>}
+          {done ? (
+            <div className="lola-wishes">
+              {wish && (
+                <p>
+                  Ya pedí el mío. ¿Me escribes el tuyo en una tarjeta el día de
+                  la fiesta?
+                </p>
+              )}
+              <QuickReply
+                answer={answer}
+                onChange={setAnswer}
+                title="¿Soplas las velas con Lola?"
+                yes="Sí, quiero una porción"
+                no="No iré, mando un deseo"
+              />
+              <Jump to="rsvp-glaseado">Revisar mi respuesta ↘</Jump>
+            </div>
+          ) : (
+            <div key={memory.suffix} className="lola-note">
+              <Scene
+                demo={demo}
+                suffix={memory.suffix}
+                alt={memory.alt}
+                caption={memory.caption}
+              />
+              <p>{memory.note}</p>
+            </div>
+          )}
+        </section>
       </div>
-      <aside className="cake-note">
-        <h3>La tarjeta de la merienda</h3>
-        <Ticket demo={demo}>
+      <section
+        tabIndex={-1}
+        className="lola-card"
+        id="datos-glaseado"
+        aria-label="Datos del evento"
+      >
+        <div>
+          <h3>La merienda</h3>
+          <Arrival demo={demo} />
+          <Doors demo={demo} />
           <Calendar demo={demo} />
-        </Ticket>
-        <Agenda demo={demo} variant="expandable" />
-        <Attire demo={demo} />
-        <p>
-          En la mesa habrá tarjetas para escribir un deseo. Guardo todas para
-          leerlas después de soplar las velas.
-        </p>
-        <Jump to={`rsvp-${demo.id}`}>Confirmar mi lugar en la mesa ↘</Jump>
-      </aside>
+        </div>
+        <div>
+          <Sequence demo={demo} />
+          <Notes demo={demo} />
+          <Countdown demo={demo} />
+        </div>
+      </section>
+      <div className="lola-souvenir">
+        <DemoConfirmation
+          demo={demo}
+          attending={answer ?? true}
+          onAttendanceChange={setAnswer}
+        />
+        <Scene
+          demo={demo}
+          suffix="-story-2"
+          alt={cakeScenes[1].alt}
+          caption="Mi ingrediente favorito siempre es la compañía."
+        />
+      </div>
+      <DemoGallery demo={demo} />
     </div>
   );
 }

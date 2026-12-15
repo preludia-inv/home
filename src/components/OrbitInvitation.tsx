@@ -2,6 +2,13 @@ import { useState } from "react";
 import { asset } from "../config";
 import { Calendar, Countdown, DateText, Jump, Place } from "./demo-parts";
 import type { DemoProps } from "./demo-parts";
+import { DemoConfirmation } from "./DemoGuestDetails";
+import { DemoGallery } from "./DemoGallery";
+import {
+  demoLogistics,
+  formatDemoTime,
+  googleDemoCalendar,
+} from "../lib/demo-logistics";
 import "./orbit-invitation.css";
 
 const moments = [
@@ -28,24 +35,39 @@ const moments = [
   },
 ] as const;
 
-const scheduleTimes = [
-  ["19:00", "7:00 p. m."],
-  ["20:00", "8:00 p. m."],
-  ["21:00", "9:00 p. m."],
-] as const;
-
 export function Orbit({ demo }: DemoProps) {
   const [selected, setSelected] = useState(0);
+  const [found, setFound] = useState([0]);
+  const [wish, setWish] = useState(false);
+  const { sites, access, agenda, gifts } = demoLogistics(demo);
+  function selectStar(index: number) {
+    setSelected(index);
+    setFound((discovered) =>
+      discovered.includes(index) ? discovered : [...discovered, index],
+    );
+  }
   const moment = moments[selected];
   const atLastStar = selected === moments.length - 1;
 
   return (
-    <div className="orbit-invitation">
+    <div className={`orbit-invitation xv-route orbit-chapter-${selected}`}>
       <header className="orbit-opening">
+        <div className="orbit-stardust" aria-hidden="true">
+          {Array.from({ length: 17 }, (_, i) => (
+            <i
+              key={i}
+              style={{
+                left: `${(33 * i) % 95}%`,
+                top: `${(i * 71) % 93}%`,
+                animationDelay: `${i * -0.25}s`,
+              }}
+            />
+          ))}
+        </div>
         <figure className="orbit-opening-portrait">
           <img
             src={asset("images/portraits/orbita.webp")}
-            alt="Valentina sonríe en su vestido lavanda de quince años"
+            alt="Valentina, de vestido lila, con su familia bajo un cielo de planetas"
             width="1000"
             height="1000"
             fetchPriority="high"
@@ -98,6 +120,11 @@ export function Orbit({ demo }: DemoProps) {
           <div className="orbit-chart-title">
             <h3 id="orbit-sky-title">El cielo de esa noche</h3>
             <p>Elige una estrella para leer mi historia.</p>
+            <output>
+              {found.length === 3
+                ? "Constelación completa"
+                : `${found.length} de 3 estrellas`}
+            </output>
           </div>
           <div
             className="orbit-chart-map"
@@ -110,7 +137,17 @@ export function Orbit({ demo }: DemoProps) {
               focusable="false"
               preserveAspectRatio="none"
             >
-              <path d="M67 149 180 68 282 179" />
+              <path
+                key={selected}
+                className="orbit-path"
+                d={
+                  [
+                    "M67 149 180 68 282 179",
+                    "M180 68 282 179 67 149",
+                    "M282 179 67 149 180 68",
+                  ][selected]
+                }
+              />
               <ellipse
                 cx="180"
                 cy="132"
@@ -131,7 +168,7 @@ export function Orbit({ demo }: DemoProps) {
                 type="button"
                 aria-pressed={selected === index}
                 aria-controls="orbit-moment"
-                onClick={() => setSelected(index)}
+                onClick={() => selectStar(index)}
                 className={`orbit-star orbit-star-${index}`}
               >
                 <span aria-hidden="true">✦</span>
@@ -150,8 +187,8 @@ export function Orbit({ demo }: DemoProps) {
             <img
               src={asset(`images/portraits/${moment.image}`)}
               alt={moment.alt}
-              width="1000"
-              height="1000"
+              width="1254"
+              height="1254"
               loading="lazy"
               decoding="async"
             />
@@ -166,9 +203,7 @@ export function Orbit({ demo }: DemoProps) {
               <button
                 className="orbit-next"
                 type="button"
-                onClick={() =>
-                  setSelected((index) => (index + 1) % moments.length)
-                }
+                onClick={() => selectStar((selected + 1) % moments.length)}
               >
                 {atLastStar ? "Volver a Vega" : "Siguiente estrella"}{" "}
                 <span aria-hidden="true">→</span>
@@ -184,6 +219,7 @@ export function Orbit({ demo }: DemoProps) {
         </article>
       </section>
 
+      <DemoGallery demo={demo} />
       <section
         className="orbit-reception"
         id="orbit-fecha"
@@ -197,28 +233,39 @@ export function Orbit({ demo }: DemoProps) {
           <h3 id="orbit-date-title">Fecha y lugar</h3>
           <DateText demo={demo} />
           <Place demo={demo} />
+          <p>
+            {sites[0].area} · {access}
+          </p>
+          <a
+            href={googleDemoCalendar(demo, sites[0])}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Google Calendar ↗
+          </a>
           <Calendar demo={demo} />
           <Countdown demo={demo} />
         </div>
         <div className="orbit-reception-agenda">
           <h3>Itinerario</h3>
           <ol>
-            {demo.schedule.map((item, index) => (
-              <li key={item}>
-                <time dateTime={scheduleTimes[index][0]}>
-                  {scheduleTimes[index][1]}
+            {agenda.map(({ date, label }) => (
+              <li key={label}>
+                <time dateTime={date.toISOString()}>
+                  {formatDemoTime(date)}
                 </time>
-                <span>{item}</span>
+                <span>{label}</span>
               </li>
             ))}
           </ol>
           <p>
             <strong>Vestuario.</strong> {demo.dress}
           </p>
-          <p>
-            <strong>Regalos.</strong> Ven con ganas de bailar. Si quieres
-            dejarme un recuerdo, trae una nota para mi caja de recuerdos.
-          </p>
+          {gifts && (
+            <p>
+              <strong>Regalos.</strong> {gifts}
+            </p>
+          )}
           <div className="orbit-confirm">
             <Jump to="rsvp-orbita">
               Confirmar asistencia <span aria-hidden="true">↘</span>
@@ -230,7 +277,15 @@ export function Orbit({ demo }: DemoProps) {
         className="orbit-goodnight"
         aria-labelledby="orbit-goodnight-title"
       >
-        <span aria-hidden="true">✦</span>
+        <button
+          type="button"
+          className="orbit-wish"
+          aria-pressed={wish}
+          onClick={() => setWish((previous) => !previous)}
+        >
+          <span aria-hidden="true">✦</span>
+          {wish ? "Tu estrella está encendida" : "Encender mi estrella"}
+        </button>
         <h3 id="orbit-goodnight-title">La última estrella es tuya.</h3>
         <p>
           Cuando se apaguen las luces, mira hacia arriba una vez más conmigo.
@@ -239,6 +294,7 @@ export function Orbit({ demo }: DemoProps) {
         <p>
           <i>Valentina</i>
         </p>
+        <DemoConfirmation demo={demo} />
       </section>
     </div>
   );

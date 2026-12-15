@@ -1,50 +1,79 @@
 import { useState } from "react";
-import {
-  demoLogistics,
-  formatDemoDateTime,
-  formatDemoTime,
-  googleDemoCalendar,
-} from "../lib/demo-logistics";
-import { Calendar, Countdown, Jump } from "./demo-parts";
+import { Jump } from "./demo-parts";
 import type { DemoProps } from "./demo-parts";
 import { Icon } from "./Icon";
 import "./demo-guest-details.css";
 
-const countdownInRoute = new Set([
-  "jardin",
-  "marea",
-  "origami",
-  "orbita",
-  "mariposa",
-  "aurora",
-]);
+const invitations: Record<string, string> = {
+  jardin: "¿Te guardamos un sitio bajo los árboles?",
+  cine: "Tu entrada para el estreno",
+  marea: "¿Vendrás a ver el atardecer?",
+  correo: "¿Qué nos escribes?",
+  cordillera: "Firma la bitácora",
+  vinilo: "¿Bailas con nosotros?",
+  archivo: "Una nota para la redacción",
+  atelier: "Tu nombre en el menú",
+  origami: "Una grulla con tu nombre",
+  vitral: "¿Nos vemos a la luz del vitral?",
+  orbita: "Enciende tu estrella",
+  arcade: "Registra tu partida",
+  runway: "Tu nombre en primera fila",
+  mariposa: "¿Me acompañas a volar?",
+  mixtape: "¿Te sumas a la pista?",
+  manga: "Aparece en mi historia",
+  aurora: "¿Compartimos un destello?",
+  cereza: "¿Para cuántos el batido?",
+  selva: "Registro de exploradores",
+  glaseado: "¿Te guardo una porción?",
+};
 
 const timeZone = "America/Bogota";
+// Some stories end with a small interactive object instead of an open form.
+// The toolbar and the story's own RSVP links always bypass this extra step.
+const keepsakes: Record<string, [string, string]> = {
+  cine: ["Admite a una persona", "Abrir mi entrada"],
+  correo: ["De ti para Paula y Nico", "Escribir mi respuesta"],
+  cordillera: ["Última parada", "Firmar el libro de ruta"],
+  atelier: ["Reserva de mesa", "Confirmar mi lugar"],
+  origami: ["Un último pliegue", "Abrir mi grulla"],
+  mariposa: ["Para Emilia", "Preparar mi respuesta"],
+  manga: ["Continuará…", "Dibujar mi final"],
+  mixtape: ["REC  ·  00:00", "Grabar mi respuesta"],
+  aurora: ["Destello final", "Confirmar bajo las luces"],
+  selva: ["Campamento", "Anotar mi llegada"],
+  glaseado: ["Una porción para llevar", "Confirmar mi asistencia"],
+};
 const dateFormat = new Intl.DateTimeFormat("es-CO", {
   dateStyle: "long",
   timeZone,
 });
 
-export function DemoConfirmation({ demo }: DemoProps) {
+export function DemoConfirmation({
+  demo,
+  attending: controlledAttendance,
+  onAttendanceChange,
+}: DemoProps & {
+  attending?: boolean;
+  onAttendanceChange?: (value: boolean) => void;
+}) {
   const deadline = new Date(Date.parse(demo.date) - 14 * 86_400_000);
   const [name, setName] = useState("Camila Gómez");
-  const [attending, setAttending] = useState(true);
+  const [localAttendance, setLocalAttendance] = useState(true);
+  const attending = controlledAttendance ?? localAttendance;
+  function setAttending(value: boolean) {
+    setLocalAttendance(value);
+    onAttendanceChange?.(value);
+  }
   const [companions, setCompanions] = useState(0);
   const total = companions + 1;
   const message = attending
     ? `Confirmo mi asistencia. Seremos ${total} ${total === 1 ? "persona en total" : "personas en total"}.`
     : "Gracias por la invitación. No podré asistir.";
-  const titleId = `rsvp-title-${demo.id}`;
   const messageId = `rsvp-message-${demo.id}`;
-
-  return (
-    <section
-      className="guest-confirmation"
-      aria-labelledby={titleId}
-      id={`rsvp-${demo.id}`}
-      tabIndex={-1}
-    >
-      <h3 id={titleId}>Prueba la confirmación</h3>
+  const keepsake = keepsakes[demo.id];
+  const fields = (
+    <>
+      <h3>{invitations[demo.id]}</h3>
       <p className="guest-deadline">
         <strong>Fecha límite de confirmación</strong>
         <time dateTime={deadline.toISOString()}>
@@ -101,7 +130,12 @@ export function DemoConfirmation({ demo }: DemoProps) {
           </label>
         )}
       </div>
-      <div className="guest-message" role="group" aria-labelledby={messageId}>
+      <div
+        key={attending ? total : 0}
+        className="guest-message"
+        role="group"
+        aria-labelledby={messageId}
+      >
         <span id={messageId}>
           <Icon name="whatsapp" /> Mensaje de ejemplo
         </span>
@@ -111,138 +145,41 @@ export function DemoConfirmation({ demo }: DemoProps) {
         </p>
       </div>
       <p className="guest-form-note">
-        La vista previa se queda en esta página.
+        Esta es una prueba. Tu respuesta se queda aquí.
       </p>
       <div className="guest-premium-link">
         <Jump to={`premium-${demo.id}`}>
           Probar el pase familiar de Premium
         </Jump>
       </div>
-    </section>
+    </>
   );
-}
-
-export function DemoGuestDetails({
-  demo,
-  confirmationOnly = false,
-}: DemoProps & { confirmationOnly?: boolean }) {
-  if (confirmationOnly) {
-    return (
-      <section className="guest-details guest-details-compact">
-        <DemoConfirmation demo={demo} />
-      </section>
-    );
-  }
-  const { sites, agenda, access, travel, gifts } = demoLogistics(demo);
-  const celebrationStart = sites[0].arrival;
-  const multiVenue = sites.length > 1;
-  const titleId = `datos-title-${demo.id}`;
-
   return (
     <section
-      className="guest-details"
-      aria-labelledby={titleId}
-      id={`datos-${demo.id}`}
+      className={
+        keepsake ? "guest-confirmation with-keepsake" : "guest-confirmation"
+      }
+      aria-label="Prueba la confirmación"
+      id={`rsvp-${demo.id}`}
       tabIndex={-1}
+      onFocus={(event) => {
+        if (event.target !== event.currentTarget) return;
+        const reply = event.currentTarget.querySelector("details");
+        if (reply) reply.open = true;
+      }}
     >
-      <div className="guest-details-inner">
-        <header className="guest-details-heading">
-          <h2 id={titleId}>Datos del evento</h2>
-          <span>{demo.names}</span>
-        </header>
-        <div className="guest-details-grid">
-          <div className="guest-logistics">
-            <div className="guest-datetime">
-              <time dateTime={celebrationStart.toISOString()}>
-                {formatDemoDateTime(celebrationStart)}
-              </time>
-              <Calendar demo={demo} label="Añadir al calendario" />
-            </div>
-            {!countdownInRoute.has(demo.id) && <Countdown demo={demo} />}
-            <div className="guest-venues">
-              {sites.map((site) => (
-                <article className="guest-venue" key={site.name}>
-                  <div className="guest-venue-meta">
-                    <span>{site.title}</span>
-                    <time dateTime={site.arrival.toISOString()}>
-                      {formatDemoTime(site.arrival)}
-                    </time>
-                  </div>
-                  <h3>{site.name}</h3>
-                  <p>
-                    {site.area && (
-                      <>
-                        {site.area}
-                        <br />
-                      </>
-                    )}
-                    {demo.city}, Colombia
-                  </p>
-                  <a
-                    href={site.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={
-                      multiVenue
-                        ? `Abrir en Google Maps: ${site.title}`
-                        : undefined
-                    }
-                  >
-                    Abrir en Google Maps <span aria-hidden="true">↗</span>
-                  </a>
-                  <a
-                    href={googleDemoCalendar(demo, site)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Google Calendar: ${site.title}`}
-                  >
-                    Google Calendar <span aria-hidden="true">↗</span>
-                  </a>
-                </article>
-              ))}
-            </div>
-            <div className="guest-schedule">
-              <h3>Programa</h3>
-              <ol>
-                {agenda.map(({ label, date, site }) => (
-                  <li key={label}>
-                    <time dateTime={date.toISOString()}>
-                      {formatDemoTime(date)}
-                    </time>
-                    <span>
-                      {label}
-                      {multiVenue && <small>{site.name}</small>}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <dl className="guest-field-notes">
-              <div>
-                <dt>Vestuario sugerido</dt>
-                <dd>{demo.dress}</dd>
-              </div>
-              <div>
-                <dt>Al llegar</dt>
-                <dd>{access}</dd>
-              </div>
-              {travel && (
-                <div>
-                  <dt>Entre los lugares</dt>
-                  <dd>{travel}</dd>
-                </div>
-              )}
-              {gifts && (
-                <div>
-                  <dt>Si quieres dejar un detalle</dt>
-                  <dd>{gifts}</dd>
-                </div>
-              )}
-            </dl>
-          </div>
-          <DemoConfirmation demo={demo} />
-        </div>
-      </div>
+      {keepsake ? (
+        <details>
+          <summary>
+            <span>{keepsake[0]}</span>
+            <strong>{keepsake[1]}</strong>
+            <span aria-hidden="true">＋</span>
+          </summary>
+          <div className="reply-paper">{fields}</div>
+        </details>
+      ) : (
+        fields
+      )}
     </section>
   );
 }

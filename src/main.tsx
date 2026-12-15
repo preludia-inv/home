@@ -8,6 +8,8 @@ import "./demo-presentation.css";
 import "./demo-themes.css";
 import App, { StandaloneInvitation } from "./App";
 import { demoIdFromPath } from "./lib/demo-pages";
+import "./invitation-viewer.css";
+import "./components/print-albums.css";
 
 const root = document.getElementById("root")!;
 const demoId = demoIdFromPath(window.location.pathname);

@@ -1,0 +1,633 @@
+/* Full frames are never masks or backgrounds. Each print is a link to the whole series. */
+.experience .demo-route .demo-album {
+  --space: clamp(1rem, 4.8vw, 4.3rem);
+  --mount: var(--scene-base);
+  --letter: var(--scene-ink);
+  color: var(--letter);
+  background: var(--mount);
+  text-align: center;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding: var(--space) max(var(--space), calc(50% - 540px));
+  gap: clamp(1rem, 2.8vw, 2rem);
+  container-type: inline-size;
+}
+.experience
+  :is(
+    .demo-route-archivo,
+    .demo-route-correo,
+    .demo-route-glaseado,
+    .demo-route-jardin,
+    .demo-route-mariposa,
+    .demo-route-cordillera,
+    .demo-route-manga
+  )
+  .demo-album {
+  --mount: var(--scene-paper);
+  --letter: var(--scene-paper-ink);
+}
+.demo-album .print-heading {
+  display: grid;
+  gap: 0.6rem;
+  align-content: center;
+  text-align: inherit;
+  justify-items: inherit;
+  color: inherit;
+  padding: 0;
+  background: none;
+  min-width: 0;
+}
+.demo-route .demo-album .print-heading h3 {
+  color: inherit;
+  text-wrap: balance;
+  margin: 0;
+  font: italic 500 clamp(1.85rem, 5cqi, 3.7rem)/1.03 var(--serif);
+  letter-spacing: -0.037em;
+  overflow-wrap: break-word;
+}
+.demo-album .print-heading small {
+  font: 700 0.68rem/1.4 var(--sans, system-ui);
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  color: inherit;
+}
+.demo-album :is(.album-print, figure) {
+  margin: 0;
+  min-width: 0;
+  position: relative;
+}
+.demo-route .demo-album button.album-print {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: 0;
+  width: 100%;
+  line-height: 1.2;
+  border: 0;
+  border-radius: 0;
+  cursor: zoom-in;
+  background: transparent;
+  color: inherit;
+  transition:
+    translate 0.3s,
+    rotate 0.3s,
+    filter 0.3s;
+}
+.demo-route .demo-album button.album-print:is(:hover, :focus-visible) {
+  translate: 0 -5px;
+  rotate: 0deg;
+  filter: brightness(1.08);
+  z-index: 2;
+}
+.demo-album .album-print img,
+.demo-album .photo-viewer img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+  margin: auto;
+}
+.demo-album .album-print span,
+.botanical-index figcaption {
+  padding: 0.7rem 0.35rem;
+  font-size: clamp(0.79rem, 1.7cqi, 0.95rem);
+  color: inherit;
+}
+.demo-album > div,
+.demo-album > div > div {
+  display: grid;
+  align-items: center;
+  gap: clamp(8px, 2.4cqi, 27px);
+  min-width: 0;
+}
+.experience .demo-album .photo-viewer {
+  padding: 12px;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  background: #110f0e;
+  color: #fff;
+  border: 0;
+  overscroll-behavior: contain;
+}
+.experience .demo-album .photo-viewer[open] {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.demo-album .photo-viewer button {
+  color: white;
+  background: none;
+  border: 1px solid #ffffff66;
+  min-width: 46px;
+  border-radius: 99px;
+  padding: 6px 15px;
+  font: 600 0.88rem/1.15 system-ui;
+}
+.photo-viewer > button {
+  justify-self: end;
+}
+.demo-album .photo-viewer > div {
+  display: flex;
+  gap: 1.4rem;
+  align-items: center;
+  font: 500 0.95rem system-ui;
+}
+.demo-album .photo-viewer figure {
+  width: 100%;
+}
+.demo-album .photo-viewer img {
+  max-height: max(110px, calc(100dvh - 200px));
+  animation: print-arrive 0.32s ease-out;
+}
+.demo-album .photo-viewer figcaption {
+  display: block;
+  text-align: center;
+  color: white;
+  background: none;
+  margin: 0;
+  padding: 0.7rem 0 0;
+  font: italic 500 1.32rem/1 var(--serif);
+}
+@keyframes print-arrive {
+  from {
+    opacity: 0.4;
+    translate: 0 8px;
+  }
+}
+
+/* Jardín: index of pressed leaves. Cine: perforated film.
+   Marea: two handwritten postcards. Correo: loose envelope inserts. */
+.botanical-index {
+  text-align: left;
+}
+.botanical-index figure {
+  background: #fffcf3;
+  padding: clamp(6px, 1.2cqi, 14px);
+  text-align: center;
+  animation: pressed-leaf 0.55s ease-out;
+  box-shadow: 0 12px 30px #24362019;
+}
+.botanical-index figure img {
+  max-height: min(49vh, 430px);
+}
+@keyframes pressed-leaf {
+  from {
+    opacity: 0.45;
+    transform: perspective(800px) rotateY(-22deg);
+  }
+}
+.demo-album .botanical-index > div {
+  gap: 0;
+}
+.demo-album .botanical-index > div button[aria-pressed] {
+  text-align: left;
+  border: 0;
+  border-top: 1px solid #23432944;
+  background: none;
+  color: inherit;
+  border-radius: 0;
+}
+.demo-album .botanical-index > div button[aria-pressed="true"] {
+  background: #243e2d;
+  color: #fffdf5;
+  border-radius: 0 30px 30px 0;
+}
+@container (min-width:590px) {
+  .botanical-index {
+    grid-template-columns: 3fr 5fr;
+  }
+  .botanical-index figure {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+.demo-album .film-negatives {
+  grid-template-columns: 1fr 1.5fr 1fr 1.55fr;
+  padding: 1.5rem 0.45rem;
+  gap: 6px;
+  background:
+    repeating-linear-gradient(90deg, #c8bfb6 0 8px, transparent 8px 17px) 0
+      5px / 100% 8px no-repeat,
+    repeating-linear-gradient(90deg, #c8bfb6 0 8px, transparent 8px 17px) 0
+      calc(100% - 5px) / 100% 8px no-repeat,
+    #100f10;
+}
+.holiday-pair,
+.specimen-prints,
+.sleeve-art,
+.window-prints {
+  grid-template-columns: 1fr minmax(0, 0.86fr) 1fr;
+}
+.demo-album
+  :is(.holiday-pair, .postal-prints, .recipe-prints, .booth-prints)
+  .album-print {
+  padding: clamp(5px, 1cqi, 12px);
+  background: #fffbf0;
+  color: #392a1c;
+  box-shadow: 0 9px 20px #140a071f;
+  rotate: -4deg;
+}
+.holiday-pair button:last-child,
+.postal-prints button:last-child,
+.recipe-prints button:nth-child(even) {
+  rotate: 4deg;
+}
+.postal-prints {
+  grid-template-columns: 1fr 1.55fr 1fr;
+  max-width: 850px;
+  justify-self: center;
+}
+.postal-prints button:nth-child(2) {
+  rotate: 1deg;
+  z-index: 1;
+}
+/* Field notes, sleeve, newspaper and tasting table. */
+.hiking-log {
+  grid-template-columns: 1fr 1fr;
+  text-align: left;
+}
+.hiking-log .print-heading {
+  grid-column: 1/-1;
+  border-bottom: 1px solid;
+  padding-bottom: 1rem;
+}
+.demo-album .hiking-log .album-print {
+  border-bottom: 1px dotted;
+  align-self: stretch;
+  align-content: space-between;
+  justify-items: start;
+}
+.demo-album .hiking-log img {
+  max-height: 220px;
+}
+.sleeve-art > div {
+  align-self: stretch;
+  align-content: space-between;
+}
+.sleeve-art .album-print {
+  outline: 1px solid #ffd59c61;
+  outline-offset: 5px;
+}
+.press-photos {
+  grid-template-columns: 1.6fr 1fr 1fr;
+  border-block: 4px double;
+  padding-block: 1rem;
+  text-align: left;
+}
+.demo-album .press-photos .album-print {
+  align-self: stretch;
+  align-content: space-between;
+  justify-items: start;
+}
+.press-photos img {
+  filter: grayscale(1);
+  transition: filter 0.5s;
+}
+.press-photos button:hover img {
+  filter: none;
+}
+.tableside-prints {
+  grid-template-columns: 1.6fr 1fr;
+  text-align: left;
+}
+.tableside-prints > div {
+  grid-column: 1/-1;
+  grid-template-columns: 1fr 1fr;
+  max-width: 530px;
+  justify-self: end;
+}
+.tableside-prints > button img {
+  box-shadow: 0 0 60px #e285391f;
+}
+.folding-prints {
+  grid-template-columns: 1fr 1fr;
+  max-width: 610px;
+  margin-inline: auto;
+  perspective: 800px;
+}
+.folding-prints[data-unfolded="true"] {
+  grid-template-columns: 1fr 2.8fr 1fr;
+  max-width: 100%;
+}
+.folding-prints > div {
+  grid-template-columns: 1fr 1fr;
+  transform-origin: left;
+  animation: open-print 0.55s ease-out;
+}
+@keyframes open-print {
+  from {
+    transform: rotateY(-85deg);
+  }
+}
+.demo-album button.fold-photos {
+  justify-self: center;
+  background: var(--scene-paper);
+  color: var(--scene-paper-ink);
+  border: 0;
+  padding-inline: 1.4rem;
+}
+.folding-prints button {
+  transform: rotateY(-14deg);
+  transition: transform 0.4s;
+}
+.folding-prints button:nth-child(even) {
+  transform: rotateY(14deg);
+}
+.folding-prints button:hover {
+  transform: none;
+}
+.window-prints > div {
+  padding: 0.65rem;
+  border: 1px solid var(--scene-accent);
+  box-shadow: 0 0 22px #e09c8533;
+}
+.window-prints > div img {
+  max-height: 270px;
+}
+/* Eight lights, high score, contact proof, butterfly diary, jewel case. */
+.sky-atlas {
+  grid-template-columns: repeat(4, 1fr);
+  background: radial-gradient(ellipse, #64479666, transparent 68%);
+}
+.sky-atlas button:nth-child(3n) {
+  rotate: 4deg;
+}
+.sky-atlas button:nth-child(3n + 1) {
+  rotate: -4deg;
+}
+.sky-atlas button img {
+  box-shadow: 0 0 14px #dfbaff40;
+}
+.demo-album .scoreboard-prints > div,
+.demo-album .booth-prints > .photo-strip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.demo-album .scoreboard-prints button {
+  border: 2px solid #ccfa7c;
+  box-shadow: 4px 4px #a46bff;
+  align-self: stretch;
+  padding: 5px;
+}
+.scoreboard-prints button span {
+  font: 650 0.77rem/1.3 monospace;
+}
+.demo-route
+  .demo-album
+  :is(.scoreboard-prints, .comic-prints)
+  .print-heading
+  h3 {
+  font: 900 clamp(1.45rem, 4.6cqi, 3rem)/1 system-ui;
+  text-transform: uppercase;
+}
+.contact-proof {
+  grid-template-columns: 1.55fr 1fr;
+  text-align: left;
+}
+.contact-proof > button {
+  grid-area: 1/1 / span 2;
+}
+.contact-proof > div {
+  max-width: 280px;
+}
+.contact-proof > div img {
+  max-height: 210px;
+}
+.specimen-prints {
+  background: radial-gradient(closest-side, #fffbf6, transparent);
+  padding-block: 1.25rem;
+}
+.specimen-prints button {
+  rotate: 7deg;
+}
+.specimen-prints button:last-child {
+  rotate: -7deg;
+}
+.cassette-prints {
+  grid-template-columns: 1fr minmax(90px, 0.6fr) 1fr;
+  max-width: 690px;
+  margin: auto;
+  animation: tape-side 0.45s ease-out;
+  background: repeating-linear-gradient(
+    165deg,
+    #f3b463 0 22px,
+    #e47b93 22px 44px,
+    #694796 44px 66px
+  );
+  border: 7px double #211133;
+  padding: 4%;
+}
+.cassette-prints img {
+  animation: tape-side 0.45s ease-out;
+  outline: 4px solid #211133;
+}
+.demo-album .cassette-prints button:not(.album-print) {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: #fff2df;
+  background: #22142e;
+  border: 0;
+  padding: 10px;
+  font-size: 0.82rem;
+  border-radius: 6px;
+}
+.cassette-prints button span {
+  font-size: 2rem;
+  font-weight: 800;
+}
+@keyframes tape-side {
+  from {
+    opacity: 0.4;
+    transform: perspective(600px) rotateX(-42deg);
+  }
+}
+.comic-prints {
+  grid-template-columns: 1fr 1fr;
+  text-align: left;
+  rotate: -1deg;
+}
+.demo-album .comic-prints .album-print {
+  border: 4px solid #211716;
+  box-shadow: 4px 5px #211716;
+  background: white;
+  align-self: stretch;
+}
+.comic-prints .album-print span {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.demo-album .comic-prints img {
+  max-height: 285px;
+}
+.comic-prints .print-heading {
+  justify-self: center;
+}
+.exposure-prints > div {
+  grid-template-columns: 1fr 1.5fr 1fr;
+}
+.exposure-prints {
+  background: radial-gradient(ellipse, #a2ffdf40, transparent 72%);
+}
+.booth-prints {
+  grid-template-columns: 0.8fr 1.75fr;
+}
+.demo-album .booth-prints > .photo-strip {
+  animation: develop-print 0.95s ease-out;
+  gap: 6px;
+  background: #fff5ee;
+  padding: 10px;
+  rotate: -3deg;
+  box-shadow: 0 13px 20px #27071d36;
+}
+.demo-album .booth-prints .album-print {
+  padding: 0;
+  rotate: 0deg;
+}
+.demo-route .demo-album button.develop-film {
+  justify-self: center;
+  border-radius: 30px;
+  background: #ffe6ee;
+  color: #5a233c;
+  box-shadow: 0 3px #b85178;
+  font-weight: 700;
+  padding-inline: 1.3rem;
+}
+@keyframes develop-print {
+  from {
+    translate: 0 -1rem;
+    filter: grayscale(1) brightness(0.15);
+  }
+}
+.forest-prints {
+  grid-template-columns: 1fr 1.5fr 1fr;
+}
+.forest-prints .print-heading {
+  grid-column: 2;
+}
+.forest-prints button:first-child {
+  grid-row: span 2;
+}
+.forest-prints button:nth-last-child(2) {
+  grid-row: 2;
+  grid-column: 2;
+}
+.forest-prints button:last-child {
+  grid-column: 3;
+  grid-row: 1/3;
+}
+.recipe-prints {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@container (min-width:690px) {
+  .hiking-log {
+    grid-template-columns: 1.45fr 1fr 1.45fr 1fr;
+  }
+  .hiking-log button:nth-child(odd) {
+    margin-top: 2rem;
+  }
+}
+@container (max-width:560px) {
+  .demo-album
+    :is(
+      .film-negatives,
+      .holiday-pair,
+      .window-prints,
+      .specimen-prints,
+      .recipe-prints,
+      .sleeve-art,
+      .press-photos,
+      .sky-atlas,
+      .forest-prints
+    ) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .demo-album
+    :is(
+      .holiday-pair,
+      .specimen-prints,
+      .window-prints,
+      .sleeve-art,
+      .forest-prints
+    )
+    .print-heading,
+  .press-photos button:first-child {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .demo-album .sleeve-art > div {
+    grid-area: 1/1/2/3;
+  }
+  .sleeve-art > div button {
+    display: none !important;
+  }
+  .demo-album .forest-prints button.album-print {
+    grid-area: auto;
+  }
+  .demo-album .forest-prints button:nth-last-child(2) {
+    grid-area: 3/1/4/3;
+    max-width: 180px;
+    justify-self: center;
+  }
+  .booth-prints {
+    grid-template-columns: 1fr;
+  }
+  .demo-album .folding-prints[data-unfolded="true"] {
+    grid-template-columns: 1fr 1fr;
+  }
+  .folding-prints > div {
+    grid-area: 2/1/3/3;
+  }
+  .cassette-prints {
+    grid-template-columns: 1fr 1fr;
+  }
+  .demo-album .cassette-prints button:not(.album-print) {
+    grid-area: 2/1/3/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+  }
+  .cassette-prints button span {
+    font-size: 1.2rem;
+  }
+  .demo-album .booth-prints > div {
+    margin-block: 10px;
+  }
+  .demo-album .scoreboard-prints .album-print span {
+    font-size: 0.76rem;
+    padding-inline: 0;
+  }
+  .contact-proof .print-heading {
+    grid-column: 1/-1;
+  }
+  .contact-proof > button {
+    grid-row: 2;
+  }
+  .tableside-prints {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tableside-prints .print-heading {
+    grid-area: 1/1/2/3;
+  }
+  .tableside-prints > button {
+    grid-column: 1/-1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-route .demo-album *,
+  .experience .experience-tools > a {
+    animation: none !important;
+    transition: none !important;
+  }
+}

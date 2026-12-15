@@ -1,10 +1,8 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { demos } from "../demos";
 import type { ComponentType } from "react";
 import type { DemoProps } from "./demo-parts";
 import { Icon } from "./Icon";
-import { DemoGallery } from "./DemoGallery";
-import { DemoGuestDetails } from "./DemoGuestDetails";
 import { PremiumDemo } from "./PremiumDemo";
 import { Jump } from "./demo-parts";
 import { asset } from "../config";
@@ -96,6 +94,17 @@ export function InvitationDemo({
   const audio = useRef<HTMLAudioElement>(null);
   const soundtrack = soundtracks[demo.id];
   const Route = routes[demo.id];
+  const preview = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (!standalone) return;
+    const revealPreview = () => {
+      if (location.hash === `#premium-${demo.id}`) preview.current?.showModal();
+    };
+    revealPreview();
+    window.addEventListener("hashchange", revealPreview);
+    return () => window.removeEventListener("hashchange", revealPreview);
+  }, [standalone, demo.id]);
 
   async function share() {
     const url = new URL(demoPagePath(demo.id), window.location.origin).href;
@@ -148,11 +157,18 @@ export function InvitationDemo({
             <button
               type="button"
               className="experience-audio"
+              aria-pressed={playing}
               aria-label={playing ? "Pausar música" : "Reproducir música"}
               title={`${playing ? "Pausar" : "Reproducir"} «${soundtrack}»`}
               onClick={() => void toggleMusic()}
             >
-              <span aria-hidden="true">{playing ? "Ⅱ" : "♪"}</span>
+              <span aria-hidden="true" className="sound-bars">
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
             </button>
           )}
           <button
@@ -194,11 +210,26 @@ export function InvitationDemo({
       <div className={`demo-route demo-route-${demo.id}`}>
         <Route demo={demo} />
       </div>
-      {demo.type === "15 años" && (
-        <DemoGuestDetails demo={demo} confirmationOnly={demo.id === "orbita"} />
-      )}
-      <DemoGallery demo={demo} />
-      <PremiumDemo demo={demo} />
+      <dialog
+        ref={preview}
+        className="pass-preview"
+        aria-label="Simulador de Premium"
+        onCancel={(event) => event.stopPropagation()}
+        onClose={() => {
+          if (standalone && location.hash === `#premium-${demo.id}`) {
+            history.replaceState(null, "", location.pathname + location.search);
+          }
+        }}
+      >
+        <button
+          type="button"
+          className="preview-close"
+          onClick={() => preview.current?.close()}
+        >
+          Volver a la invitación <Icon name="close" />
+        </button>
+        <PremiumDemo demo={demo} />
+      </dialog>
       <footer className="experience-end">
         {standalone && (
           <p className="standalone-disclosure">

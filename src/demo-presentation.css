@@ -115,57 +115,6 @@
   top: 61px;
   z-index: 12;
 }
-.demo-album {
-  background: #171611;
-  color: #f9f3e7;
-  padding: clamp(38px, 7vw, 102px) max(18px, calc((100% - 1080px) / 2));
-  scroll-margin-top: 56px;
-}
-.album-heading h3 {
-  font-size: clamp(2.9rem, 7vw, 5.8rem);
-  margin: 0;
-  line-height: 0.95;
-}
-.album-heading p {
-  color: #d6c5b0;
-  margin: 14px 0 24px;
-}
-.album-photo {
-  margin: 0;
-  position: relative;
-  background: #28231c;
-}
-.album-photo img {
-  display: block;
-  width: 100%;
-  height: clamp(270px, 60svh, 660px);
-  object-fit: cover;
-  object-position: center 42%;
-  animation: album-fade 0.4s ease-out;
-}
-.album-photo figcaption {
-  padding: 12px 0 4px;
-  font: 600 clamp(1.4rem, 4vw, 2.4rem)/1 var(--serif);
-  background: #171611;
-}
-.album-choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 14px;
-}
-.album-choices button {
-  min-height: 44px;
-  padding: 8px 19px;
-  border: 1px solid #ad977c;
-  background: transparent;
-  color: #fbf1dd;
-  border-radius: 24px;
-}
-.album-choices [aria-pressed="true"] {
-  background: #fbf1dd;
-  color: #211b15;
-}
 .experience > .experience-end {
   background: #27241c;
   color: #f9f3e7;
@@ -180,12 +129,6 @@
   font-size: 0.76rem;
   margin: 0 auto 14px;
 }
-@keyframes album-fade {
-  from {
-    opacity: 0.66;
-  }
-}
-
 /* Compact catalog covers use compressed portraits; full experiences use larger files. */
 .hero-art .demo-art > img,
 .new-portfolio-tile .demo-art > img {
@@ -292,10 +235,5 @@
 @media (min-width: 1200px) {
   .demo-route-runway .runway-model .quince-portrait {
     object-position: 50% 12%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .album-photo img {
-    animation: none;
   }
 }
