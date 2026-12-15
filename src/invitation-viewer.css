@@ -294,11 +294,7 @@
   border-radius: 48px 0 48px 0;
   --corner: 20px 20px 20px 0;
 }
-.demo-route-cine .guest-confirmation {
-  border-block: 5px double;
-  --corner: 0px;
-  box-shadow: 0 16px 65px #10060870;
-}
+
 .demo-route-marea .guest-confirmation {
   border-radius: 36px;
   --corner: 1.5rem;
@@ -441,16 +437,7 @@
 .with-keepsake .reply-paper h3 {
   font-size: 1.7rem;
 }
-.demo-route-cine .with-keepsake summary {
-  background: repeating-linear-gradient(
-      90deg,
-      currentColor 0 2px,
-      transparent 2px 6px,
-      currentColor 6px 7px,
-      transparent 7px 9px
-    )
-    center bottom / 88% 12px no-repeat;
-}
+
 .demo-route-cordillera .with-keepsake summary span:first-child::before {
   content: "△　";
 }

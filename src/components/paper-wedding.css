@@ -1,0 +1,256 @@
+/* Each sheet is two equal rigid planes. The lower plane inherits the first
+   turn, so rotating it back twice as far brings its free edge to the table. */
+.crane.wed {
+  overflow-x: clip;
+}
+.crane-folds {
+  --toolbar: var(--experience-toolbar-offset, 60px);
+  --ink: #892f27;
+  --paper: #fffaf0;
+  position: relative;
+  isolation: isolate;
+  max-width: 54rem;
+  margin: var(--beat) auto;
+  width: calc(100% - 2 * var(--rim));
+  background: var(--paper);
+  box-shadow:
+    0 1px #d7cdbc,
+    0 4px var(--paper),
+    0 5px #d7cdbc,
+    0 8px var(--paper),
+    0 14px 24px #431e142b;
+}
+.crane-front,
+.crane-upper,
+.crane-lower {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  justify-items: center;
+  gap: clamp(0.8rem, 2.7vw, 2rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background:
+    linear-gradient(135deg, #eacebd 7%, #f2d8c8 7.1%, transparent 18%),
+    var(--paper);
+}
+.crane-folds h3 {
+  font: 500 clamp(1.95rem, 4.8vw, 3.75rem)/0.98 var(--serif);
+  color: var(--ink);
+}
+.crane-folds p {
+  margin: 0;
+  max-width: 32ch;
+}
+.crane-front p {
+  margin-block-start: 1rem;
+}
+.crane-front {
+  scroll-margin-top: var(--toolbar);
+}
+.crane-bookmark {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  justify-content: center;
+  background: #793328;
+  color: #ffedd2;
+  padding: 0.55rem 0.35rem;
+  position: sticky;
+  top: var(--toolbar);
+  z-index: 3;
+  font: 600 0.8rem/1.2 monospace;
+  box-shadow: 0 0.2rem 0.45rem #34150724;
+}
+.crane-bookmark span {
+  white-space: nowrap;
+}
+.crane-bookmark button,
+.crane-lower button {
+  background: #ffedd2;
+  border: 0;
+  border-radius: 0;
+  padding: 0.65rem clamp(0.52rem, 2.5vw, 1.6rem);
+  color: #682420;
+  min-height: 44px;
+}
+.crane-bookmark button:disabled {
+  background: #793328;
+  color: #f4c6b8;
+  box-shadow: inset 0 0 0 1px #f4c6b877;
+}
+.crane-lower button {
+  background: var(--ink);
+  color: var(--paper);
+}
+.crane-joint {
+  --duration: 1080ms;
+  /* The projected height is the cosine of the crease angle. Sample the
+     same eased turn in each direction so the next card follows the edge. */
+  --height-curve: linear(
+    0,
+    0.01139,
+    0.04397,
+    0.09528,
+    0.16264,
+    0.24298,
+    0.33282,
+    0.42826,
+    0.52517,
+    0.6194,
+    0.70711,
+    0.78507,
+    0.85099,
+    0.90365,
+    0.94299,
+    0.97003,
+    0.98669,
+    0.99545,
+    0.99903,
+    0.99994,
+    1
+  );
+  display: grid;
+  grid-template-rows: 1fr;
+  /* Keep the date below the paper visible even if the compositor paints
+     a transform a frame ahead of the layout transition. */
+  clip-path: inset(0 -15%);
+  scroll-margin-top: calc(var(--toolbar) + 3.875rem);
+  transition:
+    grid-template-rows var(--duration) ease-in-out,
+    visibility 0s;
+  transition:
+    grid-template-rows var(--duration) var(--height-curve),
+    visibility 0s;
+}
+.crane-joint[inert] {
+  --height-curve: linear(
+    0,
+    0.00006,
+    0.00097,
+    0.00455,
+    0.01331,
+    0.02997,
+    0.05701,
+    0.09635,
+    0.14901,
+    0.21493,
+    0.29289,
+    0.3806,
+    0.47483,
+    0.57174,
+    0.66718,
+    0.75702,
+    0.83736,
+    0.90472,
+    0.95603,
+    0.98861,
+    1
+  );
+  visibility: hidden;
+  grid-template-rows: 0fr;
+  transition-delay: 0s, var(--duration);
+}
+.crane-space {
+  min-height: 0;
+  perspective: 3600px;
+  perspective-origin: 50% 0;
+}
+.crane-pleat {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  transform-style: preserve-3d;
+}
+.crane-pleat,
+.crane-lower {
+  transform-origin: 50% 0;
+  transform: rotateX(0);
+  transition: transform var(--duration) cubic-bezier(0.33333, 0, 0.66667, 1);
+}
+.crane-joint[inert] .crane-pleat {
+  transform: rotateX(90deg);
+}
+.crane-joint[inert] .crane-lower {
+  transform: rotateX(-180deg);
+}
+.crane-upper,
+.crane-lower {
+  position: relative;
+  grid-template-columns: 44% 1fr;
+  background:
+    linear-gradient(0deg, #fff6e1, transparent 14%, transparent 86%, #5c311519),
+    var(--paper);
+}
+.crane-upper {
+  border-bottom: 1px dashed #bf988b;
+}
+.crane-lower {
+  background:
+    linear-gradient(180deg, #73312318, transparent 15%),
+    linear-gradient(-45deg, #e8cbba 8%, transparent 8.1%), var(--paper);
+}
+.crane-lower .route-clock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  width: min(100%, 17rem);
+  gap: 0.35rem;
+  font-size: 0.79rem;
+}
+.crane-lower .route-clock b {
+  color: var(--ink);
+  display: block;
+}
+.crane-upper::after,
+.crane-lower::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#291d16b3, #623a2020);
+  opacity: 0;
+  transition: opacity var(--duration) ease-out;
+}
+.crane-lower::after {
+  background: linear-gradient(#73403144, #361a0ebf);
+}
+.crane-joint[inert] :is(.crane-upper, .crane-lower)::after {
+  opacity: 1;
+}
+.wed .crane-upper .wedding-portrait {
+  max-width: 14rem;
+  padding: 0.33rem;
+  background: white;
+  box-shadow: 0 3px 9px #5b30141a;
+}
+.crane-joint:last-child .crane-upper {
+  --paper: #f7e3d6;
+}
+.crane-joint:last-child .wedding-portrait {
+  order: 2;
+}
+@media (min-width: 640px) {
+  .crane-front {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .crane-bookmark {
+    gap: 2rem;
+  }
+}
+@media (max-width: 639px) {
+  .crane-lower {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+  .crane-folds h3 {
+    font-size: clamp(1.45rem, 7vw, 2.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crane-joint,
+  .crane-pleat,
+  .crane-lower,
+  .crane-upper::after,
+  .crane-lower::after {
+    transition: none !important;
+  }
+}

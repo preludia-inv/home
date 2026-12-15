@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { asset } from "../config";
 import {
@@ -180,10 +180,18 @@ const rounds = [
 ] as const;
 export function Arcade({ demo }: DemoProps) {
   const [answer, setAnswer] = useState<boolean | null>(null);
-  const [round, setRound] = useState(0);
+  const [round, setRound] = useState(1);
   const [tokens, setTokens] = useState<number[]>([]);
   const [screen, setScreen] = useState<"play" | "lobby" | "score">("play");
+  const [playing, setPlaying] = useState(false);
+  const cabinet = useRef<HTMLElement>(null);
   const completed = tokens.length === 3;
+  function openCabinet(panel: "play" | "score") {
+    setPlaying(true);
+    setScreen(panel);
+    cabinet.current?.focus({ preventScroll: true });
+    cabinet.current?.scrollIntoView({ block: "start" });
+  }
   function press(index: number) {
     setRound(index);
     setTokens((old) => (old.includes(index) ? old : [...old, index]));
@@ -197,9 +205,12 @@ export function Arcade({ demo }: DemoProps) {
           <Arrival demo={demo} />
           <p>{demo.invitation}</p>
           <nav aria-label="Inicio de la partida">
-            <Jump to="consola">
-              <span aria-hidden="true">▶</span> Iniciar partida
-            </Jump>
+            <button type="button" onClick={() => openCabinet("play")}>
+              <span aria-hidden="true">▶</span>
+              {tokens.length || playing
+                ? "Volver a la partida"
+                : "Iniciar partida"}
+            </button>
             <Jump to="datos-arcade">Ir al evento</Jump>
           </nav>
         </div>
@@ -218,7 +229,12 @@ export function Arcade({ demo }: DemoProps) {
           ))}
         </div>
       </header>
-      <section id="consola" className="arcade-cabinet" tabIndex={-1}>
+      <section
+        ref={cabinet}
+        id="consola"
+        className="arcade-cabinet"
+        tabIndex={-1}
+      >
         <nav aria-label="Pantallas del juego">
           <button
             type="button"
@@ -246,7 +262,44 @@ export function Arcade({ demo }: DemoProps) {
           <div className="arcade-play">
             <div className="arcade-game">
               <h3>Gana tres fichas</h3>
-              <p>Toca cada mando para descubrir un recuerdo de Isa.</p>
+              <p>
+                Toca cada mando para recoger una ficha y descubrir un recuerdo
+                de Isa.
+              </p>
+              <div
+                className="arcade-lanes"
+                data-on={playing}
+                aria-hidden="true"
+              >
+                {[0, 1, 2].map((i) => (
+                  <div key={i}>
+                    <span>0{i + 1}</span>
+                    <b data-collected={tokens.includes(i)}>★</b>
+                  </div>
+                ))}
+                <span
+                  className="arcade-cursor"
+                  style={{ top: `${((round + 0.5) * 100) / 3}%` }}
+                >
+                  <svg viewBox="0 0 16 12" shapeRendering="crispEdges">
+                    <path
+                      fill="#a9f979"
+                      d="M2 1h2v2h2V1h4v2h2V1h2v3h-1v1h2v2h1v3h-2V8h-1v3h-2v-1H5v1H3V8H2v2H0V7h1V5h2V4H2Z"
+                    />
+                    <path
+                      fill="#170f36"
+                      d="M4 5h2v2H4zm6 0h2v2h-2zM7 8h2v1H7z"
+                    />
+                  </svg>
+                </span>
+                {tokens.length > 0 && (
+                  <i
+                    key={round}
+                    className="arcade-shot"
+                    style={{ top: `${((round + 0.5) * 100) / 3}%` }}
+                  />
+                )}
+              </div>
               <div
                 className="arcade-levels"
                 aria-label="Mandos de Isabela"
@@ -273,7 +326,7 @@ export function Arcade({ demo }: DemoProps) {
                 <button
                   type="button"
                   className="arcade-reward"
-                  onClick={() => setScreen("score")}
+                  onClick={() => openCabinet("score")}
                 >
                   Abrir pase desbloqueado →
                 </button>
@@ -306,6 +359,15 @@ export function Arcade({ demo }: DemoProps) {
         )}
         {screen === "score" && (
           <div className="arcade-score">
+            <div className="arcade-score-strip" aria-hidden="true">
+              <b>ISA · XV</b>
+              <span>{tokens.length * 100} PTS</span>
+              <span>
+                {[0, 1, 2]
+                  .map((i) => (tokens.includes(i) ? "★" : "☆"))
+                  .join(" ")}
+              </span>
+            </div>
             <p>
               {completed
                 ? "¡Guardé una ficha para ti!"
@@ -372,10 +434,43 @@ const runwayLooks = [
   },
 ] as const;
 
+function RunwayPhoto({ demo, index }: DemoProps & { index: number }) {
+  const page = runwayLooks[index];
+  return (
+    <Scene
+      demo={demo}
+      suffix={page.suffix}
+      alt={page.alt}
+      caption={demo.schedule[index]}
+    />
+  );
+}
+
+function RunwayCopy({ index }: { index: number }) {
+  const page = runwayLooks[index];
+  return (
+    <>
+      <span>Editorial · 0{index + 1}</span>
+      <h3>{page.title}</h3>
+      <p>{page.note}</p>
+    </>
+  );
+}
+
 export function Runway({ demo }: DemoProps) {
   const [look, setLook] = useState(0);
+  const [previous, setPrevious] = useState<number | null>(null);
   const [flash, setFlash] = useState(0);
-  const page = runwayLooks[look];
+  function turn(next: number) {
+    if (look === next) return;
+    setPrevious(
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? null
+        : look,
+    );
+    setLook(next);
+  }
+  const forward = previous === null || previous < look;
   return (
     <div className="xv-route vogue-issue">
       <header className="runway-issue-cover">
@@ -422,31 +517,69 @@ export function Runway({ demo }: DemoProps) {
               key={label}
               type="button"
               aria-pressed={look === index}
-              onClick={() => setLook(index)}
+              onClick={() => turn(index)}
             >
               <i aria-hidden="true" />
               {label}
             </button>
           ))}
         </div>
-        <div key={page.suffix} className="runway-page">
-          <Scene
-            demo={demo}
-            suffix={page.suffix}
-            alt={page.alt}
-            caption={demo.schedule[look]}
-          />
-          <div aria-live="polite">
-            <span>Editorial · 0{look + 1}</span>
-            <h3>{page.title}</h3>
-            <p>{page.note}</p>
-            <button
-              type="button"
-              onClick={() => setLook((index) => (index + 1) % 3)}
-            >
-              {look === 2 ? "Volver al primer look" : "Pasar la página"} ↗
-            </button>
+        <div className="runway-binding">
+          <div className="runway-page">
+            <div className="runway-print">
+              <RunwayPhoto demo={demo} index={look} />
+            </div>
+            <div className="runway-copy" aria-live="polite" aria-atomic="true">
+              <RunwayCopy index={look} />
+            </div>
+            {previous !== null && (
+              <div
+                key={look}
+                className="runway-turn"
+                data-back={!forward}
+                aria-hidden="true"
+              >
+                <div className={forward ? "runway-print" : "runway-copy"}>
+                  {forward ? (
+                    <RunwayPhoto demo={demo} index={previous} />
+                  ) : (
+                    <RunwayCopy index={previous} />
+                  )}
+                </div>
+                <div
+                  className="runway-leaf"
+                  onAnimationEnd={(event) => {
+                    if (event.target === event.currentTarget) setPrevious(null);
+                  }}
+                >
+                  <div className="runway-front">
+                    <div className="runway-print">
+                      <RunwayPhoto demo={demo} index={previous} />
+                    </div>
+                    <div className="runway-copy">
+                      <RunwayCopy index={previous} />
+                    </div>
+                  </div>
+                  <div
+                    className={`runway-reverse ${forward ? "runway-print" : "runway-copy"}`}
+                  >
+                    {forward ? (
+                      <RunwayPhoto demo={demo} index={look} />
+                    ) : (
+                      <RunwayCopy index={look} />
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
+        </div>
+        <div className="runway-turn-controls">
+          <span>RENATA · {look + 1} / 3</span>
+          <button type="button" onClick={() => turn((look + 1) % 3)}>
+            {look === 2 ? "Volver al primer look" : "Pasar la página"}{" "}
+            {look === 2 ? "↶" : "→"}
+          </button>
         </div>
       </section>
       <section
@@ -512,7 +645,7 @@ export function Wings({ demo }: DemoProps) {
   return (
     <div
       className="xv-route petal-garden"
-      style={{ "--unfold": `${64 - amount * 0.64}deg` } as CSSProperties}
+      style={{ "--unfold": `${69 - amount * 0.69}deg` } as CSSProperties}
     >
       <header className="garden-rise">
         <span>Mis quince • Emilia</span>
@@ -592,17 +725,24 @@ export function Wings({ demo }: DemoProps) {
             onClick={() => setWish((open) => !open)}
           >
             <span aria-hidden="true">
-              <i />
-              <i />
+              <i className="wing-paper-left">
+                <i />
+              </i>
+              <i className="wing-paper-right">
+                <i />
+              </i>
+              <b />
             </span>
-            {wish ? "Guardar de nuevo" : "Desdoblar la mariposa"}
+            {wish ? "Plegar la mariposa" : "Desdoblar la mariposa"}
           </button>
-          {wish && (
-            <p>
-              En la salida habrá un ramo de flores de papel. Llévate una en
-              recuerdo de mi primer vuelo. Con amor, Emilia.
-            </p>
-          )}
+          <div className="wing-note" aria-hidden={!wish}>
+            <div>
+              <p>
+                En la salida habrá un ramo de flores de papel. Llévate una en
+                recuerdo de mi primer vuelo. Con amor, Emilia.
+              </p>
+            </div>
+          </div>
         </div>
         <DemoConfirmation demo={demo} />
       </section>
@@ -637,8 +777,90 @@ const tapeTracks = [
   },
 ] as const;
 
+function CassetteSide({ back, extra }: { back: boolean; extra: boolean }) {
+  return (
+    <div className={`majo-deck ${back ? "majo-back" : "majo-front"}`}>
+      <div>
+        <b>{back ? (extra ? "B · EXTRA" : "CARA B") : "CARA A"}</b>
+        <span>MAJO · 15</span>
+      </div>
+      <div className="majo-window">
+        <i />
+        <span />
+        <i />
+      </div>
+      <div className="majo-track">
+        <b />
+        <b />
+        <b />
+        <b />
+      </div>
+    </div>
+  );
+}
+
 export function Tape({ demo }: DemoProps) {
   const [side, setSide] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const deck = useRef<HTMLElement>(null);
+  const player = useRef<HTMLAudioElement | null>(null);
+  const cue = useRef<number | null>(null);
+  useEffect(() => {
+    const audio = deck.current?.closest(".experience")?.querySelector("audio");
+    if (!audio) return;
+    player.current = audio;
+    const reflect = () => {
+      setPlaying(!audio.paused);
+      if (!audio.paused) setFailed(false);
+    };
+    const seek = () => {
+      if (cue.current !== null && Number.isFinite(audio.duration)) {
+        audio.currentTime = audio.duration * cue.current;
+        cue.current = null;
+      }
+    };
+    audio.addEventListener("play", reflect);
+    audio.addEventListener("pause", reflect);
+    audio.addEventListener("loadedmetadata", seek);
+    return () => {
+      audio.removeEventListener("play", reflect);
+      audio.removeEventListener("pause", reflect);
+      audio.removeEventListener("loadedmetadata", seek);
+      player.current = null;
+    };
+  }, []);
+  function selectTrack(index: number) {
+    setSide(index);
+    const audio = player.current;
+    if (audio && Number.isFinite(audio.duration)) {
+      audio.currentTime = (audio.duration * index) / tapeTracks.length;
+      cue.current = null;
+    } else cue.current = index / tapeTracks.length;
+  }
+  async function listen() {
+    const audio = player.current;
+    if (!audio) return;
+    if (!audio.paused) return audio.pause();
+    setFailed(false);
+    try {
+      await audio.play();
+    } catch (error) {
+      // Pausar antes de que termine la carga interrumpe play() sin ser un fallo.
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      if (audio.paused) setFailed(true);
+    }
+  }
+  function rewind() {
+    selectTrack(0);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    deck.current?.querySelectorAll(".majo-window i").forEach((reel) =>
+      reel.animate([{ rotate: "0deg" }, { rotate: "-4turn" }], {
+        duration: 1100,
+        easing: "ease-out",
+      }),
+    );
+  }
   const track = tapeTracks[side];
   return (
     <div className="xv-route majo-studio">
@@ -652,23 +874,22 @@ export function Tape({ demo }: DemoProps) {
           <p>{demo.invitation}</p>
           <Arrival demo={demo} />
         </header>
-        <section className="majo-system" aria-label="Reproductor de casete">
-          <div className="majo-deck" key={side} aria-hidden="true">
-            <div>
-              <b>{track.name}</b>
-              <span>MAJO · 15</span>
-            </div>
-            <div className="majo-window">
-              <i />
-              <span />
-              <i />
-            </div>
-            <div className="majo-track">
-              <b />
-              <b />
-              <b />
-              <b />
-            </div>
+        <section
+          ref={deck}
+          className="majo-system"
+          aria-label="Reproductor de casete"
+          data-playing={playing}
+        >
+          <div
+            className="majo-shell"
+            data-back={side > 0}
+            data-track={side}
+            aria-hidden="true"
+          >
+            <CassetteSide back={false} extra={false} />
+            <CassetteSide back extra={side === 2} />
+            <i className="majo-edge" />
+            <i className="majo-edge" />
           </div>
           <div
             className="majo-controls"
@@ -680,19 +901,32 @@ export function Tape({ demo }: DemoProps) {
                 type="button"
                 key={name}
                 aria-pressed={side === index}
-                onClick={() => setSide(index)}
+                onClick={() => selectTrack(index)}
               >
-                <span aria-hidden="true">{["◀◀", "▶▶", "✶"][index]}</span>
+                <span aria-hidden="true">{["A", "B", "✶"][index]}</span>
                 {name}
               </button>
             ))}
             <button
               type="button"
-              onClick={() => setSide((index) => (index === 0 ? 1 : 0))}
+              onClick={() => selectTrack(side === 0 ? 1 : 0)}
             >
               <span aria-hidden="true">↻</span>Girar casete
             </button>
+            <button type="button" onClick={rewind}>
+              <span aria-hidden="true">◀◀</span>Rebobinar
+            </button>
+            <button type="button" onClick={() => void listen()}>
+              <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span>
+              {playing ? "Pausar" : "Escuchar"}
+            </button>
           </div>
+          {failed && (
+            <p role="status">
+              No se pudo escuchar el casete. Intenta de nuevo con el sonido
+              activo.
+            </p>
+          )}
           <article className="majo-liner" key={track.name}>
             <div aria-live="polite">
               <h3>{track.title}</h3>
@@ -777,6 +1011,8 @@ export function Comic({ demo }: DemoProps) {
           <p>Abre las viñetas para descubrir quién llega a la fiesta.</p>
           <button
             type="button"
+            aria-expanded={revealed.length === 3}
+            aria-controls="hana-0 hana-1 hana-2"
             onClick={() => setRevealed(revealed.length === 3 ? [] : [0, 1, 2])}
           >
             {revealed.length === 3
@@ -802,15 +1038,23 @@ export function Comic({ demo }: DemoProps) {
               >
                 {label} <span aria-hidden="true">{["✦", "!", "♥"][index]}</span>
               </button>
-              <div hidden={!open} id={`hana-${index}`} className="hana-reveal">
-                <Scene
-                  demo={demo}
-                  suffix={scene.suffix}
-                  alt={scene.alt}
-                  caption={scene.caption}
-                />
-                <blockquote>{scene.dialogue}</blockquote>
-                <p>{text}</p>
+              <div
+                aria-hidden={!open}
+                className="hana-frame"
+                id={`hana-${index}`}
+              >
+                <div>
+                  <div className="hana-reveal">
+                    <Scene
+                      demo={demo}
+                      suffix={scene.suffix}
+                      alt={scene.alt}
+                      caption={scene.caption}
+                    />
+                    <blockquote>{scene.dialogue}</blockquote>
+                    <p>{text}</p>
+                  </div>
+                </div>
               </div>
             </article>
           );
@@ -903,17 +1147,29 @@ export function Aurora({ demo }: DemoProps) {
             ))}
           </div>
           <label>
-            Intensidad de la aurora
+            <span>
+              Intensidad de la aurora <b aria-hidden="true">{intensity}%</b>
+            </span>
             <input
               type="range"
               min={20}
               max={100}
               value={intensity}
+              aria-valuetext={`${intensity}%`}
               onChange={(event) =>
                 setIntensity(event.currentTarget.valueAsNumber)
               }
             />
           </label>
+          <div className="luna-meter" aria-hidden="true">
+            {Array.from({ length: 20 }, (_, i) => (
+              <i
+                key={i}
+                data-on={intensity >= 5 * (i + 1)}
+                style={{ height: `${30 + Math.sin((i / 19) * Math.PI) * 70}%` }}
+              />
+            ))}
+          </div>
         </div>
         <figure className="luna-stage-photo">
           <Portrait demo={demo} />
@@ -987,6 +1243,10 @@ export function Club({ demo }: DemoProps) {
   const [station, setStation] = useState(0);
   const [flavour, setFlavour] = useState("cereza");
   const stop = clubStations[station];
+  const icons = ["♥", "✷", "♫"];
+  function stamp(index: number) {
+    setStamps((items) => (items.includes(index) ? items : [...items, index]));
+  }
   return (
     <div className="xv-route diner">
       <header className="diner-sign">
@@ -1004,7 +1264,9 @@ export function Club({ demo }: DemoProps) {
           </p>
           <div className="diner-chits" aria-hidden="true">
             {demo.moments.map(([label], index) => (
-              <b key={label}>{stamps.includes(index) && <i>✓</i>}</b>
+              <b key={label}>
+                {stamps.includes(index) && <i>{icons[index]}</i>}
+              </b>
             ))}
           </div>
           <p role="status">
@@ -1026,13 +1288,11 @@ export function Club({ demo }: DemoProps) {
                 aria-pressed={station === index}
                 onClick={() => {
                   setStation(index);
-                  setStamps((items) =>
-                    items.includes(index) ? items : [...items, index],
-                  );
+                  stamp(index);
                 }}
               >
                 <span aria-hidden="true">
-                  {stamps.includes(index) ? "♥" : "○"}
+                  {stamps.includes(index) ? icons[index] : "○"}
                 </span>{" "}
                 {label}
               </button>
@@ -1049,12 +1309,18 @@ export function Club({ demo }: DemoProps) {
               <p>{stop.text}</p>
             </div>
             {station === 0 && (
-              <div className="diner-flavour">
+              <div className="diner-flavour" data-flavour={flavour}>
+                <span className="diner-glass" aria-hidden="true">
+                  <i key={flavour} />
+                </span>
                 <label>
                   ¿De qué sabor será tu brindis?
                   <select
                     value={flavour}
-                    onChange={(event) => setFlavour(event.target.value)}
+                    onChange={(event) => {
+                      setFlavour(event.target.value);
+                      stamp(0);
+                    }}
                   >
                     <option value="cereza">Cereza</option>
                     <option value="vainilla">Vainilla</option>
@@ -1114,6 +1380,19 @@ export function Forest({ demo }: DemoProps) {
   const [spot, setSpot] = useState(0);
   const stop = forestStops[spot];
   const [light, setLight] = useState({ x: 50, y: 55 });
+  const [lit, setLit] = useState(false);
+  const trail = useRef<HTMLElement>(null);
+  function illuminate(element: HTMLElement, x: number, y: number) {
+    const image = element.querySelector("img");
+    if (!image) return;
+    const b = image.getBoundingClientRect();
+    if (x < b.left || x > b.right || y < b.top || y > b.bottom) return;
+    setLit(true);
+    setLight({
+      x: ((x - b.left) * 100) / b.width,
+      y: ((y - b.top) * 100) / b.height,
+    });
+  }
   return (
     <div className="xv-route jade-journal">
       <header className="jade-entrance">
@@ -1137,12 +1416,26 @@ export function Forest({ demo }: DemoProps) {
         <div>
           <p>{demo.invitation}</p>
           <Arrival demo={demo} />
-          <Jump to="sendero">
-            Encender mi linterna <span aria-hidden="true">✧</span>
-          </Jump>
+          <button
+            type="button"
+            onClick={() => {
+              setLit(true);
+              trail.current?.focus({ preventScroll: true });
+              trail.current?.scrollIntoView({ block: "start" });
+            }}
+          >
+            {lit ? "Volver al sendero" : "Encender mi linterna"}{" "}
+            <span aria-hidden="true">✧</span>
+          </button>
         </div>
       </header>
-      <section id="sendero" className="jade-map" tabIndex={-1}>
+      <section
+        ref={trail}
+        id="sendero"
+        className="jade-map"
+        tabIndex={-1}
+        data-lit={lit}
+      >
         <nav aria-label="Paradas del sendero">
           {demo.moments.map(([label], index) => (
             <button
@@ -1151,6 +1444,7 @@ export function Forest({ demo }: DemoProps) {
               aria-pressed={spot === index}
               onClick={() => {
                 setSpot(index);
+                setLit(true);
                 setLight({ x: 22 + index * 28, y: 50 });
               }}
             >
@@ -1164,12 +1458,12 @@ export function Forest({ demo }: DemoProps) {
           style={
             { "--x": `${light.x}%`, "--y": `${light.y}%` } as CSSProperties
           }
+          onPointerDown={(event) =>
+            illuminate(event.currentTarget, event.clientX, event.clientY)
+          }
           onPointerMove={(event) => {
-            const bounds = event.currentTarget.getBoundingClientRect();
-            setLight({
-              x: ((event.clientX - bounds.left) * 100) / bounds.width,
-              y: ((event.clientY - bounds.top) * 100) / bounds.height,
-            });
+            if (lit || event.buttons)
+              illuminate(event.currentTarget, event.clientX, event.clientY);
           }}
         >
           <Scene
@@ -1181,6 +1475,15 @@ export function Forest({ demo }: DemoProps) {
           />
         </div>
         <div className="jade-entry">
+          <button
+            className="jade-switch"
+            type="button"
+            aria-pressed={lit}
+            onClick={() => setLit((value) => !value)}
+          >
+            <span aria-hidden="true" />
+            {lit ? "Apagar la linterna" : "Encender la linterna"}
+          </button>
           <label>
             Mover la linterna
             <input
@@ -1188,9 +1491,10 @@ export function Forest({ demo }: DemoProps) {
               min={0}
               max={100}
               value={Math.round(light.x)}
-              onChange={(event) =>
-                setLight({ x: event.currentTarget.valueAsNumber, y: 50 })
-              }
+              onChange={(event) => {
+                setLit(true);
+                setLight({ x: event.currentTarget.valueAsNumber, y: 50 });
+              }}
             />
           </label>
           <div aria-live="polite">
@@ -1275,11 +1579,23 @@ export function Cake({ demo }: DemoProps) {
             )}
             {done && (
               <div className="lola-candles">
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
+                {Array.from({ length: 15 }, (_, index) => {
+                  // Alternar frente y fondo para que se distingan las quince llamas.
+                  const position = (index - 7) / 7;
+                  const back = index % 2 === 1;
+                  return (
+                    <i
+                      key={index}
+                      style={
+                        {
+                          left: `${48 + 46 * position}%`,
+                          bottom: `${16 + (back ? 16 : -16) * Math.sqrt(1 - position ** 2)}%`,
+                          "--wait": `${index * 26}ms`,
+                        } as CSSProperties
+                      }
+                    />
+                  );
+                })}
               </div>
             )}
           </div>

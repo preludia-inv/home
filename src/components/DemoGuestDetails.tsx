@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Jump } from "./demo-parts";
 import type { DemoProps } from "./demo-parts";
 import { Icon } from "./Icon";
+import { CinemaTicket } from "./CinemaTicket";
 import "./demo-guest-details.css";
 
 const invitations: Record<string, string> = {
@@ -31,14 +32,13 @@ const timeZone = "America/Bogota";
 // Some stories end with a small interactive object instead of an open form.
 // The toolbar and the story's own RSVP links always bypass this extra step.
 const keepsakes: Record<string, [string, string]> = {
-  cine: ["Admite a una persona", "Abrir mi entrada"],
   correo: ["De ti para Paula y Nico", "Escribir mi respuesta"],
   cordillera: ["Última parada", "Firmar el libro de ruta"],
   atelier: ["Reserva de mesa", "Confirmar mi lugar"],
-  origami: ["Un último pliegue", "Abrir mi grulla"],
+  origami: ["Un último pliegue", "Escribir mi nombre"],
   mariposa: ["Para Emilia", "Preparar mi respuesta"],
-  manga: ["Continuará…", "Dibujar mi final"],
-  mixtape: ["REC  ·  00:00", "Grabar mi respuesta"],
+  manga: ["Continuará…", "Escribir mi final"],
+  mixtape: ["Pista extra", "Escribir mi respuesta"],
   aurora: ["Destello final", "Confirmar bajo las luces"],
   selva: ["Campamento", "Anotar mi llegada"],
   glaseado: ["Una porción para llevar", "Confirmar mi asistencia"],
@@ -168,7 +168,11 @@ export function DemoConfirmation({
         if (reply) reply.open = true;
       }}
     >
-      {keepsake ? (
+      {demo.id === "cine" ? (
+        <CinemaTicket demo={demo} name={name} total={attending ? total : 0}>
+          {fields}
+        </CinemaTicket>
+      ) : keepsake ? (
         <details>
           <summary>
             <span>{keepsake[0]}</span>

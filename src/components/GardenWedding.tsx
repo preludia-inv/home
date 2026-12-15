@@ -27,6 +27,51 @@ function Branch({ className = "" }: { className?: string }) {
   );
 }
 
+function Herb({ index }: { index: number }) {
+  const needles = index === 0;
+  const lavender = index === 2;
+  const rows = needles ? 11 : 5;
+  return (
+    <svg className={"sprig-" + index} viewBox="0 0 80 115" aria-hidden="true">
+      <path d="M40 111Q37 76 40 10" fill="none" strokeWidth="2" />
+      {Array.from({ length: rows }, (_, row) => (
+        <g
+          key={row}
+          transform={`translate(39 ${89 - row * (needles ? 6.1 : lavender ? 8 : 15)})`}
+        >
+          {[-1, 1].map((side) => (
+            <path
+              key={side}
+              transform={`scale(${side} 1) rotate(${row * (needles ? -2 : -4)})`}
+              d={
+                needles
+                  ? "M0 0Q2-8 19-16Q13-5 0 0Z"
+                  : lavender
+                    ? "M0 0Q4-12 24-17Q11-2 0 0Z"
+                    : "M0 0Q11-19 29-13Q18 3 0 0Z"
+              }
+            />
+          ))}
+        </g>
+      ))}
+      {lavender ? (
+        Array.from({ length: 10 }, (_, i) => (
+          <ellipse
+            key={i}
+            cx={i % 2 ? 44 : 36}
+            cy={43 - i * 3.7}
+            rx="4"
+            ry="6"
+            transform={`rotate(${i % 2 ? 25 : -25} ${i % 2 ? 44 : 36} ${43 - i * 3.7})`}
+          />
+        ))
+      ) : (
+        <path d="M40 24Q32 14 40 2Q48 14 40 24Z" />
+      )}
+    </svg>
+  );
+}
+
 export function Garden({ demo }: DemoProps) {
   const [chapter, setChapter] = useState(0);
   const [bouquet, setBouquet] = useState<number[]>([]);
@@ -88,6 +133,11 @@ export function Garden({ demo }: DemoProps) {
       </section>
 
       <section className="garden-story" id="garden-story" tabIndex={-1}>
+        <div className="garden-cover" aria-hidden="true">
+          <Branch />
+          <strong>Herbario</strong>
+          <span>{demo.names}</span>
+        </div>
         <div className="garden-story-photo">
           <img
             src={asset(`images/portraits/jardin${gardenPhotos[chapter]}.webp`)}
@@ -115,6 +165,7 @@ export function Garden({ demo }: DemoProps) {
                 type="button"
                 key={plant}
                 aria-pressed={chapter === index}
+                data-picked={bouquet.includes(index)}
                 aria-controls="garden-memory"
                 onClick={() => {
                   setChapter(index);
@@ -123,21 +174,36 @@ export function Garden({ demo }: DemoProps) {
                   );
                 }}
               >
-                <Branch />
+                <Herb index={index} />
                 {plant}
               </button>
             ))}
           </div>
-          <div className="garden-bouquet" aria-live="polite">
+          <div
+            className="garden-bouquet"
+            data-complete={bouquet.length === 3}
+            aria-live="polite"
+          >
             <div aria-hidden="true">
               {bouquet.map((index) => (
-                <Branch key={index} className={"sprig-" + index} />
+                <Herb key={index} index={index} />
               ))}
+              {bouquet.length === 3 && (
+                <svg className="garden-ribbon" viewBox="0 0 100 100">
+                  <path
+                    d="M50 75C21 40 11 88 50 75C88 42 84 89 50 75L37 95M50 75L66 94"
+                    fill="none"
+                    strokeWidth="3"
+                  />
+                </svg>
+              )}
             </div>
             <p>
               {bouquet.length === 3
                 ? "Ya tienes las tres ramas de nuestro ramo. Llévalas contigo hasta el invernadero."
-                : "Toca las ramas para reunir los recuerdos de nuestro ramo."}
+                : bouquet.length === 0
+                  ? "Toca las ramas para reunir los recuerdos de nuestro ramo."
+                  : `Tienes ${bouquet.length} de 3 ramas. Elige otra para completar el ramo.`}
             </p>
           </div>
           <div id="garden-memory" className="garden-memory" aria-live="polite">
@@ -145,7 +211,7 @@ export function Garden({ demo }: DemoProps) {
               key={chapter}
               className={`garden-memory-inner memory-${leaves[chapter]}`}
             >
-              <Branch />
+              <Herb index={chapter} />
               <p>{demo.moments[chapter][1]}</p>
             </div>
           </div>
@@ -223,7 +289,17 @@ export function Garden({ demo }: DemoProps) {
       </section>
       <section className="garden-reply" id="garden-reply" tabIndex={-1}>
         <div>
-          <Branch className="garden-branch" />
+          {bouquet.length === 3 ? (
+            <div className="garden-bouquet garden-keepsake">
+              <div>
+                {leaves.map((leaf, index) => (
+                  <Herb key={leaf} index={index} />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <Branch className="garden-branch" />
+          )}
           <h3>¿Brindas con nosotros?</h3>
           <p className="garden-signature">Con cariño, {demo.names}.</p>
           <Jump to={`album-${demo.id}`}>Ver nuestras fotos ↗</Jump>

@@ -85,7 +85,8 @@ test("el álbum se despliega, cambia de cara o revela una toma según la histori
   ]) {
     await page.goto(`demos/${id}/`);
     const controls = page.locator(".demo-album");
-    const photos = controls.locator(".album-print img");
+    // The reverse of the cassette and the inside of the folds remain mounted.
+    const photos = controls.locator(".album-print img:not([inert] img)");
     const sequence = () =>
       photos.evaluateAll((imgs) => imgs.map((img) => img.getAttribute("src")));
     const initial = await sequence();

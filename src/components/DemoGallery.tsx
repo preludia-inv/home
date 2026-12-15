@@ -283,7 +283,7 @@ const editions: Record<string, [string, string]> = {
   arcade: ["Galería desbloqueada", "Mis partidas"],
   runway: ["Tras bambalinas", "El ensayo general"],
   mariposa: ["Diario de Emilia", "Entre pétalos"],
-  mixtape: ["Cara B", "Las fotos de mi cinta"],
+  mixtape: ["Mi casete", "Las fotos de mi cinta"],
   manga: ["Extra", "Detrás de la viñeta"],
   aurora: ["Exposición nocturna", "El color del recuerdo"],
   cereza: ["Fotomatón", "Sonríe a la cuenta de tres"],
@@ -345,7 +345,10 @@ export function DemoGallery({ demo }: { demo: Demo }) {
   );
   const heading = (
     <header className="print-heading">
-      <small>{label}</small>
+      <small>
+        {label}
+        {demo.id === "mixtape" && (sideB ? " · Cara B" : " · Cara A")}
+      </small>
       <h3>{title}</h3>
     </header>
   );
@@ -448,14 +451,12 @@ export function DemoGallery({ demo }: { demo: Demo }) {
           <>
             {heading}
             <div className="folding-prints" data-unfolded={openFolds}>
-              {print(2)}
-              {openFolds && (
-                <div>
-                  {print(0)}
-                  {print(1)}
-                </div>
-              )}
-              {print(3)}
+              <div className="print-inside" inert={!openFolds}>
+                {print(0)}
+                {print(1)}
+              </div>
+              <div className="print-wing">{print(2)}</div>
+              <div className="print-wing">{print(3)}</div>
             </div>
             <button
               className="fold-photos"
@@ -521,12 +522,18 @@ export function DemoGallery({ demo }: { demo: Demo }) {
           <div className="cassette-case">
             {heading}
             <div className="cassette-prints" data-side={sideB ? "B" : "A"}>
-              {print(sideB ? 1 : 2)}
+              <div className="cassette-face" inert={sideB}>
+                {print(2)}
+                {print(0)}
+              </div>
+              <div className="cassette-face" inert={!sideB}>
+                {print(1)}
+                {print(3)}
+              </div>
               <button type="button" onClick={() => setSideB(!sideB)}>
                 <span aria-hidden="true">{sideB ? "B" : "A"}</span>
                 Ver cara {sideB ? "A" : "B"}
               </button>
-              {print(sideB ? 3 : 0)}
             </div>
           </div>
         );
@@ -563,8 +570,10 @@ export function DemoGallery({ demo }: { demo: Demo }) {
                 {developed ? "Otra toma" : "Revelar la tira"}
               </button>
             </div>
-            <div className="photo-strip" key={Number(developed)}>
-              {(developed ? [3, 1, 2] : [2, 0, 3]).map((i) => print(i))}
+            <div className="booth-output">
+              <div className="photo-strip" key={Number(developed)}>
+                {(developed ? [3, 1, 2] : [2, 0, 3]).map((i) => print(i))}
+              </div>
             </div>
           </div>
         );

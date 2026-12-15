@@ -11,6 +11,7 @@ import {
 } from "../lib/demo-logistics";
 import "./orbit-invitation.css";
 
+const starChart = ["67 149", "180 68", "282 179"];
 const moments = [
   {
     star: "Vega",
@@ -68,8 +69,8 @@ export function Orbit({ demo }: DemoProps) {
           <img
             src={asset("images/portraits/orbita.webp")}
             alt="Valentina, de vestido lila, con su familia bajo un cielo de planetas"
-            width="1000"
-            height="1000"
+            width="1254"
+            height="1254"
             fetchPriority="high"
             decoding="async"
           />
@@ -137,17 +138,22 @@ export function Orbit({ demo }: DemoProps) {
               focusable="false"
               preserveAspectRatio="none"
             >
-              <path
-                key={selected}
-                className="orbit-path"
-                d={
-                  [
-                    "M67 149 180 68 282 179",
-                    "M180 68 282 179 67 149",
-                    "M282 179 67 149 180 68",
-                  ][selected]
-                }
-              />
+              <path d={`M${starChart.join(" ")}Z`} />
+              {found.slice(1).map((star, index) => (
+                <path
+                  key={star}
+                  className="orbit-path"
+                  pathLength={1}
+                  d={`M${starChart[found[index]]} ${starChart[star]}`}
+                />
+              ))}
+              {found.length === starChart.length && (
+                <path
+                  className="orbit-path orbit-close"
+                  pathLength={1}
+                  d={`M${starChart[found[found.length - 1]]} ${starChart[found[0]]}`}
+                />
+              )}
               <ellipse
                 cx="180"
                 cy="132"
@@ -165,6 +171,7 @@ export function Orbit({ demo }: DemoProps) {
             {moments.map(({ star }, index) => (
               <button
                 key={star}
+                data-found={found.includes(index)}
                 type="button"
                 aria-pressed={selected === index}
                 aria-controls="orbit-moment"
@@ -187,8 +194,8 @@ export function Orbit({ demo }: DemoProps) {
             <img
               src={asset(`images/portraits/${moment.image}`)}
               alt={moment.alt}
-              width="1254"
-              height="1254"
+              width="882"
+              height={atLastStar ? 438 : 885}
               loading="lazy"
               decoding="async"
             />
@@ -277,6 +284,16 @@ export function Orbit({ demo }: DemoProps) {
         className="orbit-goodnight"
         aria-labelledby="orbit-goodnight-title"
       >
+        <div className="orbit-wish-sky" aria-hidden="true" data-lit={wish}>
+          <span>✦</span>
+          {wish &&
+            Array.from({ length: 12 }, (_, index) => (
+              <i
+                key={index}
+                style={{ transform: `rotate(${index * 30}deg)` }}
+              />
+            ))}
+        </div>
         <button
           type="button"
           className="orbit-wish"

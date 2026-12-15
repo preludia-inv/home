@@ -272,6 +272,11 @@
   color: var(--orbit-ink);
   background: transparent;
 }
+.orbit-star[data-found="true"] span {
+  color: #ffe1a0;
+  border-color: #ffe1a0;
+  box-shadow: 0 0 16px #f7bc6344;
+}
 .orbit-star[aria-pressed="true"] span,
 .orbit-star:hover span {
   background: #f4d7ff;
@@ -576,9 +581,67 @@
   animation: orbit-twinkle 2.4s ease-in-out 2;
 }
 .orbit-chart-map .orbit-path {
-  stroke: #efd1ff;
-  stroke-dasharray: 390;
-  animation: orbit-draw 0.86s ease-out;
+  stroke: #f7d3a6;
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  animation: orbit-draw 0.65s ease-out backwards;
+}
+.orbit-chart-map .orbit-close {
+  animation-delay: 0.54s;
+}
+.orbit-wish-sky {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  margin: 0 auto 1rem;
+  color: #ffd996;
+}
+.orbit-wish-sky span {
+  font-size: 4rem;
+  line-height: 1;
+  opacity: 0.4;
+  transform: scale(0.5);
+  transition:
+    opacity 0.3s,
+    transform 0.88s cubic-bezier(0.22, 1.42, 0.55, 1),
+    text-shadow 0.5s;
+}
+.orbit-wish-sky[data-lit="true"] span {
+  opacity: 1;
+  transform: scale(1) rotate(0.5turn);
+  text-shadow:
+    0 0 14px #ffdc93,
+    0 0 50px #ffa370;
+}
+.orbit-wish-sky i {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.orbit-wish-sky i::after {
+  content: "✦";
+  position: absolute;
+  line-height: 1;
+  opacity: 0;
+  animation: orbit-flare 1.24s ease-out;
+}
+.orbit-wish-sky i:nth-child(odd)::after {
+  animation-delay: 0.13s;
+  font-size: 0.65rem;
+  color: #ffdfff;
+}
+@keyframes orbit-flare {
+  from {
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  28% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -4.5rem) rotate(80deg);
+  }
 }
 .orbit-goodnight .orbit-wish {
   border: 1px solid #e9c7ff77;
@@ -610,7 +673,7 @@
 }
 @keyframes orbit-draw {
   from {
-    stroke-dashoffset: 390;
+    stroke-dashoffset: 1;
   }
 }
 @keyframes orbit-sparkle {

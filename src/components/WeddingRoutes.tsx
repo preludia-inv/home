@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  demoLogistics,
-  formatDemoTime,
-  googleDemoCalendar,
-} from "../lib/demo-logistics";
-import type { DemoSite } from "../lib/demo-logistics";
+import type { CSSProperties } from "react";
+import { demoLogistics } from "../lib/demo-logistics";
+import { Directions, Time, WeddingDate } from "./wedding-parts";
 import { Calendar, Countdown, Jump } from "./demo-parts";
 import type { DemoProps } from "./demo-parts";
 import { DemoConfirmation } from "./DemoGuestDetails";
@@ -14,225 +11,27 @@ import "../wedding-editorial.css";
 
 export { Garden } from "./GardenWedding";
 
-const dateFormat = new Intl.DateTimeFormat("es-CO", {
-  dateStyle: "long",
-  timeZone: "America/Bogota",
-});
 const storyFrames = ["-story-1", "-story-2", "-detail"] as const;
 
-function WeddingDate({ demo }: DemoProps) {
-  const arrival = demoLogistics(demo).sites[0].arrival;
-  return (
-    <time dateTime={arrival.toISOString()}>{dateFormat.format(arrival)}</time>
-  );
-}
-
-function Time({ date }: { date: Date }) {
-  return <time dateTime={date.toISOString()}>{formatDemoTime(date)}</time>;
-}
-
-function Directions({ demo, site }: DemoProps & { site: DemoSite }) {
-  return (
-    <div className="wed-directions">
-      <a
-        href={site.mapUrl}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={"Abrir en Google Maps: " + site.title}
-      >
-        Cómo llegar <span aria-hidden="true">↗</span>
-      </a>
-      <a
-        href={googleDemoCalendar(demo, site)}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={"Google Calendar: " + site.title}
-      >
-        Google Calendar <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-  );
-}
-
-function focusInvitationSection(button: HTMLButtonElement, targetId: string) {
-  const element = button
-    .closest(".experience")
-    ?.querySelector<HTMLElement>("#" + targetId);
-  element?.focus({ preventScroll: true });
-  element?.scrollIntoView({ block: "start" });
-}
-
-export function Cinema({ demo }: DemoProps) {
-  const [chapter, setChapter] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const { agenda, sites, access, gifts, travel } = demoLogistics(demo);
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setTimeout(() => {
-      if (chapter === 2) setPlaying(false);
-      else setChapter(chapter + 1);
-    }, 5400);
-    return () => window.clearTimeout(timer);
-  }, [chapter, playing]);
-
-  return (
-    <div className="cine-premiere wed">
-      <header className="cine-poster">
-        <div className="cine-billing">
-          <span>{demo.names} presentan</span>
-          <h2>{demo.title}</h2>
-          <WeddingDate demo={demo} />
-        </div>
-        <div className="cine-theatre">
-          <WeddingPortrait demo={demo} eager />
-          <i aria-hidden="true" />
-          <i aria-hidden="true" />
-        </div>
-      </header>
-      <nav className="cine-reel" aria-label="Cartelera">
-        {["Tráiler", "Estreno", "Entrada"].map((label, index) => (
-          <button
-            key={label}
-            type="button"
-            onClick={(event) => {
-              if (!index) {
-                setPlaying(true);
-                setChapter(0);
-              }
-              focusInvitationSection(
-                event.currentTarget,
-                ["cine-trailer", "datos-cine", "cine-box-office"][index],
-              );
-            }}
-          >
-            <span aria-hidden="true">{["▶", "✦", "▰"][index]}</span> {label}
-          </button>
-        ))}
-      </nav>
-      <section id="cine-trailer" tabIndex={-1} className="cine-montage">
-        <div className="cine-projector">
-          <WeddingPortrait
-            demo={demo}
-            suffix={storyFrames[chapter]}
-            key={chapter}
-          />
-        </div>
-        <div>
-          <p className="cine-invitation">{demo.invitation}</p>
-          <div aria-live="polite" className="cine-scene" key={chapter}>
-            <h3>{demo.moments[chapter][0]}</h3>
-            <p>{demo.moments[chapter][1]}</p>
-          </div>
-          <div
-            className="cine-controls"
-            role="group"
-            aria-label="Reproductor del tráiler"
-          >
-            <button
-              type="button"
-              onClick={() => {
-                if (!playing && chapter === 2) setChapter(0);
-                setPlaying(!playing);
-              }}
-            >
-              {playing ? "Ⅱ Pausar" : "▶ Ver tráiler"}
-            </button>
-            {demo.moments.map(([label], index) => (
-              <button
-                key={label}
-                aria-label={label}
-                type="button"
-                aria-pressed={chapter === index}
-                onClick={() => {
-                  setPlaying(false);
-                  setChapter(index);
-                }}
-              >
-                0{index + 1}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section
-        className="cine-listings"
-        id="datos-cine"
-        aria-label="Datos del evento"
-        tabIndex={-1}
-      >
-        <div className="cine-ticket-title">
-          <h3>Itinerario</h3>
-          <WeddingDate demo={demo} />
-          <Calendar demo={demo} />
-        </div>
-        <div className="cine-tickets">
-          {sites.map((site) => (
-            <article key={site.name}>
-              <div className="cine-ticket-stub">
-                <span>{site.title}</span>
-                <Time date={site.arrival} />
-              </div>
-              <h4>{site.name}</h4>
-              <p>
-                {site.area} · {demo.city}
-              </p>
-              <Directions demo={demo} site={site} />
-              <ol>
-                {agenda
-                  .filter((slot) => slot.site.name === site.name)
-                  .map(({ date, label }) => (
-                    <li key={label}>
-                      <Time date={date} /> {label}
-                    </li>
-                  ))}
-              </ol>
-            </article>
-          ))}
-        </div>
-        <div className="cine-notes">
-          <p>
-            {access} {travel}
-          </p>
-          <p>
-            <b>Vestuario del estreno</b> · {demo.dress} {gifts}
-          </p>
-        </div>
-        <button
-          type="button"
-          className="cine-to-ticket"
-          onClick={(event) =>
-            focusInvitationSection(event.currentTarget, "cine-box-office")
-          }
-        >
-          Pasar a la taquilla →
-        </button>
-      </section>
-      <DemoGallery demo={demo} />
-      <section className="cine-counter" id="cine-box-office" tabIndex={-1}>
-        <div>
-          <p>Taquilla de la función</p>
-          <h3>En primera fila.</h3>
-          <button
-            type="button"
-            onClick={(event) =>
-              focusInvitationSection(event.currentTarget, "rsvp-cine")
-            }
-          >
-            Reservar mi entrada
-          </button>
-          <Countdown demo={demo} />
-        </div>
-        <DemoConfirmation demo={demo} />
-      </section>
-    </div>
-  );
-}
+export { Cinema } from "./CinemaWedding";
+export { Fold } from "./PaperWedding";
 
 export function Tide({ demo }: DemoProps) {
-  const [phase, setPhase] = useState(1);
+  const [position, setPosition] = useState(50);
+  const phase = Math.round(position / 50);
+  const night = Math.max(0, (position - 46) / 54);
+  const sunset = Math.min(1, position / 50);
+  const horizon = {
+    "--sun-x": `${10 + position * 0.8}%`,
+    "--sun-y": `${25 + Math.sin((position * Math.PI) / 100) * 45}%`,
+    "--moon": night,
+    "--sea-level": `${16 + position * 0.22}%`,
+    "--sky": `color-mix(in srgb, color-mix(in srgb, #d7e9db, #ebb187 ${sunset * 100}%), #342f52 ${night * 100}%)`,
+    "--sea": `color-mix(in srgb, color-mix(in srgb, #32696c, #8e5c64 ${sunset * 100}%), #201f3a ${night * 100}%)`,
+  } as CSSProperties;
   const { agenda, sites, access, travel, gifts } = demoLogistics(demo);
   return (
-    <div className={"coast wed sea-" + phase}>
+    <div className={"coast wed sea-" + phase} style={horizon}>
       <header className="coast-sky">
         <div className="coast-horizon" aria-hidden="true">
           <i />
@@ -255,16 +54,29 @@ export function Tide({ demo }: DemoProps) {
           <p>{demo.invitation}</p>
           <div className="coast-sundial" aria-hidden="true">
             <i />
+            <div className="coast-waterline">
+              <span />
+              <svg viewBox="0 0 600 60" preserveAspectRatio="none">
+                {[0, 1, 2].map((index) => (
+                  <path
+                    key={index}
+                    d="M0 8 Q25 -3 50 8 T100 8 T150 8 T200 8 T250 8 T300 8 T350 8 T400 8 T450 8 T500 8 T550 8 T600 8 V60 H0Z"
+                  />
+                ))}
+              </svg>
+            </div>
           </div>
           <label>
             Desliza desde el sol hasta la luna
             <input
               type="range"
               min="0"
-              max="2"
+              max="100"
               aria-valuetext={demo.moments[phase][0]}
-              value={phase}
-              onChange={(event) => setPhase(event.currentTarget.valueAsNumber)}
+              value={position}
+              onChange={(event) =>
+                setPosition(event.currentTarget.valueAsNumber)
+              }
             />
           </label>
           <div className="coast-times">
@@ -273,7 +85,7 @@ export function Tide({ demo }: DemoProps) {
                 type="button"
                 aria-pressed={i === phase}
                 key={title}
-                onClick={() => setPhase(i)}
+                onClick={() => setPosition(i * 50)}
               >
                 {title}
               </button>
@@ -361,7 +173,10 @@ export function Letters({ demo }: DemoProps) {
             </span>
             <span className="post-front" />
             <span className="post-flap" />
-            <span className="post-seal">P·N</span>
+            <span className="post-seal">
+              <span>P·N</span>
+              <span>P·N</span>
+            </span>
           </span>
           <span className="post-label">
             {open ? "Cerrar el sobre" : "Romper el sello"}
@@ -462,6 +277,15 @@ export function Mountain({ demo }: DemoProps) {
                 d="M20 152 Q100 200 119 129 T236 98 Q264 115 274 30"
                 pathLength="100"
               />
+              <path
+                d="M20 152 Q100 200 119 129 T236 98 Q264 115 274 30"
+                pathLength="100"
+                className="trail-traveller"
+              />
+              <g className="trail-relief">
+                <path d="M15 66L45 17L75 66ZM55 32L64 21L96 66H75M31 40L40 38L45 43L50 37L61 43" />
+                <path d="M192 180L227 125L260 180ZM243 151L254 130L286 180H260M213 148L223 144L228 149L233 142L239 145" />
+              </g>
             </svg>
             {demo.moments.map(([name], i) => (
               <button
@@ -474,6 +298,9 @@ export function Mountain({ demo }: DemoProps) {
               </button>
             ))}
           </div>
+          <p className="trail-fieldbook" aria-live="polite">
+            <span>0{stop + 1} / 03</span> {demo.moments[stop][1]}
+          </p>
           <Jump to="datos-cordillera">Ver mapa de llegada ↗</Jump>
         </aside>
         <section className="trail-log" aria-label="Cuaderno de ruta">
@@ -481,7 +308,15 @@ export function Mountain({ demo }: DemoProps) {
           <div key={stop} className="trail-excerpt">
             <div aria-live="polite">
               <h3>{demo.moments[stop][0]}</h3>
-              <p>{demo.moments[stop][1]}</p>
+              <p>
+                {
+                  [
+                    "Entre las casas de colores de Salento.",
+                    "Un respiro en la subida.",
+                    "El lugar que escogimos para decir que sí.",
+                  ][stop]
+                }
+              </p>
             </div>
             <WeddingPortrait demo={demo} suffix={storyFrames[stop]} />
           </div>
@@ -538,6 +373,7 @@ export function Vinyl({ demo }: DemoProps) {
   const [spinning, setSpinning] = useState(false);
   const [error, setError] = useState("");
   const playerRef = useRef<HTMLAudioElement | null>(null);
+  const pendingTrack = useRef<number | null>(null);
   const sleeve = useRef<HTMLDivElement>(null);
   const {
     agenda,
@@ -552,10 +388,28 @@ export function Vinyl({ demo }: DemoProps) {
     if (!audio) return;
     playerRef.current = audio;
     const reflect = () => setSpinning(!audio.paused);
+    const cue = () => {
+      if (pendingTrack.current === null || !Number.isFinite(audio.duration))
+        return;
+      audio.currentTime = (audio.duration * pendingTrack.current) / 3;
+      pendingTrack.current = null;
+    };
+    const followGroove = () => {
+      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      const progress = audio.currentTime / audio.duration;
+      setTrack(Math.min(2, Math.floor(progress * 3)));
+      sleeve.current?.style.setProperty("--groove", `${5 + progress * 20}deg`);
+    };
+    audio.addEventListener("loadedmetadata", cue);
+    audio.addEventListener("timeupdate", followGroove);
+    audio.addEventListener("seeked", followGroove);
     audio.addEventListener("play", reflect);
     audio.addEventListener("playing", reflect);
     audio.addEventListener("pause", reflect);
     return () => {
+      audio.removeEventListener("loadedmetadata", cue);
+      audio.removeEventListener("timeupdate", followGroove);
+      audio.removeEventListener("seeked", followGroove);
       audio.removeEventListener("play", reflect);
       audio.removeEventListener("playing", reflect);
       audio.removeEventListener("pause", reflect);
@@ -571,10 +425,15 @@ export function Vinyl({ demo }: DemoProps) {
     }
     try {
       setError("");
+      if (!toggle) {
+        if (Number.isFinite(player.duration))
+          player.currentTime = (player.duration * index) / 3;
+        else pendingTrack.current = index;
+      }
       if (player.paused) await player.play();
-      if (!toggle && Number.isFinite(player.duration))
-        player.currentTime = (player.duration * index) / 3;
-    } catch {
+    } catch (reason) {
+      if (reason instanceof DOMException && reason.name === "AbortError")
+        return;
       setSpinning(false);
       setError("Activa el sonido de tu navegador para escuchar el disco.");
     }
@@ -603,7 +462,9 @@ export function Vinyl({ demo }: DemoProps) {
             <span className="lp-spin" aria-hidden="true">
               <b>S + T</b>
             </span>
-            <span className="lp-arm" aria-hidden="true" />
+            <span className="lp-arm" aria-hidden="true">
+              <i key={track} />
+            </span>
             <span className="lp-play">
               {spinning ? "Ⅱ Pausar el disco" : "▶ Escuchar el disco"}
             </span>
@@ -618,7 +479,13 @@ export function Vinyl({ demo }: DemoProps) {
                 onClick={() => void turntable(index)}
               >
                 <span>{name}</span>
-                <i aria-hidden="true">▮▮▮▮</i>
+                <i aria-hidden="true">
+                  <b />
+                  <b />
+                  <b />
+                  <b />
+                  <b />
+                </i>
               </button>
             ))}
             <p aria-live="polite">{error || demo.moments[track][1]}</p>
@@ -708,10 +575,25 @@ export function Newspaper({ demo }: DemoProps) {
             {edition ? "Volver a la portada" : "Leer la edición extra"}{" "}
             <span aria-hidden="true">↝</span>
           </button>
-          <div className="gazette-extra" id="gazette-extra" hidden={!edition}>
-            <WeddingPortrait demo={demo} suffix="-story-1" />
-            <blockquote>{demo.moments[1][1]}</blockquote>
-            <WeddingPortrait demo={demo} suffix="-story-2" />
+          <div
+            className="gazette-insert"
+            id="gazette-extra"
+            aria-hidden={!edition}
+            inert={!edition}
+          >
+            <div>
+              <div className="gazette-extra">
+                <header>
+                  <b>Edición extra</b> La crónica del domingo
+                </header>
+                <div>
+                  <WeddingPortrait demo={demo} suffix="-story-1" />
+                  <blockquote>{demo.moments[1][1]}</blockquote>
+                  <WeddingPortrait demo={demo} suffix="-story-2" />
+                </div>
+                <footer>Camila &amp; Leo · Sociedad · 02</footer>
+              </div>
+            </div>
           </div>
         </section>
         <aside
@@ -757,6 +639,70 @@ export function Newspaper({ demo }: DemoProps) {
   );
 }
 
+function PlaceSetting({ course }: { course: number }) {
+  return (
+    <svg className="supper-setting" viewBox="0 0 160 160" fill="none">
+      <g
+        className="supper-serving"
+        stroke="#8a431c"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      >
+        {course === 0 ? (
+          [0, 120, 240].map((angle) => (
+            <g key={angle} transform={`rotate(${angle},80,80)`}>
+              <ellipse cx="80" cy="43" rx="28" ry="18" fill="#c68443" />
+              <ellipse cx="80" cy="39" rx="28" ry="18" fill="#ffcc7f" />
+              <g fill="#d45137">
+                <circle cx="68" cy="40" r="9" />
+                <circle cx="82" cy="35" r="9" />
+                <circle cx="85" cy="46" r="7" />
+              </g>
+              <path d="M77 44Q82 26 103 29Q93 47 77 44Z" fill="#4c7843" />
+            </g>
+          ))
+        ) : course === 1 ? (
+          <>
+            <ellipse cx="80" cy="80" rx="64" ry="57" fill="#eba34d" />
+            {[0, 60, 120, 180, 240, 300].map((angle) => (
+              <g key={angle} transform={`rotate(${angle},80,80)`}>
+                <path d="M80 80Q34 46 85 26Q116 44 80 80Z" fill="#ffdc97" />
+                <path d="M80 76Q62 47 95 36Q98 60 80 76Z" fill="#759154" />
+                <circle cx="80" cy="60" r="6" fill="#b73020" />
+              </g>
+            ))}
+          </>
+        ) : (
+          <>
+            <path d="M20 49H139V97Q116 151 20 118Z" fill="#b97736" />
+            <path d="M20 49L139 97V109L20 81Z" fill="#fff3d4" />
+            <path d="M20 49Q38 11 102 29L139 97L20 49Z" fill="#fff0b1" />
+            <path d="M46 36Q73 61 103 37Q71 6 46 36Z" fill="#f69c23" />
+            <path d="M64 106Q88 125 116 108Q81 79 64 106Z" fill="#e68022" />
+            <path d="M55 47Q64 22 77 22Q81 45 55 47Z" fill="#3a7748" />
+          </>
+        )}
+      </g>
+      <g
+        className="supper-dome"
+        fill="#b98f54"
+        stroke="#674729"
+        strokeWidth="2"
+      >
+        <circle cx="80" cy="80" r="76" />
+        <circle cx="80" cy="80" r="66" fill="#dfc08c" />
+        <path
+          d="M25 61A59 59 0 0 1 100 25"
+          strokeWidth="6"
+          stroke="#fff6dd"
+          strokeLinecap="round"
+        />
+        <circle cx="80" cy="80" r="12" />
+      </g>
+    </svg>
+  );
+}
+
 export function Dinner({ demo }: DemoProps) {
   const [course, setCourse] = useState(0);
   const {
@@ -788,7 +734,10 @@ export function Dinner({ demo }: DemoProps) {
       >
         <div className="supper-table">
           <div className="supper-plate" aria-hidden="true">
-            <span>{["I", "II", "III"][course]}</span>
+            <span>
+              {["I", "II", "III"][course]}
+              <PlaceSetting course={course} key={course} />
+            </span>
           </div>
           <WeddingPortrait
             demo={demo}
@@ -811,11 +760,16 @@ export function Dinner({ demo }: DemoProps) {
                   <Time date={agenda[i].date} />
                 </button>
                 <p>{agenda[i].label}</p>
-                {course === i && (
-                  <p className="supper-recipe" aria-live="polite">
-                    {text}
-                  </p>
-                )}
+                <div className="supper-fold" aria-hidden={course !== i}>
+                  <div>
+                    {i === course && (
+                      <div className="supper-tasting" aria-hidden="true">
+                        <PlaceSetting course={i} />
+                      </div>
+                    )}
+                    <p className="supper-recipe">{text}</p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
@@ -845,111 +799,6 @@ export function Dinner({ demo }: DemoProps) {
   );
 }
 
-export function Fold({ demo }: DemoProps) {
-  const [fold, setFold] = useState(0);
-  const {
-    agenda,
-    sites: [site],
-    access,
-    gifts,
-  } = demoLogistics(demo);
-  return (
-    <div className={"crane wed sheet-" + fold}>
-      <header className="crane-cover">
-        <div className="crane-bird" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-        </div>
-        <span>{demo.names}</span>
-        <h2>{demo.title}</h2>
-        <WeddingDate demo={demo} />
-        <p>{demo.invitation}</p>
-      </header>
-      <section className="crane-folds" aria-label="Pliegues">
-        <div className="crane-paper" key={fold}>
-          <WeddingPortrait
-            demo={demo}
-            eager={fold === 0}
-            suffix={["", "-story-1", "-story-2"][fold]}
-          />
-          <article aria-live="polite">
-            <h3>{demo.moments[fold][0]}</h3>
-            <p>{demo.moments[fold][1]}</p>
-            {fold === 1 && <Countdown demo={demo} />}
-            {fold === 2 && (
-              <button
-                type="button"
-                onClick={(event) =>
-                  focusInvitationSection(event.currentTarget, "rsvp-origami")
-                }
-              >
-                Dejo mi grulla
-              </button>
-            )}
-          </article>
-        </div>
-        <nav className="crane-bookmark" aria-label="Pasar por los pliegues">
-          <button
-            type="button"
-            disabled={!fold}
-            onClick={() => setFold(fold - 1)}
-          >
-            Plegar
-          </button>
-          <span>{fold + 1} / 3</span>
-          <button type="button" onClick={() => setFold((fold + 1) % 3)}>
-            {fold === 2 ? "Volver a plegar" : "Desdoblar"}
-          </button>
-        </nav>
-      </section>
-      <div
-        id="datos-origami"
-        className="crane-cards"
-        role="region"
-        tabIndex={-1}
-        aria-label="Datos del evento"
-      >
-        <section>
-          <WeddingDate demo={demo} />
-          <h3>{site.name}</h3>
-          <p>
-            {site.area} · {demo.city}
-          </p>
-          <Directions demo={demo} site={site} />
-          <p>{access}</p>
-        </section>
-        <section>
-          <h3>El día</h3>
-          {agenda.map(({ date, label }) => (
-            <p key={label}>
-              <Time date={date} /> · {label}
-            </p>
-          ))}
-          <Calendar demo={demo} label="Guardar el día" />
-        </section>
-        <section>
-          <WeddingPortrait demo={demo} detail />
-          <p>
-            {demo.dress} {gifts}
-          </p>
-        </section>
-      </div>
-      <DemoGallery demo={demo} />
-      <div className="crane-keepsake">
-        <DemoConfirmation demo={demo} />
-        <p>
-          Al llegar encontrarás una grulla de papel. Llévala contigo para
-          recordar este día.
-        </p>
-      </div>
-    </div>
-  );
-}
-
 const gems = ["Ámbar", "Esmeralda", "Rubí"];
 export function Glass({ demo }: DemoProps) {
   const [pane, setPane] = useState(0);
@@ -966,6 +815,19 @@ export function Glass({ demo }: DemoProps) {
           <div className="lancet-rose">
             {Array.from({ length: 12 }, (_, i) => (
               <i key={i} style={{ transform: "rotate(" + i * 30 + "deg)" }} />
+            ))}
+          </div>
+          <div className="lancet-prism" key={pane}>
+            {Array.from({ length: 12 }, (_, index) => (
+              <span
+                key={index}
+                style={
+                  {
+                    "--angle": `${index * 30}deg`,
+                    animationDelay: `${index * 40}ms`,
+                  } as CSSProperties
+                }
+              />
             ))}
           </div>
         </div>
@@ -991,6 +853,7 @@ export function Glass({ demo }: DemoProps) {
         </div>
       </header>
       <section className="lancet-piece">
+        <div key={pane + "-ray"} className="lancet-ray" aria-hidden="true" />
         <WeddingPortrait demo={demo} eager />
         <div key={pane} className="lancet-memory" aria-live="polite">
           <WeddingPortrait demo={demo} suffix={storyFrames[pane]} />

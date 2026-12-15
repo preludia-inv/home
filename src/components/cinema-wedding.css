@@ -1,0 +1,392 @@
+/* The three full frames stay on the reel, including while paused. */
+.cine-projector {
+  --play: paused;
+  padding: 1.5rem clamp(1.25rem, 3.2vw, 2.6rem) 0.5rem;
+  width: min(100%, 31.5rem);
+  margin: auto;
+  position: relative;
+  background: #100d11;
+  color: #ffc28c;
+  box-shadow: 0 16px 40px #08030588;
+  border: 1px solid #e0a7794d;
+}
+.cine-projector[data-playing="true"] {
+  --play: running;
+}
+.cine-projector::before,
+.cine-projector::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 5px;
+  width: clamp(8px, 1vw, 14px);
+  background: linear-gradient(#deac7f 45%, transparent 45%) 0 0/100% 22px;
+  opacity: 0.8;
+  animation: cine-spool 0.36s linear infinite var(--play);
+}
+.cine-projector::after {
+  left: auto;
+  right: 5px;
+}
+@keyframes cine-spool {
+  to {
+    background-position: 0 -22px;
+  }
+}
+.cine-gate {
+  overflow: hidden;
+  position: relative;
+  border-radius: 7px;
+  aspect-ratio: 1;
+}
+.cine-film {
+  display: grid;
+  height: 300%;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  transition: transform 0.68s cubic-bezier(0.68, 0, 0.2, 1);
+}
+.cine-film > div {
+  display: grid;
+  align-items: center;
+  background: radial-gradient(#4a2516, #0a0808);
+}
+.wed .cine-film .wedding-portrait[data-frame="story"] {
+  width: 99%;
+}
+.cine-shutter {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg, #ffc78812, transparent 55%);
+  box-shadow: inset 0 0 34px #290e0370;
+}
+.cine-projector[data-playing="true"] .cine-shutter {
+  animation: cine-ignite 0.76s ease-out;
+}
+@keyframes cine-ignite {
+  from {
+    background-color: #ffdaa2aa;
+    box-shadow: inset 0 0 8rem #fff8db;
+  }
+}
+.cine-meter {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font: 0.67rem/1.5 monospace;
+  letter-spacing: 0.1em;
+}
+.cine-meter span:nth-child(2) {
+  flex: 1;
+  height: 2px;
+  background: #c59c6e45;
+}
+.cine-meter span:nth-child(2)::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transform-origin: left;
+  animation: cine-playhead 5.4s linear both var(--play);
+}
+@keyframes cine-playhead {
+  from {
+    transform: scaleX(0);
+  }
+}
+.cine-controls button[aria-pressed="true"] {
+  background: #712633;
+  box-shadow: inset 0 -3px var(--melon);
+}
+.cine-counter {
+  overflow-x: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.45fr);
+  gap: var(--rim);
+  align-items: start;
+  padding: var(--beat) var(--rim);
+  background:
+    radial-gradient(ellipse at 75% 18%, #781e28, transparent 65%),
+    repeating-linear-gradient(90deg, #360d18, #531722 7%, #300913 10%);
+  border-block: 3px double #cc946b;
+}
+.cine-counter > div > p {
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #ffccb2;
+}
+.cine-counter > div h3 {
+  font: var(--serif-large);
+  margin-block: 0.6rem 1.6rem;
+}
+.cine-counter > div button {
+  background: #ffe4b8;
+  color: #571724;
+  border: 4px double #771f26;
+  padding: 0.9rem 1.45rem;
+  border-radius: 0.25rem;
+}
+.cine-counter .route-clock {
+  font-size: 0.84rem;
+}
+.cine-counter .guest-confirmation {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: min(100%, 45rem);
+  margin: auto;
+  --guest-ink: #371219;
+  --guest-paper: #fff4da;
+  --guest-rule: #a88168;
+  --guest-accent: #781f26;
+}
+.cine-admission {
+  container-type: inline-size;
+  min-width: 0;
+}
+.cine-admission summary {
+  list-style: none;
+  color: #ffe4b8;
+  text-align: center;
+  cursor: pointer;
+  padding: 0;
+  background: transparent;
+  filter: drop-shadow(0 11px 9px #12060866);
+}
+.cine-admission summary::-webkit-details-marker {
+  display: none;
+}
+.cine-pass {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(3.15rem, 18cqi, 7.25rem);
+  margin: 2cqi auto;
+  rotate: -2deg;
+  transition: rotate 0.4s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cine-counter:focus .cine-admission:not([open]) .cine-pass {
+    animation: cine-issue 0.84s cubic-bezier(0.22, 0.62, 0.32, 1);
+  }
+}
+@keyframes cine-issue {
+  from {
+    translate: 0 -32%;
+    clip-path: inset(32% 0 0);
+    rotate: 0deg;
+    filter: brightness(0.58);
+  }
+  to {
+    translate: 0 0;
+    clip-path: inset(0);
+    rotate: -2deg;
+    filter: brightness(1);
+  }
+}
+.cine-engraving,
+.cine-stub {
+  --holes: radial-gradient(circle at 0 50%, transparent 3px, #000 3.6px) 0 0 /
+    100% 12px;
+  --join: 100%;
+  mask:
+    var(--holes),
+    radial-gradient(circle at var(--join) 0, transparent 2.6cqi, black 2.8cqi),
+    radial-gradient(
+      circle at var(--join) 100%,
+      transparent 2.6cqi,
+      black 2.8cqi
+    );
+  mask-composite: intersect;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  position: relative;
+}
+.cine-engraving {
+  background:
+    repeating-radial-gradient(
+      ellipse farthest-corner at 50% -25%,
+      transparent 0 4px,
+      #a3591614 5px 6px
+    ),
+    linear-gradient(105deg, #e4b16f, #fff1c8 35%, #f8cf92 90%);
+  color: #621723;
+  padding: 5.5cqi 5cqi;
+  gap: 1.4cqi;
+}
+.cine-engraving::before,
+.cine-stub::before {
+  content: "";
+  position: absolute;
+  inset: 2.4cqi;
+  border: 4px double;
+  outline: 1px solid;
+  outline-offset: 2px;
+  border-radius: 3.5cqi 0;
+  opacity: 0.8;
+}
+.cine-marquee,
+.cine-number {
+  font: bold clamp(0.68rem, 2.15cqi, 0.92rem)/1.2 monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cine-engraving strong {
+  font: 700 10.8cqi/0.98 var(--serif);
+  letter-spacing: -0.045em;
+}
+.cine-engraving em {
+  font: italic 600 clamp(1rem, 4.7cqi, 2rem)/1.05 var(--serif);
+  color: #531725;
+}
+.cine-showtime,
+.cine-patron {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 1rem;
+  justify-content: space-evenly;
+  font-size: clamp(0.76rem, 2.6cqi, 1rem);
+  line-height: 1.35;
+}
+.cine-showtime {
+  border-block: 1px solid;
+  font-weight: 800;
+  padding-block: 1.45cqi;
+}
+.cine-patron b {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.cine-stub {
+  --holes: radial-gradient(circle at 100% 50%, transparent 3px, #000 3.6px) 0
+    0 / 100% 12px;
+  --join: 0%;
+  color: #ffe5a8;
+  background: repeating-linear-gradient(45deg, #a32728 0 3px, #9e2426 3px 5px);
+  border-inline-start: 2px dashed #481222;
+  padding-block: 5cqi;
+  font: 800 clamp(0.68rem, 2.6cqi, 1.1rem)/1 monospace;
+  transform-origin: left bottom;
+  transition: transform 0.55s cubic-bezier(0.25, 0.7, 0.2, 1);
+}
+.cine-stub svg {
+  width: 9cqi;
+}
+.cine-stub > span {
+  font-size: clamp(0.58rem, 2.3cqi, 1rem);
+}
+.cine-stub::before {
+  border-width: 1px;
+  outline: none;
+  border-radius: 0;
+}
+.cine-stub b {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.14em;
+  font-size: clamp(0.95rem, 4cqi, 1.6rem);
+}
+.cine-mark {
+  position: absolute;
+  right: 1%;
+  top: 28%;
+  display: grid;
+  place-items: center;
+  width: 16cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font: 800 2.6cqi/1 monospace;
+  white-space: nowrap;
+  border: 3px double;
+  outline: 1px dashed;
+  outline-offset: 2px;
+  rotate: -18deg;
+  opacity: 0;
+}
+.cine-admission[open] .cine-pass {
+  rotate: 0deg;
+}
+.cine-admission[open] .cine-stub {
+  transform: translate(-14%, 23%) rotate(3deg);
+  opacity: 0;
+  animation: cine-tear 0.82s both;
+}
+@keyframes cine-tear {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  40% {
+    transform: perspective(480px) rotateY(-38deg) rotate(2deg);
+    opacity: 1;
+  }
+  67% {
+    transform: translate(6%, 6%) rotate(-4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-14%, 23%) rotate(3deg);
+    opacity: 0;
+  }
+}
+.cine-admission[open] .cine-mark {
+  opacity: 1;
+  animation: cine-stamp 0.3s 0.72s both;
+}
+@keyframes cine-stamp {
+  from {
+    scale: 1.6;
+    opacity: 0;
+  }
+  70% {
+    scale: 0.87;
+  }
+}
+.cine-tear {
+  display: block;
+  margin-block: 1.45rem 0.9rem;
+  font-size: 0.87rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+.cine-admission:not([open]) .cine-tear span + span,
+.cine-admission[open] .cine-tear span:first-child {
+  display: none;
+}
+.cine-reservation {
+  background: var(--guest-paper);
+  padding: clamp(1rem, 5cqi, 2.6rem);
+  box-shadow: 0 0.5rem 1.45rem #22030955;
+  border-top: 4px double #66202a;
+}
+@media (max-width: 840px) {
+  .cine-counter {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    gap: 1rem;
+  }
+  .cine-counter .route-clock {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cine-projector::before,
+  .cine-projector::after,
+  .cine-shutter,
+  .cine-admission[open] :is(.cine-mark, .cine-stub) {
+    animation: none !important;
+  }
+  .cine-film,
+  .cine-pass,
+  .cine-stub {
+    transition: none;
+  }
+  .cine-meter span:nth-child(2)::after {
+    display: none;
+  }
+}

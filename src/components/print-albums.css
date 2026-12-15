@@ -176,16 +176,17 @@
   background: #fffcf3;
   padding: clamp(6px, 1.2cqi, 14px);
   text-align: center;
-  animation: pressed-leaf 0.55s ease-out;
   box-shadow: 0 12px 30px #24362019;
 }
 .botanical-index figure img {
+  animation: pressed-leaf 0.6s ease-out;
+  transform-origin: left;
   max-height: min(49vh, 430px);
 }
 @keyframes pressed-leaf {
   from {
     opacity: 0.45;
-    transform: perspective(800px) rotateY(-22deg);
+    transform: perspective(800px) rotateY(22deg);
   }
 }
 .demo-album .botanical-index > div {
@@ -310,25 +311,54 @@
 .tableside-prints > button img {
   box-shadow: 0 0 60px #e285391f;
 }
-.folding-prints {
-  grid-template-columns: 1fr 1fr;
-  max-width: 610px;
-  margin-inline: auto;
-  perspective: 800px;
+.demo-album .folding-prints {
+  width: min(92%, 34rem);
+  margin: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  perspective: 1300px;
+  transition: width 0.84s ease-in-out;
+  background: #ede5d8;
+  box-shadow: 0 11px 23px #441c0e30;
 }
 .folding-prints[data-unfolded="true"] {
-  grid-template-columns: 1fr 2.8fr 1fr;
-  max-width: 100%;
+  width: 49%;
 }
-.folding-prints > div {
+.demo-album .folding-prints > div {
+  align-self: stretch;
+  grid-row: 1;
+  padding: 1.4cqi;
+}
+.folding-prints .print-inside {
+  grid-column: 1 / -1;
   grid-template-columns: 1fr 1fr;
-  transform-origin: left;
-  animation: open-print 0.55s ease-out;
 }
-@keyframes open-print {
-  from {
-    transform: rotateY(-85deg);
-  }
+.folding-prints .print-wing {
+  grid-column: 1;
+  background: linear-gradient(90deg, #eedacc, #fffcf4 15%);
+  transform-origin: left;
+  transform: rotateY(0deg);
+  transition: transform 0.84s ease-in-out;
+  box-shadow: 1px 0 5px #441c0e26;
+}
+.folding-prints .print-wing:last-child {
+  grid-column: 2;
+  transform-origin: right;
+  background: linear-gradient(-90deg, #eedacc, #fffcf4 15%);
+}
+.folding-prints[data-unfolded="true"] .print-wing {
+  transform: rotateY(-180deg);
+}
+.folding-prints[data-unfolded="true"] .print-wing:last-child {
+  transform: rotateY(180deg);
+}
+/* Keep both prints upright when their paper backs become the front. */
+.folding-prints .print-wing img {
+  transition: scale 0.84s steps(2, jump-none);
+  scale: 1 1;
+}
+.folding-prints[data-unfolded="true"] .print-wing img {
+  scale: -1 1;
 }
 .demo-album button.fold-photos {
   justify-self: center;
@@ -336,16 +366,6 @@
   color: var(--scene-paper-ink);
   border: 0;
   padding-inline: 1.4rem;
-}
-.folding-prints button {
-  transform: rotateY(-14deg);
-  transition: transform 0.4s;
-}
-.folding-prints button:nth-child(even) {
-  transform: rotateY(14deg);
-}
-.folding-prints button:hover {
-  transform: none;
 }
 .window-prints > div {
   padding: 0.65rem;
@@ -370,7 +390,7 @@
   box-shadow: 0 0 14px #dfbaff40;
 }
 .demo-album .scoreboard-prints > div,
-.demo-album .booth-prints > .photo-strip {
+.demo-album .booth-prints .photo-strip {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .demo-album .scoreboard-prints button {
@@ -413,11 +433,23 @@
 .specimen-prints button:last-child {
   rotate: -7deg;
 }
-.cassette-prints {
-  grid-template-columns: 1fr minmax(90px, 0.6fr) 1fr;
+.demo-album .cassette-prints {
+  width: 100%;
   max-width: 690px;
   margin: auto;
-  animation: tape-side 0.45s ease-out;
+  perspective: 3100px;
+}
+.cassette-case .cassette-face {
+  display: grid;
+  grid-area: 1 / 1;
+  align-self: stretch;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 6%;
+  padding: 5%;
+  backface-visibility: hidden;
+  transition: transform 0.84s cubic-bezier(0.53, 0, 0.23, 1);
+  border-radius: 9px;
   background: repeating-linear-gradient(
     165deg,
     #f3b463 0 22px,
@@ -425,14 +457,24 @@
     #694796 44px 66px
   );
   border: 7px double #211133;
-  padding: 4%;
+}
+.cassette-face:nth-child(2) {
+  transform: rotateX(180deg);
+  background-position: center -24px;
+}
+[data-side="B"] .cassette-face:first-child {
+  transform: rotateX(-180deg);
+}
+[data-side="B"] .cassette-face:nth-child(2) {
+  transform: rotateX(0deg);
 }
 .cassette-prints img {
-  animation: tape-side 0.45s ease-out;
   outline: 4px solid #211133;
 }
 .demo-album .cassette-prints button:not(.album-print) {
-  display: grid;
+  justify-self: center;
+  align-items: center;
+  display: flex;
   justify-items: center;
   gap: 6px;
   color: #fff2df;
@@ -445,12 +487,6 @@
 .cassette-prints button span {
   font-size: 2rem;
   font-weight: 800;
-}
-@keyframes tape-side {
-  from {
-    opacity: 0.4;
-    transform: perspective(600px) rotateX(-42deg);
-  }
 }
 .comic-prints {
   grid-template-columns: 1fr 1fr;
@@ -483,12 +519,21 @@
 .booth-prints {
   grid-template-columns: 0.8fr 1.75fr;
 }
-.demo-album .booth-prints > .photo-strip {
-  animation: develop-print 0.95s ease-out;
+.demo-album .booth-output {
+  padding: 0 6% 1rem;
+  border-top: 8px solid #3a1820;
+  box-shadow: 0 -4px #ffadd5;
+  overflow: hidden;
+}
+.demo-album .booth-prints .photo-strip {
+  display: grid;
+  align-items: center;
+  animation: develop-print 1.45s ease-out;
+  transform-origin: 50% 0;
   gap: 6px;
   background: #fff5ee;
   padding: 10px;
-  rotate: -3deg;
+  rotate: -1deg;
   box-shadow: 0 13px 20px #27071d36;
 }
 .demo-album .booth-prints .album-print {
@@ -506,8 +551,12 @@
 }
 @keyframes develop-print {
   from {
-    translate: 0 -1rem;
-    filter: grayscale(1) brightness(0.15);
+    translate: 0 -100%;
+    filter: grayscale(1) brightness(1.8);
+  }
+  55% {
+    translate: 0 -3%;
+    filter: grayscale(1) brightness(1.18);
   }
 }
 .forest-prints {
@@ -582,21 +631,8 @@
   .booth-prints {
     grid-template-columns: 1fr;
   }
-  .demo-album .folding-prints[data-unfolded="true"] {
-    grid-template-columns: 1fr 1fr;
-  }
-  .folding-prints > div {
-    grid-area: 2/1/3/3;
-  }
-  .cassette-prints {
-    grid-template-columns: 1fr 1fr;
-  }
   .demo-album .cassette-prints button:not(.album-print) {
-    grid-area: 2/1/3/3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3px;
+    padding: 0.55rem 1rem;
   }
   .cassette-prints button span {
     font-size: 1.2rem;
