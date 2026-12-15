@@ -614,7 +614,7 @@
 }
 .rivera-stage p {
   max-width: 32ch;
-  margin: auto;
+  margin: 0.75rem auto 0;
   line-height: 1.55;
 }
 .rivera-toss {

@@ -479,6 +479,7 @@ function RooftopBar({
   onMix,
 }: DemoProps & { flavour: number; onMix: (next: number) => void }) {
   const [cheers, setCheers] = useState(0);
+  const [serving, setServing] = useState(0);
   return (
     <section
       id="brindis-barra"
@@ -507,6 +508,7 @@ function RooftopBar({
               style={{ "--base": mixers[i] } as CSSProperties}
               onClick={() => {
                 onMix(i);
+                setServing((n) => n + 1);
                 setCheers(0);
               }}
             >
@@ -518,7 +520,7 @@ function RooftopBar({
       </header>
       <div className="azotea-barware">
         <svg
-          key={flavour}
+          key={serving}
           viewBox="0 0 380 270"
           aria-hidden="true"
           className="azotea-coupe"

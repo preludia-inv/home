@@ -134,6 +134,11 @@ test("guest decisions reach the sample RSVP only while attending", async ({
   expect(role).toBeTruthy();
   await expect(message).toContainText(role, { ignoreCase: true });
   await page.goto("./demos/brindis/");
+  const glasses = page.locator(".azotea-coupe");
+  const firstPour = await glasses.elementHandle();
+  await press(page, "Maracuyá");
+  await expect(glasses).toBeVisible();
+  expect(await firstPour!.evaluate((el) => el.isConnected)).toBe(false);
   await press(page, "Jamaica", "Chocar las copas");
   await expect(message).toContainText(/jamaica/i);
   await press(page, "Brindar otra vez");
@@ -155,6 +160,18 @@ test("the model, graduation cap and watch respond to a complete sequence", async
     page.getByRole("button", { name: "Levantar los muros" }),
   ).toBeVisible();
   await page.goto("./demos/birrete/");
+  const cap = page.locator(".rivera-stage button");
+  await cap.focus();
+  expect(
+    await cap.evaluate((button) => {
+      const style = getComputedStyle(button);
+      const edge =
+        button.getBoundingClientRect().bottom +
+        parseFloat(style.outlineWidth) +
+        parseFloat(style.outlineOffset);
+      return button.nextElementSibling!.getBoundingClientRect().top - edge;
+    }),
+  ).toBeGreaterThan(0);
   await press(
     page,
     "Pasar la borla a la izquierda",
