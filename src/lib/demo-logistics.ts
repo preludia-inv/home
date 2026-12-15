@@ -25,6 +25,49 @@ type LogisticsFixture = {
 // Offsets are minutes relative to the first main itinerary item in demos.ts.
 // The addresses identify real venues; all times, plans and celebrations are fictional.
 const fixtures = {
+  plano: {
+    minutes: [0, 45, 120],
+    area: "Avenida Carrera 60 #57-60 · Parque Simón Bolívar",
+    access:
+      "Nos vemos junto a la rampa de la entrada. Busca a mi familia con las cintas azules.",
+    gifts:
+      "Para mi primer estudio quiero enmarcar tus buenos deseos. Tráelos escritos a mano.",
+  },
+  birrete: {
+    minutes: [0, 45, 120],
+    area: "Carrera 7 #22-47 · Las Nieves",
+    access:
+      "Entra por la carrera Séptima y busca a mi hermana en el vestíbulo.",
+    gifts:
+      "Una frase tuya para leer antes de mi primera consulta será el mejor regalo.",
+  },
+  reloj: {
+    minutes: [0, 45, 100],
+    area: "Carrera 43A #27A Sur-11 · Avenida Fernando González",
+    access:
+      "En la entrada al jardín encontrarás el camino marcado con rosas amarillas.",
+    gifts:
+      "Trae una foto de un día que hayamos compartido para sumarla al álbum familiar.",
+  },
+  brindis: {
+    minutes: [0, 60, 120],
+    area: "Carrera 44 #19A-100 · Ciudad del Río",
+    access:
+      "Nos esperan en el vestíbulo del museo para subir juntos a la terraza.",
+    gifts: "Regálanos una canción para nuestro próximo baile.",
+  },
+  mantel: {
+    minutes: [0, 45, 105],
+    area: "Calle 73 #51D-14 · Carabobo Norte",
+    access:
+      "Llega por la estación Universidad y busca el mantel de cuadros rojos en la entrada. Si llueve nos encontramos bajo techo en la cafetería.",
+  },
+  tablero: {
+    minutes: [0, 30, 90],
+    area: "Calle 11 #5-60 · La Candelaria",
+    access:
+      "Nos encontramos en el patio junto a la entrada de la calle 11. Busca un dado naranja sobre la mesa.",
+  },
   jardin: {
     minutes: [0, 60, 150],
     area: "Avenida Calle 63 #68-95 · Engativá",

@@ -1,6 +1,8 @@
 # Fotografía de las demos de Preludia
 
-El portafolio incluye 20 retratos de personas ficticias y 20 escenas de ambiente. Se generaron con ImageGen integrado y se exportaron como WebP en `public/images/portraits/`. Los archivos con sufijo `-thumb` son versiones ligeras para el catálogo. Se recortaron las hojas de contacto en archivos independientes. Las imágenes representan conceptos de diseño y no documentan eventos reales.
+El portafolio incluye 26 invitaciones con protagonistas ficticios. Las imágenes se generaron con ImageGen integrado y se exportaron como WebP en `public/images/portraits/`. Los archivos con sufijo `-thumb` son versiones ligeras para el catálogo. Se recortaron las hojas de contacto en archivos independientes. Las imágenes representan conceptos de diseño y no documentan eventos reales.
+
+La ampliación de grados, aniversarios y reuniones incorpora 24 fotografías originales en seis series de cuatro imágenes. Cada serie combina una portada, dos momentos de la historia y un detalle del evento. Los temas son arquitectura, medicina, bodas de oro, una terraza al atardecer, un pícnic y una noche de juegos. Los regalos usan ilustraciones propias. Las portadas de redes están en `public/images/social/`.
 
 ## garden
 

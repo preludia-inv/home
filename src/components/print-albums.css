@@ -576,6 +576,40 @@
   grid-column: 3;
   grid-row: 1/3;
 }
+.draft-album {
+  background: linear-gradient(#d3eef11a 1px,transparent 1px) 0 0/19px 19px, linear-gradient(90deg,#d3eef11a 1px,transparent 1px) 0 0/19px 19px;
+  grid-template-columns: 1.3fr 1fr 1fr 1.25fr;
+  padding: 2cqi;
+  outline: 1px solid;
+}
+.demo-album .draft-album img { border: 1px solid; padding: 4px; }
+.degree-album { grid-template-columns: 1fr .9fr 1fr; }
+.degree-album img { outline: 1px solid #c4a67a; outline-offset: 5px; }
+.degree-pair { grid-template-columns: 1fr 1fr; max-width: 34rem; margin: auto; }
+.oval-album { grid-template-columns: 1fr .7fr 1fr; }
+.oval-album img { padding: 5px; border: 4px double #dcb469; }
+.oval-album > div > button:first-child { width: 70%; justify-self:center; }
+.skyline-prints { grid-template-columns:1.35fr .85fr 1fr; }
+.skyline-pair { grid-template-columns: 1fr 1fr; max-width:37rem; margin-inline:auto; }
+.demo-album .skyline-prints > button:nth-child(2) { rotate:4deg; box-shadow:0 0 32px #ec9c5b33 }
+.picnic-prints{grid-template-columns: repeat(4,minmax(0,1fr))}
+.picnic-prints .print-heading { grid-column:1/-1; }
+.demo-route .picnic-prints button.album-print {padding:.55rem;background:#fff9e9;color:#772218;rotate:-3deg;box-shadow:0 6px 10px #25130533}
+.picnic-prints button.album-print:nth-child(odd) {rotate:4deg}
+.picnic-prints .album-print::before{content:"";height:1.2rem;position:absolute;width:36%;top:-.35rem;background:#e2c880b5;rotate:-6deg}
+.score-prints {grid-template-columns:1fr 1fr 1fr;}
+.score-prints>div{grid-template-columns:1fr 1fr;grid-column:1/-1;max-width:32rem;margin:auto}
+.score-prints img{border:4px solid #ffad45;border-radius:14px!important}
+@container (max-width:650px) {
+  .draft-album,.degree-album,.oval-album,.skyline-prints,.picnic-prints,.score-prints{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .draft-album>div,.degree-album .print-heading,.skyline-prints .print-heading,.score-prints .print-heading{grid-area:1/1/2/3}
+  .demo-album .draft-album>div{display:contents}
+  .draft-album .print-heading{grid-column:1/-1}
+  .demo-album .oval-album>div{grid-area:1/1/2/3;grid-template-columns:1fr 1fr}
+  .oval-album .print-heading{grid-column:1/-1;grid-row:1}
+  .oval-album>div>button:first-child { width:100% }
+  .picnic-prints .print-heading{margin-bottom:1rem}
+}
 .recipe-prints {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }

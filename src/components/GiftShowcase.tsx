@@ -1,0 +1,125 @@
+import { asset, config } from "../config";
+import { gifts, giftPath, type Gift } from "../gifts";
+import { giftPrice } from "../pricing";
+import { whatsAppUrl } from "../lib/request";
+import { Icon } from "./Icon";
+import { GiftExperience } from "./gifts";
+import "./gift-showcase.css";
+
+function OrderGift({ gift }: { gift?: Gift }) {
+  const message = [
+    "¡Hola, Preludia! Quiero encargar un regalo digital de " +
+      giftPrice +
+      " COP.",
+    gift && "Me inspiró «" + gift.title + "».",
+    "Es para ___. Me gustaría entregarlo el ___. Mi idea es ___.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const url = whatsAppUrl(config.whatsappNumber, message);
+  if (!url)
+    return (
+      <details>
+        <summary>Preparar mi idea de regalo</summary>
+        <p>
+          WhatsApp no está disponible. Puedes copiar este mensaje y guardarlo
+          para después.
+        </p>
+        <textarea readOnly aria-label="Mensaje del regalo" value={message} />
+      </details>
+    );
+  return (
+    <a
+      className="button button-dark"
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Icon name="whatsapp" />
+      Pedir un regalo por WhatsApp
+    </a>
+  );
+}
+
+export function GiftShowcase() {
+  return (
+    <section id="regalos" className="gift-showcase section-spacing">
+      <div className="section-shell">
+        <div className="gift-lead">
+          <div>
+            <span className="eyebrow">REGALOS DIGITALES</span>
+            <h2>
+              Una sorpresa <em>en un enlace.</em>
+            </h2>
+          </div>
+          <p>
+            Hay historias que se cuentan mejor jugando. Abre estas tres muestras
+            ficticias y descubre lo que podemos crear para alguien especial.
+          </p>
+        </div>
+        <div className="gift-shelf">
+          {gifts.map((g) => (
+            <a
+              key={g.id}
+              href={giftPath(g.id)}
+              aria-label={"Abrir regalo: " + g.title}
+            >
+              <div className="gift-illustration">
+                <img
+                  src={asset("images/gifts/" + g.id + ".webp")}
+                  width={960}
+                  height={720}
+                  alt=""
+                  loading="lazy"
+                />
+                <span>
+                  <Icon name="arrow" />
+                </span>
+              </div>
+              <small>{g.type}</small>
+              <h3>{g.title}</h3>
+              <p>{g.description}</p>
+            </a>
+          ))}
+        </div>
+        <div className="gift-price">
+          <div>
+            <strong>{giftPrice}</strong> COP por regalo
+          </div>
+          <p>
+            Una historia breve con tu dedicatoria, una interacción a medida, una
+            ronda de ajustes y un enlace para compartir. Acordamos contigo la
+            fecha de entrega y el tiempo de publicación.
+          </p>
+          <OrderGift />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function GiftPage({ gift }: { gift: Gift }) {
+  return (
+    <main className="gift-page">
+      <nav aria-label="Regalos de Preludia">
+        <a href={asset("#regalos")}>← Preludia</a>
+        <span>Regalo de muestra</span>
+        <a href="#encargo">Pedir el mío ↓</a>
+      </nav>
+      <GiftExperience id={gift.id} />
+      <footer id="encargo">
+        <span className="eyebrow">REGALOS DIGITALES · {giftPrice} COP</span>
+        <h2>¿A quién quieres sorprender?</h2>
+        <p>
+          Imaginamos una historia con tu dedicatoria y una interacción especial.
+          Incluye una ronda de ajustes. Antes de empezar acordamos las fechas de
+          entrega y publicación.
+        </p>
+        <OrderGift gift={gift} />
+        <a className="underlined-link" href={asset("#regalos")}>
+          Ver todos los regalos
+        </a>
+      </footer>
+    </main>
+  );
+}

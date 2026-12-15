@@ -1,0 +1,1088 @@
+.experience-reloj {
+  --scene-base: #193434;
+  --scene-ink: #fff5d9;
+  --scene-accent: #e9cb8e;
+  --scene-paper: #f5efdd;
+  --scene-paper-ink: #2d3732;
+}
+.experience-brindis {
+  --scene-base: #171228;
+  --scene-ink: #ffefdb;
+  --scene-accent: #ffcf7e;
+  --scene-paper: #ffe9dd;
+  --scene-paper-ink: #381d35;
+}
+.jubilee,
+.azotea {
+  --edge: clamp(1.1rem, 5vw, 5rem);
+  --space-y: clamp(2.8rem, 7vw, 7rem);
+  --side: max(var(--edge), (100% - 70rem) / 2);
+  font-size: clamp(0.95rem, 1.12vw, 1.04rem);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  line-height: 1.56;
+}
+:is(.jubilee, .azotea) :where(div, header, section, aside, article, figure) {
+  min-width: 0;
+}
+:is(.jubilee-afternoon, .azotea-floors article) > time {
+  display: block;
+  text-wrap: balance;
+}
+:is(.jubilee, .azotea) .anniversary-print {
+  width: min(100%, 620px);
+  height: auto;
+  object-fit: contain;
+  margin-inline: auto;
+}
+:is(.jubilee, .azotea) :where(a, button, input, select):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+:is(.jubilee, .azotea) :where(a, button) {
+  transition:
+    color 0.22s,
+    background 0.22s,
+    box-shadow 0.22s,
+    translate 0.22s;
+}
+:is(.jubilee, .azotea) :where(button:enabled, a):active {
+  translate: 0 2px;
+}
+:is(.jubilee, .azotea) .route-clock {
+  justify-content: center;
+  margin-block: 0.5rem 0;
+  font-size: 0.84rem;
+  gap: clamp(0.65rem, 2.8vw, 2.5rem);
+}
+:is(.jubilee, .azotea) .route-clock b {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.7rem, 4vw, 3rem);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.jubilee-kicker,
+.azotea-label {
+  font:
+    750 clamp(0.71rem, 1.2vw, 0.83rem)/1.5 "Manrope Variable",
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+/* Rosa and Hernán · a family heirloom with a hinged lid. */
+.demo-route-reloj .jubilee {
+  color: var(--scene-paper-ink);
+  background: var(--scene-paper);
+  --foil: #815925;
+}
+.jubilee-heirloom {
+  display: grid;
+  align-items: center;
+  gap: 5vw;
+  grid-template-columns: 1.1fr 1fr;
+  padding: var(--space-y) var(--side);
+  background:
+    repeating-linear-gradient(120deg, transparent 0 4px, #ab804008 4px 5px),
+    radial-gradient(ellipse at center, #fffcee 28%, #ebdfc5);
+  position: relative;
+}
+.jubilee-heirloom::before {
+  position: absolute;
+  content: "";
+  inset: calc(var(--edge) * 0.4);
+  border: 1px solid #ac8553;
+  outline: 1px solid #ab813969;
+  outline-offset: 0.22rem;
+  border-radius: clamp(0.5rem, 2.4vw, 2.6rem);
+  pointer-events: none;
+}
+.jubilee-vows {
+  text-align: center;
+}
+.jubilee-vows .jubilee-kicker,
+.jubilee-afternoon > .jubilee-kicker {
+  color: var(--foil);
+}
+.jubilee-vine {
+  width: min(80%, 14rem);
+  display: block;
+  margin: 0.75rem auto;
+  color: var(--foil);
+}
+.jubilee-vows h2 {
+  font: italic 400 clamp(2.75rem, 6.55vw, 6.5rem)/0.94 var(--serif);
+  max-width: 10ch;
+  text-wrap: balance;
+  margin: 0 auto 1rem;
+}
+.jubilee-signature {
+  color: var(--foil);
+  font: 400 clamp(1.7rem, 3.1vw, 2.8rem)/1.1 var(--serif);
+}
+.jubilee-vows > p:not(.jubilee-signature) {
+  max-width: 39ch;
+  line-height: 1.65;
+}
+.jubilee-date {
+  margin-block: 1.7rem 1rem;
+  font-size: 0.9rem;
+}
+.jubilee-vows a,
+.jubilee-afternoon button {
+  display: inline-flex;
+  min-height: 46px;
+  gap: 0.9rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.4rem;
+  background: #234342;
+  color: #fff5d9;
+  border-radius: 2px;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 0.88rem;
+  border: 3px double #e6d5aa;
+}
+.jubilee-vows a:hover,
+.jubilee-program button:hover {
+  box-shadow: 0 4px 16px #54412138;
+  background: #0c2f30;
+}
+.jubilee-heirloom figure {
+  position: relative;
+  margin: 0 auto;
+  padding: 2.2%;
+  border: 5px double #a87b3d;
+  background: linear-gradient(120deg, #e7c391, #fffced, #b28751);
+  box-shadow: 0 15px 35px #432d1730;
+  animation: jubilee-portrait 1.3s cubic-bezier(0.21, 0.93, 0.39, 1) both;
+}
+@keyframes jubilee-portrait {
+  from {
+    opacity: 0.3;
+    transform: translateY(1.5rem) rotate(-2deg);
+  }
+}
+.jubilee-heirloom figcaption {
+  display: grid;
+  align-content: center;
+  place-items: center;
+  color: #4a2b0e;
+  background: conic-gradient(
+    from -20deg,
+    #edda9d,
+    #c59c4a,
+    #fff2ce,
+    #ccaa6f,
+    #e6bf70,
+    #edda9d
+  );
+  border: 1px solid #9c6c2c;
+  box-shadow:
+    inset 0 0 0 3px #efd398,
+    inset 0 0 0 4px #84511e,
+    0 4px 15px #452e175c;
+  width: clamp(4.8rem, 10vw, 8rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: absolute;
+  right: 3%;
+  bottom: -1.3rem;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  letter-spacing: 0.13em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.jubilee-heirloom figcaption b {
+  font: 400 clamp(2.25rem, 5.1vw, 4rem)/0.94 var(--serif);
+  letter-spacing: -0.06em;
+  padding-bottom: 0.2rem;
+}
+.jubilee-history {
+  display: grid;
+  gap: clamp(1rem, 6vw, 6rem);
+  grid-template-columns: 0.95fr 1.05fr;
+  padding: var(--space-y) var(--side);
+  color: #fff3d8;
+  background:
+    radial-gradient(circle at 25% 50%, #38676188, transparent 58%),
+    repeating-linear-gradient(40deg, transparent 0 4px, #fff3c006 4px 5px),
+    #102e30;
+  align-items: center;
+}
+.jubilee-watch {
+  width: min(100%, 28rem);
+  aspect-ratio: 1;
+  position: relative;
+  margin: 17% auto 0;
+  border-radius: 50%;
+  box-shadow: 0 1.5rem 2.4rem #041311ad;
+  perspective: 1500px;
+}
+.jubilee-face {
+  width: 100%;
+  display: block;
+}
+.jubilee-crown {
+  position: absolute;
+  left: 40%;
+  width: 20%;
+  height: 20%;
+  top: -16%;
+  border-radius: 50%;
+  border: 5px solid #dcbb80;
+  box-shadow:
+    inset 0 0 0 2px #936d39,
+    0 0 0 2px #936d39,
+    0 8px 11px #142220;
+  z-index: -1;
+}
+.jubilee-crown::after {
+  position: absolute;
+  content: "";
+  left: 10%;
+  bottom: 13%;
+  height: 45%;
+  width: 80%;
+  border-radius: 24%;
+  border: 1px solid #684419;
+  background: repeating-linear-gradient(
+    90deg,
+    #bf904d 0 2px,
+    #f1d99b 2.5px 3px,
+    #704221 3px 5px
+  );
+}
+.jubilee-index,
+.jubilee-second {
+  transform-origin: 160px 160px;
+}
+.jubilee-index {
+  transition: transform 1.1s cubic-bezier(0.32, 0.03, 0.18, 1.06);
+}
+.jubilee-second {
+  animation: jubilee-tick 60s steps(60) infinite;
+}
+@keyframes jubilee-tick {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.jubilee .jubilee-watch .jubilee-year {
+  position: absolute;
+  width: 19.5%;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  transform: translate(-50%, -50%);
+  font:
+    700 clamp(0.87rem, 2vw, 1.16rem)/1 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.04em;
+  border-radius: 50%;
+  color: #523518;
+  background: #fff6dc;
+}
+.jubilee .jubilee-watch .jubilee-year[aria-pressed="true"] {
+  color: #ffefc1;
+  background: #1e4240;
+  border-radius: 25px;
+  box-shadow: 0 0 0 2px #b18345;
+}
+.jubilee .jubilee-watch .jubilee-year:focus-visible {
+  outline-color: #875624;
+}
+.jubilee .jubilee-lid {
+  position: absolute;
+  width: 98%;
+  height: 98%;
+  left: 1%;
+  top: 1%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  color: #452505;
+  background:
+    repeating-radial-gradient(transparent 0 6px, #92592325 7px 8px),
+    conic-gradient(
+      from 225deg,
+      #efd694,
+      #a16b2f,
+      #eddcaa,
+      #b7803d,
+      #fff0be,
+      #b37e39,
+      #efd694
+    );
+  border: 6px double #855c23;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 7px #fcdda071,
+    inset 0 0 0 8px #643e18ad,
+    inset 0 0 0 14px #f7d79755;
+  transform-origin: left;
+  transition:
+    transform 1.18s cubic-bezier(0.52, 0.01, 0.2, 1),
+    opacity 0.18s;
+  backface-visibility: hidden;
+}
+.jubilee .jubilee-lid:disabled {
+  transform: rotateY(-103deg);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 1.18s cubic-bezier(0.52, 0.01, 0.2, 1),
+    opacity 0.29s 0.56s;
+}
+.jubilee-lid:focus-visible {
+  outline-color: #fff4d0;
+}
+.jubilee-lid .jubilee-vine {
+  width: 60%;
+  margin: 0 auto;
+  color: #583819;
+}
+.jubilee-lid > span {
+  font: italic 400 clamp(3rem, 6.8vw, 6.2rem)/1.2 var(--serif);
+  letter-spacing: -0.05em;
+}
+.jubilee-lid > span > span {
+  font-size: 0.63em;
+}
+.jubilee-lid b {
+  padding: 0.34rem 0.9rem;
+  color: #ffe7ac;
+  background: #674217;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  margin: 0.2rem auto 4%;
+}
+.jubilee-entry .jubilee-kicker {
+  color: #e5c17d;
+}
+.jubilee-entry h3 {
+  color: #f3d198;
+  font: 400 clamp(2.4rem, 5vw, 4.7rem)/0.98 var(--serif);
+  margin: 0.8rem 0 1rem;
+}
+.jubilee-entry p {
+  margin-inline: 0;
+  max-width: 40ch;
+}
+.jubilee-memory {
+  animation: jubilee-memory 0.72s ease-out;
+}
+@keyframes jubilee-memory {
+  from {
+    opacity: 0.16;
+    filter: blur(4px);
+    translate: 0 0.45rem;
+  }
+}
+.jubilee-wind {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.jubilee-wind button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.87rem;
+  color: #ffe5b1;
+  font-weight: 650;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  padding: 0.5rem 0;
+}
+.jubilee-wind button span {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.jubilee-wind button:first-child {
+  background: #ffe5b1;
+  color: #163030;
+  border-radius: 4px;
+  text-decoration: none;
+  padding-inline: 0.95rem;
+}
+.jubilee-wind button:first-child:focus-visible {
+  outline-color: #ffe5b1;
+}
+.jubilee-afternoon {
+  text-align: center;
+  padding: var(--space-y) var(--side);
+}
+.jubilee-afternoon h3 {
+  font-size: clamp(2.1rem, 5.65vw, 4.7rem);
+  margin: 0.7rem auto;
+}
+.jubilee-afternoon .wed-directions {
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.jubilee-program {
+  display: grid;
+  gap: clamp(1rem, 4vw, 3.5rem);
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  text-align: left;
+  padding: clamp(0.9rem, 2vw, 2rem) 0;
+  border-block: 3px double #9b764294;
+}
+.jubilee-program h4 {
+  font: 400 clamp(1.8rem, 3.2vw, 2.6rem)/1 var(--serif);
+  margin: 0;
+}
+.jubilee-program ol {
+  padding: 0;
+  list-style: none;
+  margin: 1rem 0;
+}
+.jubilee-program li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.65rem;
+  border-bottom: 1px dotted #9b764290;
+  padding: 0.6rem 0;
+}
+.jubilee-program time {
+  white-space: nowrap;
+  color: #764f1a;
+}
+.jubilee-program li span {
+  text-align: right;
+}
+.jubilee-program p {
+  margin-inline: 0;
+  line-height: 1.65;
+}
+.jubilee-count {
+  margin-top: 2rem;
+  color: #77531f;
+}
+.jubilee-count .route-clock b {
+  font-family: var(--serif);
+}
+.jubilee-finale {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1rem, 4vw, 4rem);
+  padding: var(--space-y) var(--side);
+  align-items: center;
+  background: linear-gradient(160deg, #ece0c5, #fff6dc);
+}
+.jubilee-goodbye {
+  text-align: center;
+}
+.jubilee-goodbye p {
+  font: italic 400 clamp(1.55rem, 3vw, 2.2rem)/1.13 var(--serif);
+  margin: 1.4rem auto 0.4rem;
+}
+.jubilee-goodbye > span {
+  font-size: 1rem;
+  color: #815925;
+}
+.jubilee-finale .guest-confirmation {
+  border: 4px double #a78445;
+  box-shadow: 0 0.8rem 2rem #58412012;
+}
+
+/* Irene and Félix · a skyline, a bar and a table on the roof. */
+.demo-route-brindis .azotea {
+  color: #fff5dd;
+  background: #171228;
+  --bright: #ffca6a;
+}
+.azotea-panorama {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  gap: 1rem 5%;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  padding: clamp(3.2rem, 5vw, 5rem) var(--side) clamp(6rem, 13vw, 11rem);
+  background:
+    radial-gradient(ellipse at 80% 85%, #d96846 0%, transparent 38%),
+    linear-gradient(#171228 5%, #401846 54%, #993653 84%, #cb6432);
+}
+.azotea-lights {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+.azotea-lights i {
+  position: absolute;
+  width: clamp(1rem, 6vw, 6rem);
+  aspect-ratio: 1;
+  background: #ffd396;
+  border-radius: 50%;
+  box-shadow: 0 0 32px 8px #ed725e;
+  filter: blur(4px);
+  opacity: 0.23;
+  animation: azotea-drift 8s infinite alternate ease-in-out;
+}
+.azotea-lights i:nth-child(1) {
+  left: 5%;
+  top: 3%;
+  scale: 0.45;
+}
+.azotea-lights i:nth-child(2) {
+  left: 47%;
+  top: 29%;
+  scale: 0.28;
+}
+.azotea-lights i:nth-child(3) {
+  left: 11%;
+  top: 75%;
+  scale: 0.74;
+}
+.azotea-lights i:nth-child(4) {
+  left: 78%;
+  top: 11%;
+  scale: 0.96;
+}
+.azotea-lights i:nth-child(5) {
+  left: 96%;
+  top: 40%;
+  scale: 1.7;
+}
+.azotea-lights i:nth-child(6) {
+  left: 38%;
+  top: 62%;
+  scale: 1.3;
+}
+.azotea-lights i:nth-child(7) {
+  left: 54%;
+  top: 0;
+  scale: 0.45;
+}
+.azotea-lights i:nth-child(8) {
+  left: 68%;
+  top: 64%;
+  scale: 0.6;
+}
+@keyframes azotea-drift {
+  to {
+    transform: translate(1rem, -1.55rem);
+    opacity: 0.04;
+  }
+}
+.azotea-sky {
+  position: absolute;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(4.5rem, 12.6vw, 10rem);
+  z-index: -1;
+}
+.azotea-windows {
+  opacity: 0.48;
+  animation: azotea-light 7.5s infinite steps(5);
+}
+@keyframes azotea-light {
+  30%,
+  79% {
+    opacity: 0.18;
+  }
+  55% {
+    opacity: 0.84;
+  }
+}
+.azotea-panorama > .azotea-label {
+  color: var(--bright);
+  grid-column: 1/-1;
+}
+.azotea-panorama h2 {
+  font:
+    800 clamp(2.7rem, 6.9vw, 6.3rem)/0.93 "Manrope Variable",
+    sans-serif;
+  text-transform: uppercase;
+  text-wrap: balance;
+  max-width: 7ch;
+  letter-spacing: -0.065em;
+  margin: 0;
+  text-shadow: 0 2px 20px #f8896254;
+}
+.azotea-panorama figure {
+  grid-area: 2 / 2 / 4;
+  position: relative;
+  width: 95%;
+  margin: auto;
+}
+.azotea-panorama figure::before {
+  content: "";
+  position: absolute;
+  inset: -0.6rem;
+  border: 1px solid var(--bright);
+  rotate: 3deg;
+  z-index: -1;
+  border-radius: 10px;
+}
+.azotea-panorama figure img {
+  border-radius: 5px;
+  box-shadow: 0 18px 45px #1e071e77;
+}
+.azotea-panorama figcaption {
+  margin: -0.32em auto 0;
+  position: relative;
+  padding-block: 0.05em;
+  text-align: center;
+  rotate: -4deg;
+  font: italic 400 clamp(2.8rem, 6.7vw, 5.8rem)/1 var(--serif);
+  text-shadow:
+    0 0 5px #fff1c6,
+    0 0 16px #ff2c6e,
+    0 2px 16px #5e2039;
+  color: #fffde7;
+  animation: azotea-sign 1.5s 0.6s both;
+}
+@keyframes azotea-sign {
+  0%,
+  18% {
+    opacity: 0.3;
+    text-shadow: none;
+  }
+  12%,
+  100% {
+    opacity: 1;
+  }
+}
+.azotea-invite > span,
+.azotea-invite > time {
+  display: inline-block;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+.azotea-invite > span::after {
+  content: "✦";
+  margin: 0 0.6rem;
+  color: var(--bright);
+}
+.azotea-invite > p {
+  margin: 0.95rem 0 1.25rem;
+  max-width: 38ch;
+  line-height: 1.65;
+}
+.azotea-invite nav a {
+  color: #fff0db;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.azotea-invite nav a:first-child,
+.azotea-barware .azotea-clink,
+.azotea-floors button {
+  font-size: 0.91rem;
+  font-weight: 750;
+  text-decoration: none;
+  color: #251321;
+  background: var(--bright);
+  border: 0;
+  padding: 0.85rem 1.4rem;
+  border-radius: 50px;
+}
+.azotea-invite nav a:first-child:focus-visible,
+.azotea-barware .azotea-clink:focus-visible {
+  outline-color: var(--bright);
+}
+.azotea-invite nav a:first-child:hover,
+.azotea-barware .azotea-clink:hover,
+.azotea-floors button:hover {
+  box-shadow:
+    0 0 0 2px #2d153b,
+    0 0 0 3px var(--bright);
+}
+.azotea-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 1.25rem 4%;
+  padding: var(--space-y) var(--side);
+}
+.azotea-bar header > .azotea-label {
+  color: color-mix(in srgb, var(--drink) 80%, white);
+}
+.azotea-bar h3,
+.azotea-floors h3 {
+  text-wrap: balance;
+  margin: 0.45rem 0 0.9rem;
+  font:
+    800 clamp(2rem, 4.5vw, 4.2rem)/1 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.azotea-bar header p {
+  margin-inline: 0;
+  max-width: 40ch;
+}
+.azotea-mixers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.azotea .azotea-mixers button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.87rem;
+  font-weight: 650;
+  padding: 0.6rem 0.92rem;
+  border: 1px solid #fff2c470;
+  border-radius: 40px;
+}
+.azotea .azotea-mixers button[aria-pressed="true"] {
+  background: #36243b;
+  color: #fff3cf;
+  box-shadow: inset 0 0 0 1px var(--base);
+  border-color: var(--base);
+}
+.azotea-mixers button span {
+  width: 0.95rem;
+  height: 0.95rem;
+  background: var(--base);
+  border-radius: 50%;
+  box-shadow: inset -2px -2px 2px #43253b42;
+}
+.azotea-mixers button:hover {
+  background: #31203e;
+}
+.azotea .azotea-barware {
+  grid-area: 1/2 / span 2;
+  display: grid;
+  justify-items: center;
+}
+.azotea-coupe {
+  width: min(100%, 28rem);
+  display: block;
+  background: radial-gradient(
+    ellipse 50% 50%,
+    color-mix(in srgb, var(--drink) 15%, transparent),
+    transparent
+  );
+}
+.azotea-juice {
+  transform-origin: 116px 90px;
+}
+[data-cheers="false"] .azotea-juice {
+  animation: azotea-fill 1.05s cubic-bezier(0.19, 0.75, 0.39, 1) both;
+}
+@keyframes azotea-fill {
+  from {
+    transform: translateY(86px);
+  }
+  82% {
+    transform: translateY(-3px);
+  }
+}
+.azotea-fizz {
+  animation: azotea-bubbles 2.82s infinite linear both;
+}
+@keyframes azotea-bubbles {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  75% {
+    opacity: 0.83;
+  }
+  100% {
+    transform: translate(-3px, -82px);
+  }
+}
+.azotea-flute {
+  transform-origin: 116px 232px;
+}
+[data-cheers="true"] .azotea-flute {
+  animation: azotea-clink 1.25s cubic-bezier(0.4, 0, 0.32, 1);
+}
+[data-cheers="true"] .azotea-juice {
+  animation: azotea-slosh 1.25s cubic-bezier(0.4, 0, 0.32, 1);
+}
+@keyframes azotea-clink {
+  15% {
+    transform: translate(-5px, 5px) rotate(-3deg);
+  }
+  43%,
+  47% {
+    transform: rotate(15.4deg);
+  }
+  58% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes azotea-slosh {
+  15% {
+    transform: rotate(3deg);
+  }
+  43%,
+  47% {
+    transform: rotate(-15.4deg);
+  }
+  58% {
+    transform: rotate(-7deg);
+  }
+  80% {
+    transform: rotate(3deg);
+  }
+}
+.azotea-spark {
+  opacity: 0;
+  animation: azotea-sparks 0.72s 0.53s ease-out;
+}
+@keyframes azotea-sparks {
+  from {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-45px);
+    opacity: 0;
+  }
+}
+.azotea-barware .azotea-clink {
+  background: #ffedc4;
+}
+.azotea-barware a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.azotea-wish {
+  max-width: 40ch;
+  border-top: 1px solid #fff2c447;
+  align-self: start;
+  padding-top: 1rem;
+}
+.azotea-wish p {
+  font: italic 400 clamp(1.6rem, 2.5vw, 2.12rem)/1.12 var(--serif);
+  animation: azotea-wish 0.68s ease-out;
+  margin: 0;
+}
+.azotea-wish b {
+  display: block;
+  font:
+    750 0.76rem/1.5 "Manrope Variable",
+    sans-serif;
+  color: color-mix(in srgb, var(--drink) 80%, white);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-bottom: 0.6rem;
+}
+@keyframes azotea-wish {
+  from {
+    transform: translateY(0.65rem);
+    opacity: 0.1;
+  }
+}
+.azotea-neon {
+  padding: clamp(2rem, 4vw, 4rem) var(--side);
+  text-align: center;
+  background: linear-gradient(95deg, #d16933, #ffb464, #fc6791);
+  color: #25152e;
+}
+.azotea-neon .route-clock b {
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+.azotea-floors,
+.azotea-reserve {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(1.4rem, 5.5vw, 6rem);
+  padding: var(--space-y) var(--side);
+  align-items: center;
+}
+.azotea-floors {
+  color: #381937;
+  background: #fff0db;
+  align-items: start;
+}
+.azotea-floors h3 {
+  font-size: clamp(1.85rem, 4.3vw, 3.8rem);
+}
+.azotea-floors p {
+  margin-inline: 0;
+  line-height: 1.6;
+}
+.azotea-floors img {
+  border-radius: 1rem;
+}
+.azotea-floors dl > div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0.85rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid #38193755;
+}
+.azotea-floors dd {
+  margin: 0;
+}
+.azotea-reserve {
+  background: linear-gradient(#46102c, #2e152f);
+}
+.azotea-reserve aside {
+  position: relative;
+  text-align: center;
+  color: var(--bright);
+}
+.azotea-reserve aside p {
+  font: italic 400 clamp(1.55rem, 3vw, 2.5rem)/1.12 var(--serif);
+  max-width: 28ch;
+  margin: 1.25rem auto 0;
+}
+.azotea-reserve aside img {
+  margin-top: 1.25rem;
+  border: 1px solid currentColor;
+  padding: 0.42rem;
+}
+.azotea-order {
+  min-height: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 0.9rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.azotea-order span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.azotea-picked::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--drink);
+  box-shadow: 0 0 0.7rem var(--drink);
+}
+.azotea-order a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+#rsvp-brindis {
+  scroll-margin-top: calc(var(--experience-toolbar-offset, 100px) + 5rem);
+}
+.azotea-reserve .guest-confirmation {
+  border-radius: 1.5rem;
+  border: 4px double #652251;
+  box-shadow: 0 0 2rem #fd626126;
+  --corner: 1.25rem;
+}
+@media (max-width: 720px) {
+  .jubilee-heirloom,
+  .jubilee-history,
+  .jubilee-program,
+  .jubilee-finale,
+  .azotea-panorama,
+  .azotea-bar,
+  .azotea-floors,
+  .azotea-reserve {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jubilee-heirloom {
+    padding-inline: calc(var(--edge) + 0.6rem);
+    gap: 2rem;
+  }
+  .jubilee-heirloom figure {
+    max-width: 24rem;
+  }
+  .jubilee-entry {
+    text-align: center;
+  }
+  .jubilee-entry p {
+    margin-inline: auto;
+  }
+  .jubilee-wind {
+    justify-content: center;
+    gap: 0.35rem 0.75rem;
+  }
+  .jubilee-history {
+    padding-block: 1.5rem 2rem;
+    gap: 1.6rem;
+  }
+  .jubilee-watch {
+    width: min(100%, 20rem);
+    margin-top: min(17%, 3.4rem);
+  }
+  .jubilee-entry h3 {
+    margin-block: 0.4rem;
+  }
+  .jubilee-program .anniversary-print {
+    max-width: 22rem;
+  }
+  .azotea-panorama {
+    text-align: center;
+    gap: 1.5rem;
+  }
+  .azotea-panorama h2 {
+    margin-inline: auto;
+    max-width: 11ch;
+    font-size: clamp(2.4rem, 10.9vw, 4.2rem);
+  }
+  .azotea-order {
+    justify-content: center;
+  }
+  .azotea-panorama figure {
+    grid-area: auto;
+    width: min(86%, 23rem);
+  }
+  .azotea-invite p {
+    margin-inline: auto;
+  }
+  .azotea-invite nav {
+    justify-content: center;
+  }
+  .azotea .azotea-barware {
+    grid-area: auto;
+  }
+  .azotea-coupe {
+    width: min(100%, 19rem);
+  }
+  .azotea-bar {
+    gap: 1rem;
+    padding-block: 1.7rem 2.75rem;
+  }
+  .azotea-mixers {
+    justify-content: center;
+  }
+  .azotea .azotea-mixers button {
+    font-size: 0.82rem;
+    gap: 0.34rem;
+    padding: 0.55rem 0.67rem;
+  }
+  .azotea-bar header,
+  .azotea-wish {
+    text-align: center;
+  }
+  .azotea-wish,
+  .azotea-bar header p {
+    margin-inline: auto;
+  }
+  .azotea-floors dl > div {
+    grid-template-columns: 5.5rem 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.jubilee, .azotea) * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

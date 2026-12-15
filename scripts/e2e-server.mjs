@@ -6,7 +6,9 @@ const server = `.e2e-ssr-${mode}`;
 const env = {
   ...process.env,
   VITE_BASE_PATH: mode === "pages" ? "/home/" : "/",
-  VITE_WHATSAPP_NUMBER: mode === "pages" ? "573001234567" : "",
+  VITE_SITE_URL:
+    mode === "pages" ? "https://example.org/home/" : "https://example.org/",
+  VITE_WHATSAPP_NUMBER: mode === "pages" ? "573001234567" : "disabled",
   VITE_PREMIUM_PORTAL_URL: "",
 };
 function run(args) {

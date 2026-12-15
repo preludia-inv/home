@@ -6,6 +6,12 @@ import { CinemaTicket } from "./CinemaTicket";
 import "./demo-guest-details.css";
 
 const invitations: Record<string, string> = {
+  plano: "Te guardé una silla",
+  birrete: "¿Me acompañas en la ceremonia?",
+  reloj: "Cincuenta años y un baile contigo",
+  brindis: "¿Sumamos tu copa al brindis?",
+  mantel: "¿Cuántos lugares en el mantel?",
+  tablero: "¿Te guardamos un puesto?",
   jardin: "¿Te guardamos un sitio bajo los árboles?",
   cine: "Tu entrada para el estreno",
   marea: "¿Vendrás a ver el atardecer?",
@@ -52,9 +58,11 @@ export function DemoConfirmation({
   demo,
   attending: controlledAttendance,
   onAttendanceChange,
+  detail,
 }: DemoProps & {
   attending?: boolean;
   onAttendanceChange?: (value: boolean) => void;
+  detail?: string;
 }) {
   const deadline = new Date(Date.parse(demo.date) - 14 * 86_400_000);
   const [name, setName] = useState("Camila Gómez");
@@ -142,6 +150,7 @@ export function DemoConfirmation({
         <p>
           Hola, {demo.names}. Soy {name.trim() || "Invitado de ejemplo"}.{" "}
           {message}
+          {attending && detail ? " " + detail : ""}
         </p>
       </div>
       <p className="guest-form-note">

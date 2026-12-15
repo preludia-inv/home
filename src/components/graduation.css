@@ -1,0 +1,1016 @@
+/* Elisa's invitation is drawn as a set of architectural sheets.
+   The three-dimensional views use the same projection as her floor plan. */
+.experience-plano {
+  --scene-base: #123b71;
+  --scene-paper: #f6f3ea;
+  --scene-paper-ink: #0c3567;
+  --scene-ink: #f8f7f2;
+  --scene-accent: #ffbd91;
+}
+.demo-route-plano .moreno {
+  --ink-blue: #103768;
+  --oxide: #bd3c12;
+  --sheet: #fcf7eb;
+  --edge: clamp(1.15rem, 5.8vw, 6rem);
+  --inset: max(var(--edge), calc(50% - 37rem));
+  --rule: 1px solid #0f3c715e;
+  background: #f4f1e8;
+  color: var(--ink-blue);
+  font-family: "Manrope Variable", sans-serif;
+}
+.moreno > :is(header, section, div):not(.demo-album) {
+  padding-inline: var(--inset);
+}
+.moreno :where(h2, h3, p, time, a, li, strong),
+.rivera :where(h2, h3, p, time, a, li, strong) {
+  overflow-wrap: anywhere;
+}
+.moreno :where(figure, article, section, div, header, aside, li),
+.rivera :where(figure, article, section, div, header, aside, li) {
+  min-width: 0;
+}
+.moreno :where(a, button):focus-visible,
+.rivera :where(a, button):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+.degree-photo {
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+  height: auto;
+  object-fit: contain;
+}
+.moreno-cover,
+.draft-legend {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: var(--edge);
+}
+.moreno-cover {
+  background:
+    linear-gradient(90deg, #174c8314 1px, transparent 1px) center / 5.5rem 100%,
+    linear-gradient(#174c8314 1px, transparent 1px) center / 100% 5.5rem;
+}
+.draft-key {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-block: 1px solid;
+  font: 600 clamp(0.65rem, 1.6vw, 0.85rem)/1.3 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.draft-key span:first-child {
+  padding: 0.7rem 0.7rem 0.7rem 0;
+  border-right: 1px solid;
+  flex-shrink: 0;
+}
+.draft-key span + span {
+  text-align: right;
+}
+.moreno-info h2 {
+  max-width: 9ch;
+  margin: 0 0 0.4em;
+  font:
+    670 clamp(3rem, 10vw, 7.2rem)/0.96 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.075em;
+  text-wrap: balance;
+}
+.moreno-info strong {
+  color: var(--oxide);
+  font: 500 italic clamp(2.1rem, 5vw, 3.8rem)/1 var(--serif);
+}
+.moreno-info time {
+  display: block;
+  margin-top: 0.7rem;
+  font-weight: 600;
+}
+.moreno :is(.draft-portrait, .draft-finale figure) {
+  position: relative;
+  margin: 0;
+  padding: 0.5rem;
+  box-shadow: 0 0 0 1px #153776;
+  background: #fff9ea;
+}
+.draft-portrait::before,
+.draft-portrait::after {
+  position: absolute;
+  content: "";
+  width: 22px;
+  height: 22px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 1px 100%,
+    linear-gradient(currentColor, currentColor) center / 100% 1px;
+  background-repeat: no-repeat;
+}
+.draft-portrait::before {
+  top: -11px;
+  left: -11px;
+}
+.draft-portrait::after {
+  bottom: -11px;
+  right: -11px;
+}
+.draft-portrait img {
+  animation: draft-expose 1.3s cubic-bezier(0.16, 0.62, 0.22, 1) both;
+}
+@keyframes draft-expose {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.moreno :is(.draft-portrait, .draft-finale) figcaption {
+  font: 500 0.79rem/1.5 monospace;
+  padding: 0.55rem 0.2rem 0;
+}
+.moreno .draft-intro p {
+  margin-inline: 0;
+  font-weight: 520;
+  font-size: clamp(0.96rem, 1.65vw, 1.17rem);
+  line-height: 1.7;
+}
+.moreno :is(.draft-intro, .draft-legend) nav {
+  gap: 0.4rem 1.1rem;
+}
+.moreno :is(.draft-intro, .draft-legend, .draft-console) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 750;
+  text-underline-offset: 0.28rem;
+}
+.moreno .draft-workbench {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 1.25rem;
+  color: #fffbe7;
+  padding-block: calc(var(--edge) * 1.2);
+  background:
+    linear-gradient(90deg, #9ebcf314 1px, transparent 1px) 50% / 22px 100%,
+    linear-gradient(#9ebcf314 1px, transparent 1px) 50% /100% 22px,
+    radial-gradient(ellipse at 22% 35%, #1d5494, #07295e 84%);
+}
+.draft-sheet {
+  padding: 0.5rem clamp(0.1rem, 2vw, 1rem);
+  outline: 1px solid #bdd6ec91;
+  outline-offset: 0.3rem;
+}
+.draft-sheet .draft-key {
+  color: #bfdbfa;
+  border-top: none;
+}
+.draft-sheet .draft-key span:first-child {
+  padding-block: 0 0.5rem;
+}
+.draft-sheet .draft-key span + span {
+  padding-bottom: 0.5rem;
+}
+.draft-model {
+  display: block;
+  width: 100%;
+  margin: auto;
+  max-width: 40rem;
+}
+.draft-ink {
+  stroke-dasharray: 1;
+  animation: draft-draw 2s ease-in-out both;
+}
+.draft-workbench:focus .draft-ink {
+  animation-name: draft-trace;
+}
+@keyframes draft-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes draft-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draft-trace {
+  transition: opacity 0.5s;
+}
+.draft-level {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition:
+    translate 0.85s cubic-bezier(0.2, 0.73, 0.25, 1),
+    scale 0.85s cubic-bezier(0.2, 0.73, 0.25, 1),
+    opacity 0.48s;
+}
+.draft-level[data-shown="false"] {
+  translate: 0 16px;
+  scale: 1 0.14;
+  opacity: 0;
+}
+.draft-garden,
+.draft-sun {
+  transition:
+    opacity 0.45s 0.15s,
+    translate 1s cubic-bezier(0.23, 0.82, 0.2, 1);
+}
+.draft-workbench[data-stage="0"] .draft-garden,
+.draft-workbench:not([data-stage="3"]) .draft-sun {
+  translate: 0 40px;
+  opacity: 0;
+}
+.draft-window {
+  fill: #1b4572;
+  transition:
+    fill 0.5s,
+    filter 0.66s;
+}
+.draft-workbench[data-stage="3"] .draft-window {
+  fill: #ffda7f;
+  filter: drop-shadow(0 0 8px #ffb650b3);
+}
+.draft-scale {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  font: 500 0.7rem monospace;
+}
+.draft-scale i {
+  width: 80px;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 16px,
+    transparent 16px 32px
+  );
+  border: 1px solid;
+}
+.moreno .draft-console h3,
+.moreno .draft-site h3,
+.moreno .draft-finale .guest-confirmation h3 {
+  font:
+    670 clamp(1.8rem, 4vw, 3rem)/1.06 "Manrope Variable",
+    sans-serif;
+  margin-bottom: 0.55em;
+  letter-spacing: -0.055em;
+}
+.draft-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+.draft-console .draft-controls button,
+.moreno .draft-schedule button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #0a2b54;
+  background: #ffad7f;
+  border: 0;
+  border-radius: 0;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 0.86rem 1rem;
+  transition:
+    background-color 0.28s,
+    box-shadow 0.28s;
+}
+.draft-controls b {
+  transition: rotate 0.35s;
+  font: 500 1.42rem/1 monospace;
+}
+.draft-controls button:active b {
+  rotate: 135deg;
+}
+.draft-console .draft-controls button:focus-visible {
+  outline-color: #fff;
+}
+.draft-progress {
+  display: flex;
+  gap: 0.26rem;
+}
+.draft-progress i {
+  width: clamp(0.65rem, 2.1vw, 1.4rem);
+  height: 0.65rem;
+  border: 1px solid #ffad7f;
+  transition: background 0.25s;
+}
+.draft-progress i[data-on="true"] {
+  background: #ffad7f;
+}
+.draft-console article {
+  padding-top: 1.45rem;
+  margin-top: 1.45rem;
+  border-top: 1px solid #fff5d877;
+  animation: draft-develop 0.7s ease-out;
+}
+@keyframes draft-develop {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+.draft-console article strong {
+  color: #ffc19e;
+  text-transform: uppercase;
+  font: 700 0.84rem/1.3 monospace;
+  letter-spacing: 0.08em;
+}
+.draft-console article p {
+  font-size: clamp(0.94rem, 1.48vw, 1.12rem);
+  margin: 0.7em 0 0;
+}
+.draft-legend {
+  gap: 0;
+  align-items: stretch;
+}
+.draft-legend :is(.draft-site, .draft-schedule, .draft-notes, .route-clock) {
+  padding: clamp(1.2rem, 3vw, 2.4rem);
+  border-inline: var(--rule);
+  border-bottom: var(--rule);
+}
+.moreno .draft-legend p {
+  margin: 0.3rem 0;
+}
+.draft-schedule > time {
+  font: 500 italic clamp(1.6rem, 3.1vw, 2.25rem)/1.03 var(--serif);
+}
+.draft-schedule ol {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+.draft-schedule li {
+  padding-block: 0.75rem;
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 5.65rem 1fr;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  border-top: var(--rule);
+}
+.draft-schedule li time {
+  font: 600 0.85rem/1.45 monospace;
+  color: var(--oxide);
+}
+.moreno .draft-schedule button {
+  background: var(--ink-blue);
+  color: white;
+}
+.moreno .draft-schedule button:focus-visible {
+  outline-color: var(--ink-blue);
+}
+.draft-legend .route-clock {
+  margin: 0;
+  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+  text-align: center;
+}
+.draft-legend .route-clock b {
+  display: block;
+  font:
+    650 clamp(1.55rem, 4vw, 3rem)/1.1 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.moreno .draft-finale {
+  padding-block: var(--edge);
+  display: grid;
+  gap: var(--edge);
+  align-items: center;
+  background: repeating-linear-gradient(124deg, #fbf9ef 0 6px, #e1dfd2 7px);
+}
+.draft-finale .guest-confirmation {
+  border: 1px solid;
+  background: #fffaf0;
+  box-shadow: 6px 6px var(--ink-blue);
+  --corner: 0;
+}
+@media (min-width: 730px) {
+  .moreno-cover {
+    grid-template-columns: 1.08fr 1fr;
+    gap: 2rem var(--edge);
+  }
+  .moreno-info {
+    align-self: end;
+  }
+  .draft-intro {
+    align-self: start;
+  }
+  .draft-portrait {
+    grid-area: 2/2/4/3;
+  }
+  .moreno .draft-workbench,
+  .draft-finale {
+    grid-template-columns: 1.23fr 1fr;
+    gap: calc(var(--edge) * 0.7);
+  }
+  .draft-legend {
+    grid-template-columns: 1fr 1fr;
+  }
+  .draft-legend :is(.draft-site, .draft-notes) {
+    border-right: 0;
+  }
+}
+@media (min-width: 1020px) {
+  .draft-console article {
+    min-height: 15rem;
+  }
+  .draft-key span:first-child {
+    min-width: 7.7rem;
+  }
+}
+@media (hover: hover) {
+  .draft-console .draft-controls button:hover {
+    background: #ffdeba;
+    box-shadow: 0.29rem 0.29rem #040d2c88;
+  }
+  .moreno .draft-schedule button:hover {
+    background: #204d89;
+  }
+}
+
+/* Tomás's ceremony. The hand-drawn tassel is independent from the
+   flight of the caps and the embossed seal on the dedication. */
+.experience-birrete {
+  --scene-base: #071e22;
+  --scene-ink: #fff6e3;
+  --scene-accent: #efca80;
+  --scene-paper: #f7ebce;
+  --scene-paper-ink: #1d342f;
+}
+.demo-route-birrete .rivera {
+  --velvet: #0e3232;
+  --brass: #efcc8b;
+  --pearl: #fff6da;
+  --gutter: clamp(1.15rem, 5vw, 5rem);
+  --padding: max(var(--gutter), calc(50% - 35rem));
+  color: var(--pearl);
+  background: var(--velvet);
+}
+.rivera-overture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(2.45rem, 5vw, 5.25rem) var(--gutter) 2rem;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    #376455 0,
+    #0e3232 67%,
+    #071e22 100%
+  );
+  outline: 1px solid #eac98373;
+  outline-offset: calc(var(--gutter) * -0.5);
+  border-bottom: 3px double var(--brass);
+}
+.rivera .rivera-sub {
+  font:
+    650 clamp(0.67rem, 1.6vw, 0.86rem)/1.4 "Manrope Variable",
+    sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.rivera-overture > .rivera-sub {
+  color: var(--brass);
+}
+.rivera-overture h2 {
+  max-width: 17ch;
+  margin: 0.27em auto;
+  font: 400 clamp(3rem, 7.6vw, 6.8rem)/0.93 var(--serif);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  animation: rivera-debut 1.3s ease-out;
+}
+@keyframes rivera-debut {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+.rivera-wreath {
+  display: grid;
+  grid-template-columns: 1fr 3.4fr 1fr;
+  width: min(100%, min(69svh, 35rem));
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem auto;
+}
+.rivera-wreath .degree-photo {
+  box-shadow:
+    0 0 0 1px #dcc68d,
+    0 0 0 5px #10211d,
+    0 0 0 6px #efd394,
+    0 0.9rem 2rem #0004;
+}
+.rivera-laurel {
+  color: var(--brass);
+  width: 100%;
+  transform-origin: bottom;
+  animation: rivera-bloom 1.8s cubic-bezier(0.16, 0.78, 0.36, 1) both;
+}
+.rivera-laurel[data-mirrored="true"] {
+  scale: -1 1;
+}
+@keyframes rivera-bloom {
+  from {
+    opacity: 0;
+    transform: rotate(-8deg) scale(0.74);
+  }
+}
+.rivera-overture strong {
+  display: block;
+  color: var(--brass);
+  margin: 0.52em auto 0.2em;
+  font: 400 italic clamp(2.1rem, 4.6vw, 3.6rem)/1 var(--serif);
+}
+.rivera-overture time {
+  font-size: clamp(0.82rem, 1.6vw, 0.95rem);
+  font-weight: 600;
+}
+.rivera-overture p {
+  margin: 1rem auto 0;
+  font-size: clamp(0.95rem, 1.55vw, 1.12rem);
+  line-height: 1.6;
+}
+.rivera-overture a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  color: var(--brass);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-underline-offset: 0.28rem;
+  margin: 0.65rem 0 var(--gutter);
+}
+.rivera-ritual {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: clamp(1.4rem, 6vw, 4.25rem);
+  padding: var(--gutter) var(--padding);
+  background: radial-gradient(ellipse at 35% 0%, #7a2030 0, #3f101e 65%);
+}
+.rivera-stage {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  width: 100%;
+}
+.rivera-stage button[aria-pressed] {
+  display: grid;
+  justify-items: center;
+  padding: 0 0 1rem;
+  border: 0;
+  margin: auto;
+  width: min(100%, 27rem);
+  border-radius: 5px;
+  background: transparent !important;
+  color: var(--pearl) !important;
+}
+.rivera-stage button > span,
+.rivera-diploma button,
+.rivera-book nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.85rem 1.25rem;
+  background: linear-gradient(115deg, #f9dab1, #ffe5ac, #edc681);
+  font-size: 0.91rem;
+  border: 0;
+  font-weight: 750;
+  color: #41111c;
+  border-radius: 100px;
+  box-shadow: 0 0.35rem 1rem #1a020835;
+  transition: translate 0.25s;
+}
+.rivera-stage button:active > span,
+.rivera-diploma button:active {
+  translate: 0 3px;
+}
+.rivera-cap {
+  width: 100%;
+  margin-bottom: 0.7rem;
+  filter: drop-shadow(0 0.5rem 0.5rem #18051580);
+}
+.rivera-stage p {
+  max-width: 32ch;
+  margin: auto;
+  line-height: 1.55;
+}
+.rivera-toss {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.rivera-toss span {
+  position: absolute;
+  top: 75%;
+  width: 12%;
+  animation: rivera-throw 1.7s both;
+}
+.rivera-toss span:nth-child(3n + 1) {
+  animation-name: rivera-throw-high;
+}
+.rivera-toss span:nth-child(2n) {
+  scale: 0.8;
+}
+.rivera-toss svg {
+  display: block;
+  width: 100%;
+  animation: rivera-flip 1.4s linear 2;
+}
+@keyframes rivera-throw {
+  0% {
+    opacity: 0;
+    top: 74%;
+    animation-timing-function: ease-out;
+  }
+  12% {
+    opacity: 1;
+  }
+  45% {
+    top: 1%;
+    animation-timing-function: ease-in;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    top: 82%;
+    opacity: 0;
+  }
+}
+@keyframes rivera-throw-high {
+  0% {
+    opacity: 0;
+    top: 84%;
+    animation-timing-function: ease-out;
+  }
+  12% {
+    opacity: 1;
+  }
+  43% {
+    top: 9%;
+    animation-timing-function: ease-in;
+  }
+  74% {
+    opacity: 1;
+  }
+  100% {
+    top: 90%;
+    opacity: 0;
+  }
+}
+@keyframes rivera-flip {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.rivera-diploma {
+  color: #433018;
+  background: radial-gradient(ellipse at 45% 40%, #fffdf4, #f1dcb2);
+  border: 5px double #cfb47f;
+  outline: 1px solid #af8446;
+  outline-offset: -13px;
+  box-shadow: 0 12px 36px #14080f47;
+  text-align: center;
+  padding: clamp(1.65rem, 5vw, 3.15rem) clamp(1.45rem, 4vw, 2.7rem);
+  width: min(100%, 34rem);
+}
+.rivera-diploma .rivera-sub {
+  letter-spacing: 0.1em;
+  color: #734127;
+}
+.rivera .rivera-diploma h3 {
+  margin: 0.55em auto 0.32em;
+  text-wrap: balance;
+  font-size: clamp(2rem, 3.65vw, 2.85rem);
+}
+.rivera-diploma p {
+  font: 500 italic clamp(1.34rem, 2vw, 1.55rem)/1.2 var(--serif);
+}
+.rivera-diploma label {
+  display: grid;
+  gap: 0.38rem;
+  margin: 1.4rem auto 0.2rem;
+  font:
+    600 0.82rem/1.4 "Manrope Variable",
+    sans-serif;
+}
+.rivera-diploma label input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.35rem 0.55rem;
+  font-size: 1rem;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid;
+  border-radius: 0;
+  text-align: center;
+  background: #fffaf389;
+}
+.rivera-signature {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.92rem 0;
+  font: 400 italic 1.55rem/1.12 var(--serif);
+}
+.rivera-signature strong {
+  font: 400 clamp(1.6rem, 2.6vw, 2.15rem)/1.05 var(--serif);
+  animation: rivera-engrave 1s both;
+}
+@keyframes rivera-engrave {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.rivera .rivera-diploma button {
+  color: #fff0d2;
+  background: #591528;
+}
+.rivera .rivera-diploma button:focus-visible {
+  outline-color: #591528;
+}
+.rivera-seal {
+  display: none;
+  margin: 1.25rem auto 0;
+  width: 4.75rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  border: 4px double #edd395;
+  outline: 3px solid #a07532;
+  font: 400 italic 2.3rem/1 var(--serif);
+  letter-spacing: -0.06em;
+  background: repeating-conic-gradient(#a98048 0 5deg, #c2974b 5deg 10deg);
+  box-shadow:
+    inset 0 0 0 6px #d1a666,
+    inset 0 0 0 7px #895515,
+    inset 0 0 0 45px #dbb66d,
+    0 4px 10px #472b173b;
+}
+.rivera-diploma[data-signed="true"] .rivera-seal {
+  display: grid;
+  animation: rivera-press 0.55s 0.25s both;
+}
+@keyframes rivera-press {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px) rotate(-32deg) scale(1.8);
+  }
+  78% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(0.92);
+  }
+  100% {
+    transform: rotate(-8deg);
+  }
+}
+.rivera-book {
+  color: #112c26;
+  background: #f8efd9;
+  display: grid;
+  align-items: center;
+  gap: clamp(1.4rem, 4vw, 2.5rem);
+  padding: var(--gutter) var(--padding);
+  text-align: center;
+}
+.rivera-book .rivera-pulse {
+  display: block;
+  margin: auto auto 1rem;
+  width: min(90%, 280px);
+  color: #872d31;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5px;
+}
+.rivera-pulse .rivera-echo {
+  stroke-width: 2px;
+  stroke-dasharray: 0.15 0.17;
+  animation: rivera-pulse 3.4s linear infinite;
+}
+.rivera-pulse path:last-child {
+  transform-origin: center;
+  animation: rivera-heart 1.5s infinite;
+}
+@keyframes rivera-heart {
+  0%,
+  30%,
+  100% {
+    scale: 1;
+  }
+  9%,
+  19% {
+    scale: 1.14;
+  }
+  14% {
+    scale: 1.04;
+  }
+}
+@keyframes rivera-pulse {
+  to {
+    stroke-dashoffset: -0.96;
+  }
+}
+.rivera .rivera-book h3,
+.rivera .rivera-history h3 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  text-wrap: balance;
+}
+.rivera-book .route-clock {
+  justify-content: center;
+}
+.rivera-book .route-clock b {
+  font: 400 clamp(2rem, 4vw, 3.4rem)/1.1 var(--serif);
+  display: block;
+}
+.rivera-book ol {
+  list-style: none;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  font-weight: 600;
+}
+.rivera-book li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 1rem;
+  padding: 1.3rem 0.35rem;
+  border-top: 1px solid #845d3080;
+}
+.rivera-book li time {
+  color: #742733;
+  font: 400 clamp(1.65rem, 2.85vw, 2.15rem)/1 var(--serif);
+  white-space: nowrap;
+}
+.rivera-book li:last-child {
+  border-bottom: 1px solid #845d3080;
+}
+.rivera-venue strong {
+  display: block;
+  font: 500 2.2rem/1 var(--serif);
+  margin-bottom: 0.6rem;
+}
+.rivera-venue p {
+  margin-bottom: 0.2rem;
+}
+.rivera-book nav {
+  justify-content: center;
+  font-weight: 700;
+}
+.rivera-book nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 0.33em;
+}
+.rivera .rivera-book button {
+  background: #103a35;
+  color: var(--pearl);
+}
+.rivera .rivera-book button:focus-visible {
+  outline-color: var(--velvet);
+}
+.rivera-history {
+  background: radial-gradient(ellipse at 55% 30%, #294d42, #0e3232 65%);
+  padding: var(--gutter) max(var(--gutter), calc(50% - 27rem));
+}
+.rivera-history details {
+  border-bottom: 1px solid #f6d18a70;
+}
+.rivera-history summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.2rem;
+  font: 400 italic clamp(1.48rem, 3.2vw, 2.4rem)/1.1 var(--serif);
+}
+.rivera-history summary::-webkit-details-marker {
+  display: none;
+}
+.rivera-history summary span {
+  font: 400 1.6rem sans-serif;
+  color: var(--brass);
+  transition: rotate 0.42s;
+}
+.rivera-history details[open] summary span {
+  rotate: 45deg;
+}
+.rivera-history details[open] > div {
+  display: grid;
+  align-items: center;
+  gap: 1.3rem;
+  margin-bottom: 2rem;
+  animation: rivera-debut 0.7s ease-out both;
+}
+.rivera-history blockquote {
+  font-size: clamp(0.98rem, 1.6vw, 1.25rem);
+  line-height: 1.7;
+  margin: 0;
+}
+.rivera-response {
+  padding: 0 max(var(--gutter), calc(50% - 23rem)) var(--gutter);
+}
+.rivera .guest-confirmation {
+  border: 5px double #cfb47f;
+  border-radius: 2rem 2rem 0.5rem 0.5rem;
+  background: #f8efd9;
+}
+.rivera .guest-confirmation h3 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+}
+@media (min-width: 650px) {
+  .rivera-history details[open] > div {
+    grid-template-columns: minmax(12rem, 0.85fr) 1.25fr;
+    gap: 2rem;
+  }
+}
+@media (min-width: 830px) {
+  .rivera-ritual {
+    grid-template-columns: 0.86fr 1fr;
+  }
+  .rivera-book {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rivera-venue,
+  .rivera-book nav {
+    grid-column: 1/-1;
+  }
+}
+@media (hover: hover) {
+  .rivera-stage button:hover > span,
+  .rivera-diploma button:hover,
+  .rivera-book button:hover {
+    translate: 0 -3px;
+  }
+}
+/* Keep each object in sight while guests interact in landscape. */
+@media (min-width: 651px) and (max-height: 500px) {
+  .standalone-invitation :is(#ceremonia-tomas, #pabellon) {
+    scroll-margin-top: calc(var(--experience-toolbar-offset, 78px) - 110px);
+  }
+  .moreno .draft-workbench,
+  .rivera-ritual {
+    align-items: start;
+    padding-block: 1.25rem;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .draft-sheet,
+  .rivera-stage {
+    position: sticky;
+    top: var(--experience-toolbar-offset, 78px);
+  }
+  .draft-sheet .draft-model {
+    max-height: max(9rem, 100svh - 190px);
+  }
+  .rivera-stage .rivera-cap {
+    max-height: max(8rem, 100svh - 230px);
+  }
+  .rivera-stage p {
+    font-size: 0.84rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moreno *,
+  .rivera * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rivera-toss {
+    display: none;
+  }
+  .rivera-pulse .rivera-echo {
+    stroke-dasharray: none;
+  }
+}

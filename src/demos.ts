@@ -1,4 +1,22 @@
-export type DemoCategory = "Bodas" | "15 años";
+import { graduations } from "./graduations";
+import { anniversaries } from "./anniversaries";
+import { reunions } from "./reunions";
+
+export const categories = [
+  "Bodas",
+  "15 años",
+  "Grados",
+  "Aniversarios",
+  "Reuniones",
+] as const;
+export type DemoCategory = (typeof categories)[number];
+export const occasion = {
+  Bodas: "boda",
+  "15 años": "quince años",
+  Grados: "grado",
+  Aniversarios: "aniversario",
+  Reuniones: "reunión",
+} satisfies Record<DemoCategory, string>;
 type Moment = readonly [label: string, detail: string];
 
 export interface Demo {
@@ -593,6 +611,9 @@ export const demos = [
     dress: "Pasteles suaves y detalles de color mantequilla.",
     schedule: ["Merienda y fotos", "Vals y velas", "Postres y baile"],
   },
+  ...graduations,
+  ...anniversaries,
+  ...reunions,
 ] as const satisfies readonly Demo[];
 
 export function demoMapUrl(demo: Demo) {

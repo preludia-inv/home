@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { categories, demos } from "../../src/demos";
 
 test("without JavaScript the brief cannot leak through native form submission", async ({
   browser,
@@ -45,12 +46,12 @@ test("static HTML, metadata and assets work at the configured base path", async 
   const html = await response.text();
   expect(html).toContain("Todo gran momento");
   expect(html).toContain("<main");
-  expect(html).toContain('Desde $49.000 COP."');
+  expect(html).toContain('Invitaciones desde $49.000 COP."');
   const prefix = info.project.name === "root" ? "/" : "/home/";
   expect(html).toContain(`src="${prefix}assets/`);
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "bodas y quince años",
+    "regalos digitales",
   );
   await expect(page.locator("html")).toHaveAttribute("lang", "es-CO");
   await expect(page.locator("#planes .price")).toHaveText([
@@ -110,14 +111,24 @@ test("no horizontal overflow, readable form and responsive navigation", async ({
   await page.getByRole("link", { name: "Elegir Premium", exact: true }).click();
   await page.getByText("Ya tengo los detalles de mi evento").click();
   await expect(page.getByLabel("Tu plan")).toHaveValue("Premium");
-  const contact = new URL(
-    (await page
-      .locator("#solicitud")
-      .getByRole("link", { name: "Consultar por WhatsApp" })
-      .getAttribute("href"))!,
-  );
-  expect(contact.origin).toBe("https://wa.me");
-  expect(contact.searchParams.get("text")).toContain("plan Premium");
+  const section = page.locator("#solicitud");
+  if (info.project.name === "root") {
+    await section
+      .getByRole("button", { name: "Consultar por WhatsApp" })
+      .click();
+    await expect(page.getByRole("dialog")).toContainText(
+      "preparando nuestro canal",
+    );
+    await page.keyboard.press("Escape");
+  } else {
+    const contact = new URL(
+      (await section
+        .getByRole("link", { name: "Consultar por WhatsApp" })
+        .getAttribute("href"))!,
+    );
+    expect(contact.origin).toBe("https://wa.me");
+    expect(contact.searchParams.get("text")).toContain("plan Premium");
+  }
   await expect(page).toHaveURL(/#solicitud$/);
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -233,15 +244,23 @@ test("validates brief and prepares WhatsApp without claiming delivery", async ({
   await expect(
     page.getByRole("textbox", { name: "Tu solicitud", exact: true }),
   ).toHaveValue(/Nombres: Laura & Andrés/);
+  if (info.project.name === "root") {
+    await expect(page.getByRole("dialog")).toContainText(
+      "Tu solicitud no se ha enviado",
+    );
+    await expect(
+      page.getByRole("link", { name: "Abrir WhatsApp" }),
+    ).toHaveCount(0);
+    expect(await page.evaluate(() => "openedUrl" in window)).toBe(false);
+    return;
+  }
   const url = new URL(
     await page.evaluate(
       () => (window as unknown as { openedUrl: string }).openedUrl,
     ),
   );
   expect(url.host).toBe("wa.me");
-  expect(url.pathname).toBe(
-    info.project.name === "root" ? "/573136071110" : "/573001234567",
-  );
+  expect(url.pathname).toBe("/573001234567");
   expect(url.searchParams.get("text")).toContain("Plan: Premium");
   expect(url.searchParams.get("text")).toContain("Fecha: 18/10/2099");
   expect(url.searchParams.get("text")).toContain("oliva y beige");
@@ -255,7 +274,27 @@ test("validates brief and prepares WhatsApp without claiming delivery", async ({
   );
 });
 
-test("all twenty catalog links open the correct demo from a fresh URL", async ({
+async function catalogLinks(page: Page) {
+  const all: { href: string; label: string }[] = [];
+  for (const name of categories) {
+    await page.getByRole("button", { name, exact: true }).click();
+    const cards = page.getByRole("link", { name: /^Abrir demo:/ });
+    await expect(cards).toHaveCount(
+      demos.filter((item) => item.type === name).length,
+    );
+    all.push(
+      ...(await cards.evaluateAll((items) =>
+        items.map((item) => ({
+          href: item.getAttribute("href")!,
+          label: item.getAttribute("aria-label")!,
+        })),
+      )),
+    );
+  }
+  return all;
+}
+
+test("all catalog links open the correct demo from a fresh URL", async ({
   page,
 }, info) => {
   test.skip(
@@ -263,24 +302,11 @@ test("all twenty catalog links open the correct demo from a fresh URL", async ({
     "The full catalog is covered at phone and desktop sizes.",
   );
   await page.goto("./");
-  const links = page.getByRole("link", { name: /^Abrir demo:/ });
-  const wedding = await links.evaluateAll((items) =>
-    items.map((item) => [
-      item.getAttribute("href"),
-      item.getAttribute("aria-label"),
-    ]),
-  );
-  await page.getByRole("button", { name: "15 años", exact: true }).click();
-  const fifteen = await links.evaluateAll((items) =>
-    items.map((item) => [
-      item.getAttribute("href"),
-      item.getAttribute("aria-label"),
-    ]),
-  );
-  const all = [...wedding, ...fifteen];
-  expect(new Set(all.map(([href]) => href)).size).toBe(20);
+  test.setTimeout(100_000);
+  const all = await catalogLinks(page);
+  expect(new Set(all.map(({ href }) => href)).size).toBe(demos.length);
   const interactionPaths = new Set<string>();
-  for (const [href, label] of all) {
+  for (const { href, label } of all) {
     const id = href!.split("/").filter(Boolean).at(-1);
     await page.goto(`./#demo-${id}`);
     const dialog = page.getByRole("dialog", {
@@ -308,7 +334,7 @@ test("all twenty catalog links open the correct demo from a fresh URL", async ({
       `The demo ${href} fits the viewport`,
     ).toBe(true);
   }
-  expect(interactionPaths.size).toBe(20);
+  expect(interactionPaths.size).toBe(demos.length);
 });
 
 test("the arcade, comic and cake respond to guest input", async ({
@@ -391,19 +417,10 @@ test("every demo has a distinct local portrait and scene, and the album loads bo
     "The album and assets are checked at phone width.",
   );
   await page.goto("./");
-  const cards = page.getByRole("link", { name: /^Abrir demo:/ });
-  const ids = await cards.evaluateAll((els) =>
-    els.map((el) => el.getAttribute("href")!.split("/").filter(Boolean).at(-1)),
+  const ids = (await catalogLinks(page)).map(({ href }) =>
+    href.split("/").filter(Boolean).at(-1),
   );
-  await page.getByRole("button", { name: "15 años", exact: true }).click();
-  ids.push(
-    ...(await cards.evaluateAll((els) =>
-      els.map((el) =>
-        el.getAttribute("href")!.split("/").filter(Boolean).at(-1),
-      ),
-    )),
-  );
-  expect(ids).toHaveLength(20);
+  expect(ids).toHaveLength(demos.length);
   const urls = ids.flatMap((id) =>
     ["", "-detail", "-thumb"].map(
       (suffix) => `images/portraits/${id}${suffix}.webp`,

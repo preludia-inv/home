@@ -202,7 +202,7 @@ export function RequestForm({
           </h2>
           <p>
             {url
-              ? "Abrimos WhatsApp con tu solicitud. Revisa el mensaje y pulsa enviar allí para que podamos recibirlo. Si no se abrió, utiliza el botón."
+              ? "Tu mensaje está listo. Revisa el texto en WhatsApp y pulsa enviar allí para que podamos recibirlo. Si no se abrió, utiliza el botón."
               : "El canal de WhatsApp de Preludia todavía no está habilitado. Tu solicitud no se ha enviado; puedes copiarla y conservarla mientras tanto."}
           </p>
           {url && (

@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { demos } from "../demos";
+import { categories, demos, occasion } from "../demos";
 import type { Demo, DemoCategory } from "../demos";
 import { DemoArt } from "./DemoArt";
 import { Icon } from "./Icon";
@@ -7,8 +6,15 @@ import { demoPagePath } from "../lib/demo-pages";
 
 const highlights = new Set(["jardin", "cine", "orbita", "arcade"]);
 
-export function Portfolio({ onOpen }: { onOpen: (demo: Demo) => void }) {
-  const [category, setCategory] = useState<DemoCategory>("Bodas");
+export function Portfolio({
+  onOpen,
+  category,
+  onCategory,
+}: {
+  onOpen: (demo: Demo) => void;
+  category: DemoCategory;
+  onCategory: (category: DemoCategory) => void;
+}) {
   const shown = demos.filter((demo) => demo.type === category);
   return (
     <section id="inspiracion" className="inspiration section-spacing">
@@ -17,8 +23,9 @@ export function Portfolio({ onOpen }: { onOpen: (demo: Demo) => void }) {
           <div>
             <h2>Invitaciones para explorar</h2>
             <p>
-              Veinte celebraciones ficticias con su propio diseño y una
-              interacción que puedes probar.
+              {demos.length} celebraciones ficticias. Elige una ocasión para
+              abrir las invitaciones, escuchar su música y probar cada
+              interacción.
             </p>
           </div>
         </div>
@@ -27,23 +34,25 @@ export function Portfolio({ onOpen }: { onOpen: (demo: Demo) => void }) {
           role="group"
           aria-label="Filtrar invitaciones"
         >
-          {(["Bodas", "15 años"] as const).map((type) => (
+          {categories.map((type) => (
             <button
               type="button"
               key={type}
               className={category === type ? "filter active" : "filter"}
               aria-pressed={category === type}
-              onClick={() => setCategory(type)}
+              onClick={() => onCategory(type)}
             >
               {type}
             </button>
           ))}
           <span className="portfolio-count" aria-live="polite">
-            {shown.length} experiencias de{" "}
-            {category === "Bodas" ? "boda" : "quince años"}
+            {shown.length} experiencias de {occasion[category]}
           </span>
         </div>
-        <div className="portfolio-grid new-portfolio-grid">
+        <div
+          className="portfolio-grid new-portfolio-grid"
+          data-pair={shown.length === 2}
+        >
           {shown.map((demo) => (
             <article key={demo.id} className="new-portfolio-tile">
               <a

@@ -1,9 +1,8 @@
+import { categories } from "./demos";
+import { giftPrice } from "./pricing";
 export const events = [
-  "Bodas",
-  "15 años",
-  "Aniversarios",
+  ...categories,
   "Cumpleaños",
-  "Grados",
   "Baby showers",
   "Otros eventos",
 ];
@@ -34,6 +33,15 @@ export const premiumPortalFeatures = [
 ];
 
 export const faqs = [
+  {
+    question: "¿Puedo encargar un regalo sin organizar una fiesta?",
+    answer: `Sí. Por ${giftPrice} COP creamos una historia corta con tu dedicatoria, una interacción personalizada y una ronda de ajustes. Recibes un enlace para compartir. Si quieres un recorrido más extenso, acordamos su alcance y valor antes de empezar.`,
+  },
+  {
+    question: "¿Quién puede ver el regalo?",
+    answer:
+      "El enlace se puede reenviar y la página puede ser pública. Usamos textos e imágenes que tengas permiso de publicar. Evita información íntima o sensible. Si necesitas acceso restringido, consúltanos antes de encargarlo.",
+  },
   {
     question: "¿Mi invitación será igual a las de los ejemplos?",
     answer:

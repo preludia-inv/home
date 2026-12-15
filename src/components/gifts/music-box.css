@@ -1,0 +1,372 @@
+.calliope {
+  --rum: #5b1628;
+  --butter: #ffeac2;
+  color: var(--butter);
+  background:
+    radial-gradient(ellipse at 40% 45%, #881a26, transparent 66%),
+    repeating-linear-gradient(
+      90deg,
+      #6e1a2a 0%,
+      #591626 3%,
+      #571324 8%,
+      #681729 11%
+    );
+  padding: clamp(0.8rem, 2.2vw, 2.2rem);
+}
+.calliope-stage {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.8rem;
+  position: relative;
+  padding: clamp(1.6rem, 4vw, 4rem) 0.6rem;
+  border: 1px solid #ffd48366;
+  outline: 1px solid #ffda8877;
+  outline-offset: -0.4rem;
+  min-height: calc(100svh - 7.8rem);
+  max-width: 92rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.calliope-stage header > span,
+.calliope-strip small {
+  font-size: clamp(0.68rem, 1.1vw, 0.77rem);
+  font-weight: 750;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+.calliope-stage h1 {
+  font-size: clamp(2.55rem, 9.1vw, 6.8rem);
+  line-height: 0.94;
+  color: #fff4e0;
+  margin: 0.65rem 0 0;
+}
+.calliope-stage em {
+  color: #f5c67d;
+  font-style: italic;
+}
+.calliope-machine {
+  width: min(100%, 37rem);
+}
+.calliope-toy {
+  width: 100%;
+  display: block;
+  background: none;
+  padding: 0;
+  mask-image: radial-gradient(
+    ellipse 65% 67% at 49% 49%,
+    #000 68%,
+    transparent 100%
+  );
+}
+.calliope-toy .calliope-art {
+  width: 100%;
+  display: block;
+}
+.calliope-machine:has(.calliope-toy:focus-visible) {
+  outline: 2px solid var(--butter);
+  outline-offset: 2px;
+}
+.calliope-tools {
+  display: flex;
+  gap: 0.35rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0.35rem 0 0.45rem;
+}
+.calliope-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  background: none;
+  color: #ffebb7;
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  min-height: 46px;
+  line-height: 1.2;
+  padding: 0.55em 0.6em;
+  border: 1px solid #ebbd7488;
+  border-radius: 4px;
+  font-weight: 750;
+}
+.calliope-tools button span {
+  font-size: 1.35em;
+}
+.calliope-tools .calliope-wind {
+  background: linear-gradient(130deg, #f1b961, #ffeabb);
+  color: var(--rum);
+  box-shadow:
+    inset 0 0 0 3px #f8d082,
+    inset 0 0 0 4px #ad6438;
+}
+.calliope-strip {
+  background: linear-gradient(
+    90deg,
+    #ecd09a,
+    #fff1d5 14%,
+    #fff1d5 86%,
+    #ecd09a
+  );
+  width: min(100%, 30rem);
+  color: var(--rum);
+  padding: 1.8rem clamp(1.3rem, 6vw, 3.4rem) 2.1rem;
+  align-self: center;
+  position: relative;
+  border-block: 5px double #b8773d;
+  box-shadow: inset 0 0 1.8rem #cb905e25;
+  mask:
+    radial-gradient(circle 3px at 10px 50%, transparent 85%, black) left / 50%
+      13px repeat-y,
+    radial-gradient(circle 3px at calc(100% - 10px) 50%, transparent 85%, black)
+      right / 50.1% 13px repeat-y;
+}
+.calliope-perfs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  background: linear-gradient(#c58654, #c58654) center / 96% 1px no-repeat;
+  max-width: 14rem;
+  margin: 0 auto 1.2rem;
+}
+.calliope-perfs i {
+  display: grid;
+  place-content: center;
+  font: normal 0.84rem monospace;
+  color: #793b2d;
+  border-radius: 50%;
+  border: 1px solid #ba7846;
+  width: 2rem;
+  height: 2rem;
+  background: #fff2d6;
+}
+.calliope-perfs [data-done="true"] {
+  background: var(--rum);
+  color: #ffd28d;
+}
+.calliope-strip article h2 {
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+  line-height: 0.97;
+  margin: 0.6rem 0 0.8rem;
+}
+.calliope-strip p {
+  font-size: clamp(0.92rem, 1.3vw, 1.05rem);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+.calliope-score {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #b8773d;
+}
+.calliope-score p em {
+  display: block;
+  color: var(--rum);
+  font: italic 1.5rem/1 var(--serif);
+  margin-top: 0.65em;
+}
+.calliope-listen {
+  background: var(--rum);
+  color: #fff0d3;
+  font-size: 0.88rem;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  margin: 1rem 0;
+  border-radius: 4px;
+}
+.calliope-score > div {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  background: #5e2324;
+  padding: 4px;
+  border-radius: 2px;
+  margin-bottom: 0.5rem;
+}
+.calliope-score > div button {
+  min-width: 0;
+  color: #662a1b;
+  padding: 2.5rem 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 750;
+  background: linear-gradient(#efc991, #fffbea 62%, #f6d8a9);
+  border-bottom: 4px solid #b37938;
+  border-radius: 0 0 4px 4px;
+}
+.calliope-score > div button[data-sounding="true"] {
+  background: #ffc15b;
+  border-color: #ba621c;
+  transform: rotateX(9deg);
+}
+.calliope-score button:focus-visible {
+  outline-color: #126965;
+  outline-offset: 1px;
+}
+.calliope-tools button:focus-visible {
+  outline-color: var(--butter);
+}
+@media (min-width: 850px) {
+  .calliope-stage {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 0.8rem 2.4rem;
+    padding: clamp(2rem, 4.4vw, 5rem);
+  }
+  .calliope-stage header {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .calliope-stage h1 {
+    font-size: clamp(3.7rem, 6.2vw, 6.6rem);
+  }
+  .calliope-machine {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .calliope-strip {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .calliope-tools {
+    gap: 1rem;
+  }
+  .calliope-tools button {
+    padding-inline: 1.3rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .calliope-tools button {
+    transition:
+      color 0.3s,
+      background-color 0.3s;
+  }
+  .calliope-tools button:hover {
+    background-color: #912f39;
+  }
+  .calliope:not([data-turn="0"]) .calliope-orbit {
+    animation: calliope-turn 10s linear infinite;
+    animation-delay: var(--offset);
+  }
+  .calliope:not([data-turn="0"]) .calliope-back .calliope-orbit {
+    animation-name: calliope-return;
+  }
+  .calliope:not([data-turn="0"]) .calliope-steed {
+    animation: calliope-rock 1.65s ease-in-out infinite alternate;
+    animation-delay: var(--offset);
+  }
+  .calliope-winding {
+    transform-origin: 661px 453px;
+    animation: calliope-key 1.2s cubic-bezier(0.14, 0.6, 0.36, 1);
+  }
+  .calliope-sparks {
+    transform-origin: 342px 310px;
+    animation: calliope-firework 1.2s ease-out;
+  }
+  .calliope-perfs [data-done="true"] {
+    animation: calliope-stamp 0.46s ease-out;
+  }
+  .calliope-stage article {
+    animation: calliope-pull 0.8s cubic-bezier(0.16, 0.74, 0.14, 1);
+  }
+  .calliope-stage .calliope-spark {
+    animation: calliope-glint 2.5s linear infinite alternate;
+  }
+}
+@keyframes calliope-turn {
+  0%,
+  100% {
+    transform: translate(515px, 322px) scale(0.12, 0.86);
+    opacity: 1;
+  }
+  8% {
+    transform: translate(492px, 336px) scale(0.56, 0.93);
+  }
+  25% {
+    transform: translate(342px, 348px) scale(1);
+  }
+  42% {
+    transform: translate(192px, 336px) scale(0.56, 0.93);
+  }
+  50% {
+    transform: translate(169px, 322px) scale(0.12, 0.86);
+    opacity: 1;
+  }
+  50.01%,
+  99.99% {
+    opacity: 0;
+  }
+}
+@keyframes calliope-return {
+  0%,
+  49.99% {
+    opacity: 0;
+  }
+  50% {
+    transform: translate(169px, 322px) scale(-0.12, 0.86);
+    opacity: 1;
+  }
+  59% {
+    transform: translate(199px, 304px) scale(-0.5, 0.78);
+  }
+  75% {
+    transform: translate(342px, 295px) scale(-0.72, 0.75);
+  }
+  91% {
+    transform: translate(485px, 304px) scale(-0.5, 0.78);
+  }
+  100% {
+    transform: translate(515px, 322px) scale(-0.12, 0.86);
+    opacity: 1;
+  }
+}
+@keyframes calliope-key {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(360deg);
+  }
+}
+@keyframes calliope-rock {
+  from {
+    transform: translateY(-9px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
+@keyframes calliope-firework {
+  from {
+    transform: scale(0.32) rotate(-18deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.07);
+  }
+}
+@keyframes calliope-stamp {
+  0% {
+    transform: scale(1.55);
+  }
+  80% {
+    transform: scale(0.84);
+  }
+}
+@keyframes calliope-pull {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-9%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes calliope-glint {
+  from {
+    opacity: 0.18;
+  }
+  to {
+    opacity: 0.95;
+  }
+}

@@ -7,6 +7,9 @@ import { PremiumDemo } from "./PremiumDemo";
 import { Jump } from "./demo-parts";
 import { asset } from "../config";
 import { demoPagePath } from "../lib/demo-pages";
+import { Blueprint, Tassel } from "./Graduation";
+import { Timepiece, Toast } from "./Anniversaries";
+import { Picnic, Dice } from "./Reunions";
 import {
   Garden,
   Cinema,
@@ -33,6 +36,12 @@ import {
 } from "./QuinceRoutes";
 
 const routes = {
+  plano: Blueprint,
+  birrete: Tassel,
+  reloj: Timepiece,
+  brindis: Toast,
+  mantel: Picnic,
+  tablero: Dice,
   jardin: Garden,
   cine: Cinema,
   marea: Tide,
@@ -56,6 +65,12 @@ const routes = {
 } satisfies Record<(typeof demos)[number]["id"], ComponentType<DemoProps>>;
 
 const soundtracks: Readonly<Record<string, string>> = {
+  plano: "Luz de estudio",
+  birrete: "Primer latido",
+  reloj: "Bolero del domingo",
+  brindis: "Ciudad en ámbar",
+  mantel: "Migas al sol",
+  tablero: "Seis de seis",
   jardin: "Herbario",
   cine: "Antes del estreno",
   orbita: "Primera luz",
@@ -126,7 +141,8 @@ export function InvitationDemo({
     setMusicError(false);
     try {
       await player.play();
-    } catch {
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
       setMusicError(true);
     }
   }

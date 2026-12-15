@@ -1,0 +1,18 @@
+:is(.calliope-art, .beacon-map, .florist-art) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:is(.beacon, .calliope, .florist) :is(button, div, article, header) {
+  min-width: 0;
+}
+:is(.beacon, .calliope, .florist) :is(h1, h2, h3, p) {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+:is(.beacon, .calliope, .florist) button {
+  scroll-margin-block: 4.5rem 1rem;
+}
+:is(.beacon, .calliope, .florist) button:focus-visible {
+  outline-width: 3px;
+}

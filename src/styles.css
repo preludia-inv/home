@@ -551,6 +551,15 @@ ul {
   color: #54644d;
   white-space: nowrap;
 }
+.event-ribbon a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 0.25em;
+}
+.event-ribbon a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
 .event-ribbon i {
   font-style: normal;
   color: #929c7f;

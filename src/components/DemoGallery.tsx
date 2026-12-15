@@ -5,6 +5,74 @@ import type { Demo } from "../demos";
 type Frame = { key: string; label: string; note: string };
 
 const stories: Readonly<Record<string, Frame[]>> = {
+  plano: [
+    { key: "-story-1", label: "El taller", note: "Elisa revisa su maqueta" },
+    {
+      key: "-story-2",
+      label: "Mi equipo",
+      note: "Elisa y sus padres en el campus",
+    },
+  ],
+  birrete: [
+    {
+      key: "-story-1",
+      label: "La bata blanca",
+      note: "Tomás con su estetoscopio frente a una ventana",
+    },
+    {
+      key: "-story-2",
+      label: "Las que me esperaban",
+      note: "Tomás y su familia en el teatro",
+    },
+  ],
+  reloj: [
+    {
+      key: "-story-1",
+      label: "Nuestro paseo",
+      note: "Rosa y Hernán de la mano entre los arcos",
+    },
+    {
+      key: "-story-2",
+      label: "Lo que sembramos",
+      note: "La pareja con sus hijos en el jardín",
+    },
+  ],
+  brindis: [
+    {
+      key: "-story-1",
+      label: "Otro baile",
+      note: "Irene y Félix bailan frente a las luces de Medellín",
+    },
+    {
+      key: "-story-2",
+      label: "Por los amigos",
+      note: "Un brindis en la terraza con sus amigos",
+    },
+  ],
+  mantel: [
+    {
+      key: "-story-1",
+      label: "Postre para dos",
+      note: "Dos amigas comparten un trozo de torta",
+    },
+    {
+      key: "-story-2",
+      label: "El concierto",
+      note: "Amigos con una guitarra en el parque",
+    },
+  ],
+  tablero: [
+    {
+      key: "-story-1",
+      label: "El movimiento",
+      note: "Dos amigos mueven las fichas",
+    },
+    {
+      key: "-story-2",
+      label: "La revancha",
+      note: "Los jugadores celebran la partida",
+    },
+  ],
   marea: [
     {
       key: "-story-1",
@@ -269,6 +337,12 @@ const stories: Readonly<Record<string, Frame[]>> = {
 
 // The contact print is part of each story. Only the full-photo viewer is shared.
 const editions: Record<string, [string, string]> = {
+  plano: ["Archivo de obra", "Las manos detrás del plano"],
+  birrete: ["Promoción 2027", "Una guardia en familia"],
+  reloj: ["Bodas de oro", "El tiempo que compartimos"],
+  brindis: ["Terraza · 10 años", "Instantáneas de la noche"],
+  mantel: ["Sobremesa", "Un domingo de los nuestros"],
+  tablero: ["Partidas memorables", "La mesa del club"],
   jardin: ["Herbario", "Lo que floreció"],
   cine: ["Rollo 01", "Fuera de cámara"],
   marea: ["Cartagena", "Postales de la orilla"],
@@ -304,11 +378,13 @@ export function DemoGallery({ demo }: { demo: Demo }) {
       key: "",
       label: demo.names,
       note:
-        demo.type === "Bodas"
+        demo.type === "Bodas" || demo.type === "Aniversarios"
           ? "Retrato de la pareja"
-          : demo.id === "orbita"
-            ? "Valentina con su familia"
-            : "Retrato de la quinceañera",
+          : demo.type !== "15 años"
+            ? "Retrato de " + demo.names
+            : demo.id === "orbita"
+              ? "Valentina con su familia"
+              : "Retrato de la quinceañera",
     },
     {
       key: "-detail",
@@ -355,6 +431,80 @@ export function DemoGallery({ demo }: { demo: Demo }) {
   // Preserve each composition at phone width without masking the photographic edges.
   function composition() {
     switch (demo.id) {
+      case "plano":
+        return (
+          <div className="draft-album">
+            <div>
+              {heading}
+              {print(1)}
+            </div>
+            {print(2, true)}
+            {print(3, true)}
+            {print(0)}
+          </div>
+        );
+      case "birrete":
+        return (
+          <>
+            <div className="degree-album">
+              {print(0)}
+              {heading}
+              {print(3)}
+            </div>
+            <div className="degree-pair">
+              {print(1, true)}
+              {print(2, true)}
+            </div>
+          </>
+        );
+      case "reloj":
+        return (
+          <div className="oval-album">
+            {print(2)}
+            <div>
+              {print(1)}
+              {heading}
+              {print(0)}
+            </div>
+            {print(3)}
+          </div>
+        );
+      case "brindis":
+        return (
+          <>
+            <div className="skyline-prints">
+              {print(3)}
+              {print(2)}
+              {heading}
+            </div>
+            <div className="skyline-pair">
+              {print(0)}
+              {print(1)}
+            </div>
+          </>
+        );
+      case "mantel":
+        return (
+          <div className="picnic-prints">
+            {heading}
+            {print(3, true)}
+            {print(0)}
+            {print(1)}
+            {print(2, true)}
+          </div>
+        );
+      case "tablero":
+        return (
+          <div className="score-prints">
+            {print(1)}
+            {heading}
+            {print(3, true)}
+            <div>
+              {print(2)}
+              {print(0)}
+            </div>
+          </div>
+        );
       case "jardin":
         return (
           <div className="botanical-index">

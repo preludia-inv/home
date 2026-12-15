@@ -2,18 +2,18 @@ import { useEffect, useState } from "react";
 import { config } from "./config";
 import {
   essentialFeatures,
-  events,
   faqs,
   premiumFeatures,
   premiumPortalFeatures,
 } from "./data";
-import { demos } from "./demos";
+import { categories, demos } from "./demos";
 import { planPrices } from "./pricing";
-import type { Demo } from "./demos";
+import type { Demo, DemoCategory } from "./demos";
 import type { Plan } from "./lib/request";
 import { whatsAppUrl } from "./lib/request";
 import { DemoArt } from "./components/DemoArt";
 import { Portfolio } from "./components/Portfolio";
+import { GiftShowcase } from "./components/GiftShowcase";
 import { Icon } from "./components/Icon";
 import { Modal } from "./components/Modal";
 import { RequestForm } from "./components/RequestForm";
@@ -52,6 +52,7 @@ function WhatsAppLink({
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [category, setCategory] = useState<DemoCategory>("Bodas");
   const [selectedPlan, setSelectedPlan] = useState<Plan>("Quiero asesoría");
   const [demoHash, setDemoHash] = useState("");
   const [notice, setNotice] = useState<
@@ -91,8 +92,8 @@ function App() {
           <span className="wordmark-dot">.</span>
         </a>
         <nav className="desktop-nav" aria-label="Navegación principal">
-          <a href="#esencia">Nuestra esencia</a>
-          <a href="#inspiracion">Inspiración</a>
+          <a href="#inspiracion">Invitaciones</a>
+          <a href="#regalos">Regalos digitales</a>
           <a href="#como-funciona">Cómo funciona</a>
           <a href="#planes">Planes</a>
         </nav>
@@ -119,7 +120,8 @@ function App() {
             }}
           >
             <a href="#esencia">Nuestra esencia</a>
-            <a href="#inspiracion">Inspiración</a>
+            <a href="#inspiracion">Invitaciones</a>
+            <a href="#regalos">Regalos digitales</a>
             <a href="#como-funciona">Cómo funciona</a>
             <a href="#planes">Planes</a>
             <a href="#solicitud">Crear mi invitación</a>
@@ -135,24 +137,28 @@ function App() {
             </span>
             <h1>
               Invitaciones web
-              <br />
-              para <em>bodas y quince años.</em>
+              <br />y <em>regalos digitales.</em>
               <span className="title-sparkle" aria-hidden="true">
                 ✳
               </span>
             </h1>
             <p>
-              Cuéntanos cómo imaginas ese día. Diseñamos tu invitación y te
-              entregamos un enlace listo para compartir con tus invitados.
+              Diseñamos desde cero para bodas, quince años, grados, aniversarios
+              y reuniones. ¿Es para una sola persona?{" "}
+              <a href="#regalos" className="underlined-link">
+                Explora los regalos
+              </a>
+              .
             </p>
             <div className="hero-actions">
               <WhatsAppLink
                 onUnavailable={() => setNotice("whatsapp")}
                 className="button button-dark"
                 text="Consultar por WhatsApp"
+                message="¡Hola, Preludia! Quiero saber más sobre sus invitaciones y regalos digitales. Mi idea es…"
               />
               <a href="#inspiracion" className="text-link">
-                Explorar las demos <Icon name="arrow" />
+                Ver invitaciones <Icon name="arrow" />
               </a>
             </div>
             <div className="hero-footnote">
@@ -201,9 +207,11 @@ function App() {
         </section>
 
         <div className="event-ribbon" aria-label="Celebraciones que diseñamos">
-          {events.slice(0, 2).map((event) => (
+          {categories.map((event) => (
             <span key={event}>
-              {event}
+              <a href="#inspiracion" onClick={() => setCategory(event)}>
+                {event}
+              </a>
               <i aria-hidden="true">✧</i>
             </span>
           ))}
@@ -213,9 +221,9 @@ function App() {
           <div>
             <span className="eyebrow">LA ESENCIA DE Preludia</span>
             <h2>
-              Tu evento tiene su propia historia.
+              Tu historia tiene su propia forma.
               <br />
-              Tu invitación <em>también.</em>
+              Tu enlace <em>también.</em>
             </h2>
           </div>
           <div className="essence-copy">
@@ -234,7 +242,13 @@ function App() {
           </div>
         </section>
 
-        <Portfolio onOpen={openDemo} />
+        <Portfolio
+          onOpen={openDemo}
+          category={category}
+          onCategory={setCategory}
+        />
+
+        <GiftShowcase />
 
         <section
           id="como-funciona"
@@ -257,17 +271,17 @@ function App() {
             {[
               {
                 title: "Cuéntanos tu idea",
-                text: "Comparte cómo imaginas tu celebración, tus referencias y esos detalles que la hacen especial.",
+                text: "Cuéntanos qué vas a celebrar, a quién quieres sorprender y qué detalle no puede faltar.",
                 icon: "sparkle",
               },
               {
-                title: "Creamos tu invitación",
+                title: "Le damos forma",
                 text: "Damos vida a una experiencia pensada para ti. La revisamos contigo y afinamos los detalles.",
                 icon: "check",
               },
               {
                 title: "Comparte la emoción",
-                text: "Recibe tu enlace, envíalo a tus invitados y empieza a vivir la cuenta regresiva.",
+                text: "Recibe el enlace listo para enviarlo a tus invitados o a quien va a abrir tu regalo.",
                 icon: "link",
               },
             ].map((step, index) => (
@@ -293,7 +307,12 @@ function App() {
                 <em>Un plan para ti.</em>
               </h2>
               <p>
-                Dos formas de darle a tu celebración el comienzo que merece.
+                Dos planes para invitaciones. Si buscas un detalle para alguien,
+                consulta los{" "}
+                <a className="underlined-link" href="#regalos">
+                  regalos digitales
+                </a>
+                .
               </p>
             </div>
             <div className="plans-grid">
@@ -517,7 +536,8 @@ function App() {
             <p>Todo gran momento tiene un comienzo.</p>
           </div>
           <div className="footer-links">
-            <a href="#inspiracion">Inspiración</a>
+            <a href="#inspiracion">Invitaciones</a>
+            <a href="#regalos">Regalos digitales</a>
             <a href="#planes">Nuestros planes</a>
             <WhatsAppLink
               onUnavailable={() => setNotice("whatsapp")}

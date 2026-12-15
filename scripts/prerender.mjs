@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
 const [output = "dist", server = ".prerender"] = process.argv.slice(2);
-const { demoPages, render } = await import(
+const { demoPages, giftPages, render } = await import(
   pathToFileURL(resolve(server, "prerender.js")).href
 );
 const file = resolve(output, "index.html");
@@ -57,7 +57,7 @@ function demoHtml(demo) {
     )
     .replace(
       /<p class="no-script-note">[^<]*<\/p>/,
-      '<p class="no-script-note">Activa JavaScript para explorar las interacciones de esta invitación de muestra.</p>',
+      '<p class="no-script-note">Activa JavaScript para explorar esta experiencia de muestra.</p>',
     )
     .replace(placeholder, () => render(demo.id));
 }
@@ -66,8 +66,18 @@ await writeFile(
   file,
   template.replace(placeholder, () => render()),
 );
+const pages = [...demoPages, ...giftPages];
+const urls = [site, ...pages.map((page) => new URL(page.path, site).href)];
+await writeFile(
+  resolve(output, "sitemap.xml"),
+  '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+    urls
+      .map((url) => "<url><loc>" + escapeHtml(url) + "</loc></url>")
+      .join("") +
+    "</urlset>",
+);
 await Promise.all(
-  demoPages.map(async (demo) => {
+  pages.map(async (demo) => {
     const folder = resolve(output, demo.path);
     await access(resolve(output, demo.image));
     await mkdir(folder, { recursive: true });
@@ -75,5 +85,5 @@ await Promise.all(
   }),
 );
 console.log(
-  `Prerendered the Preludia landing and ${demoPages.length} standalone demos in ${output}/.`,
+  `Prerendered Preludia, ${demoPages.length} invitations and ${giftPages.length} gifts in ${output}/.`,
 );

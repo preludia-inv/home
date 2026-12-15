@@ -1,3 +1,11 @@
+.inspiration .portfolio-filters .filter { font-size:.82rem; min-height:44px; padding-inline:1.1rem; }
+@media (min-width: 681px) {
+ .inspiration .new-portfolio-grid[data-pair="true"] {grid-template-columns:repeat(2,minmax(0,1fr));max-width:62rem;margin-inline:auto;gap:clamp(1.6rem,4vw,4rem)}
+}
+@media (max-width: 700px) {
+ .inspiration .portfolio-filters .filter { font-size:.78rem; padding-inline:.85rem }
+ .inspiration .portfolio-count { flex-basis:100%; margin-top:.4rem; }
+}
 .experience .demo-route [id][tabindex="-1"] {
   scroll-margin-top: var(--experience-toolbar-offset, 78px);
 }

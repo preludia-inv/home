@@ -1,8 +1,10 @@
 # Preludia
 
-**Todo gran momento tiene un comienzo.** Invitaciones web personalizadas para bodas, 15 años, aniversarios, cumpleaños, grados, baby showers y otros eventos.
+**Todo gran momento tiene un comienzo.** Invitaciones web y regalos digitales personalizados.
 
-Este repositorio es el **Home oficial de Preludia**, enfocado en bodas y quince años. El portafolio reúne 20 experiencias ficticias con arte, historias e interacciones propias. WhatsApp es el contacto inicial y el formulario detallado es opcional.
+Este repositorio es el **Home oficial de Preludia**. El portafolio reúne 26 invitaciones ficticias (10 bodas, 10 quince años, 2 grados, 2 aniversarios y 2 reuniones) y 3 regalos interactivos. WhatsApp es el contacto inicial. El formulario detallado es opcional para invitaciones.
+
+Los regalos tienen sección propia en `#regalos`, páginas en `regalos/{id}/` y consulta directa con la referencia elegida. El precio de lanzamiento de $39.000 COP cubre una historia corta, una interacción a medida, una dedicatoria y una ronda de ajustes. Ver [decisión de producto](docs/regalos-digitales.md) y [estrategia de alojamiento y dominio](docs/alojamiento.md).
 
 ## Arquitectura
 
@@ -33,7 +35,7 @@ premium/                Portal de eventos desplegado aparte en Cloudflare
 
 El Home usa anclas. Cada demo también tiene una página estática, por ejemplo `/home/demos/orbita/`, con metadatos y portada propios para compartir. Los enlaces anteriores como `/home/#demo-jardin` siguen abriendo la vista de portafolio. Cada recorrido conserva su navegación y ofrece un acceso directo a fecha, mapa, calendario, programa con horas y vista previa de confirmación por WhatsApp. Cuando hay varias sedes, la demo muestra el horario y acceso de cada una. Las respuestas de prueba quedan en pantalla y los mapas abren lugares de referencia.
 
-La [dirección fotográfica de las demos](docs/fotografia-demos.md) identifica el origen de las imágenes ficticias. Las veinte pistas instrumentales son originales y se reproducen a petición. Los [escenarios de capacidad de Premium](docs/premium.md) documentan el alcance de la oferta y el tiempo que requiere cada pedido. La [evaluación de regalos digitales](docs/regalos-digitales.md) recoge esa línea de trabajo.
+La [dirección fotográfica de las demos](docs/fotografia-demos.md) identifica el origen de las imágenes ficticias. Las 26 pistas instrumentales son originales y se reproducen a petición. Los [escenarios de capacidad de Premium](docs/premium.md) documentan el alcance de la oferta y el tiempo que requiere cada pedido. Las páginas y el sitemap se generan desde los catálogos de `src/demos.ts` y `src/gifts.ts`. Los precios se centralizan en `src/pricing.ts`.
 
 ## Desarrollo y validación
 

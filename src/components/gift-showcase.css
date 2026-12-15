@@ -1,0 +1,142 @@
+.gift-page > nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4vw;
+  font-size: clamp(0.68rem, 2vw, 0.85rem);
+  min-height: 58px;
+  background: #182c22;
+  color: #fff7e9;
+}
+.gift-page > nav a {
+  padding-block: 13px;
+  font-weight: 650;
+}
+.gift-page > nav a:first-child {
+  font: 600 clamp(1rem, 3.4vw, 1.5rem)/1 var(--serif);
+}
+.gift-page > footer {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: clamp(3rem, 6vw, 6rem) 5%;
+  gap: 1.35rem;
+}
+.gift-page > footer p {
+  max-width: 50ch;
+}
+.gift-page > footer h2,
+.gift-lead h2 {
+  font: 500 clamp(2.45rem, 5.1vw, 5.2rem)/0.97 var(--serif);
+  letter-spacing: -0.045em;
+}
+.gift-showcase {
+  background: #eee9dc;
+}
+.gift-illustration {
+  position: relative;
+  overflow: hidden;
+  border-radius: 48% 48% 6px 6px/14% 14% 6px 6px;
+  isolation: isolate;
+}
+.gift-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gift-illustration span {
+  position: absolute;
+  inset: auto 1rem 1rem auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff9ee;
+  color: #203628;
+  width: 44px;
+  height: 44px;
+}
+.gift-lead,
+.gift-price {
+  display: flex;
+  gap: 1.25rem 3rem;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.gift-lead h2 {
+  margin-top: 0.9rem;
+  max-width: 12ch;
+}
+.gift-lead p,
+.gift-price p {
+  max-width: 44ch;
+}
+.gift-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 3vw, 3rem);
+  margin-block: clamp(2rem, 4vw, 4rem);
+}
+.gift-shelf small {
+  display: block;
+  margin: 1.5rem 0 0.55rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: 700;
+}
+.gift-shelf h3 {
+  font: 600 clamp(1.8rem, 2.6vw, 2.7rem)/1 var(--serif);
+  margin: 0 0 0.75rem;
+}
+.gift-shelf p,
+.gift-price p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.gift-price {
+  align-items: center;
+  padding-top: 2rem;
+  border-top: 1px solid #594d343d;
+}
+.gift-price strong {
+  display: block;
+  font: 600 2.8rem/1 var(--serif);
+}
+.gift-price div {
+  font-size: 0.82rem;
+}
+.gift-price p {
+  flex: 1 1 18rem;
+}
+.gift-price .button,
+.gift-page > footer .button {
+  padding-inline: 1rem;
+  max-width: 100%;
+}
+@media (max-width: 680px) {
+  .gift-shelf {
+    grid-template-columns: 1fr;
+    gap: 2.35rem;
+  }
+  .gift-shelf a {
+    max-width: 30rem;
+    margin: auto;
+  }
+  .gift-price p {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gift-illustration img,
+  .gift-illustration span {
+    transition: transform 0.6s;
+  }
+  .gift-shelf a:hover img {
+    transform: scale(1.04);
+  }
+  .gift-shelf a:hover span {
+    transform: rotate(-35deg);
+  }
+}
