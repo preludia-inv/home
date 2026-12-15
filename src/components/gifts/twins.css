@@ -1,0 +1,111 @@
+.twins {
+  background-color: #c4b3ed;
+  background-image: radial-gradient(#8f79be88 1px, transparent 1px);
+  background-size: 13px 13px;
+  color: #412447;
+  text-align: center;
+}
+.twins h1 {
+  margin: 0.35rem auto 1rem;
+  line-height: 0.92;
+  font-size: clamp(2.65rem, 6.2vw, 5rem);
+}
+.twins header p {
+  max-width: 42ch;
+  margin: auto;
+}
+.twins-table {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.5rem, 1.65vw, 1rem);
+  width: min(100%, 40rem);
+  margin: 1.4rem 0 1.9rem;
+}
+.twins-table button {
+  padding: 0;
+  background: none;
+  position: relative;
+  aspect-ratio: 0.91;
+}
+.twins-table button:nth-child(3n) {
+  rotate: 2deg;
+}
+.twins-table button:nth-child(3n + 2) {
+  rotate: -2deg;
+}
+.twins-face {
+  display: grid;
+  align-items: center;
+  position: absolute;
+  inset: 0;
+  background: #945278;
+  color: #fff8dd;
+  border: clamp(4px, 0.65vw, 8px) solid #fff6e2;
+  border-bottom-width: clamp(7px, 1vw, 14px);
+  box-shadow: 0 4px 4px #57336b40;
+}
+.twins-face > span {
+  font: normal clamp(1.36rem, 5vw, 2.5rem)/1 var(--serif);
+}
+.twins-face b {
+  display: block;
+  font: 700 0.74rem/1 sans-serif;
+}
+.twins-face svg {
+  display: block;
+  width: 100%;
+}
+.twins-table [aria-pressed="true"] .twins-face {
+  background: #ffe2af;
+}
+.twins-table [data-owned="true"] .twins-face {
+  background: #b4ebd1;
+}
+.twins-scrap {
+  background: #fff8e5;
+  width: min(100%, 38rem);
+  padding: 1.25rem;
+  position: relative;
+  box-shadow: 2px 4px 2px #45214f3b;
+}
+.twins-scrap:before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  height: 19px;
+  width: 7rem;
+  left: calc(50% - 3.5rem);
+  background: #fbd66cce;
+  rotate: 1deg;
+}
+.twins h2 {
+  margin: 0.4rem auto 0.6rem;
+}
+.twins-scrap button {
+  margin-top: 0.8rem;
+  background: #502652;
+  color: #fff5d7;
+  border-radius: 5px;
+  --ring: #412447;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .twins-table [aria-pressed="true"] .twins-face {
+    animation: twins-flip 0.55s ease-out;
+  }
+  .twins article {
+    animation: twins-write 0.6s ease;
+  }
+}
+@keyframes twins-flip {
+  from {
+    transform: perspective(330px) rotateY(-120deg);
+  }
+}
+@keyframes twins-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

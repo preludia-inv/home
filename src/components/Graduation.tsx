@@ -9,6 +9,26 @@ import { Calendar, Countdown, Jump, type DemoProps } from "./demo-parts";
 import { DemoConfirmation } from "./DemoGuestDetails";
 import { DemoGallery } from "./DemoGallery";
 import "./graduation.css";
+import { Recital, Darkroom } from "./degrees/Arts";
+import { Law, Botany } from "./degrees/Roots";
+import { Kitchen, Circuit } from "./degrees/AtTable";
+import { Printmaking, Prism } from "./degrees/Light";
+import "./degrees/studio.css";
+import "./degrees/arts.css";
+import "./degrees/roots.css";
+import "./degrees/at-table.css";
+import "./degrees/light.css";
+
+export const graduationRoutes = {
+  pentagrama: Recital,
+  foco: Darkroom,
+  sentencia: Law,
+  semilla: Botany,
+  receta: Kitchen,
+  codigo: Circuit,
+  tinta: Printmaking,
+  cosmos: Prism,
+};
 
 const bogotaDate = new Intl.DateTimeFormat("es-CO", {
   timeZone: "America/Bogota",

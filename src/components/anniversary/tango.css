@@ -1,0 +1,259 @@
+.experience-tango {
+  --scene-base: #180e12;
+  --scene-ink: #fff1d1;
+  --scene-accent: #f5c885;
+  --scene-paper: #fff4dd;
+  --scene-paper-ink: #391b1c;
+}
+.anni.tango {
+  background: var(--deep);
+  color: var(--text);
+}
+.tango > header {
+  text-align: center;
+  padding: var(--space) var(--side) 1.8rem;
+  background: radial-gradient(
+    ellipse at center top,
+    #630f28 0,
+    transparent 75%
+  );
+}
+.tango h2 {
+  font: 400 clamp(2.9rem, 10vw, 10rem)/0.97 var(--serif);
+  text-transform: uppercase;
+  color: var(--shine);
+  letter-spacing: -0.055em;
+  margin-bottom: 0.24rem;
+}
+.tango > header p {
+  font: italic clamp(1.95rem, 3.5vw, 3.45rem)/1 var(--serif);
+  margin: 0 0 1rem;
+}
+.tango nav {
+  justify-content: space-evenly;
+  margin: 1.6rem auto 0;
+  border-block: 3px double #be945a;
+  max-width: 48rem;
+}
+.tango nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  text-decoration: none;
+  font: 700 0.8rem var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.tango nav a:hover {
+  color: var(--shine);
+}
+.tango-scene,
+.tango-end,
+.tango-program {
+  display: grid;
+  align-items: center;
+  gap: var(--gap);
+  padding: var(--space) var(--side);
+}
+.tango-scene {
+  padding-top: 0;
+  text-align: center;
+}
+.tango-proscenium {
+  max-width: 32rem;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  outline: 2px solid #bd894a;
+  outline-offset: 5px;
+}
+.tango-proscenium:before,
+.tango-proscenium:after {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #470920 0%,
+    #930e28 9%,
+    #ca3a48 17%,
+    #710c17 23%,
+    #35051b 33.333%
+  );
+  box-shadow: inset 0 0 4rem #1d000a;
+  transition: transform 1.28s cubic-bezier(0.6, 0.04, 0.29, 1);
+  border-bottom: 10px double #cd9154;
+}
+.tango-proscenium:after {
+  inset: 0 0 0 50%;
+  scale: -1 1;
+}
+.tango-proscenium[data-open="true"]:before,
+.tango-proscenium[data-open="true"]:after {
+  transform: translateX(-100%) scaleX(0.28);
+}
+.tango-proscenium > div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  grid-auto-flow: column;
+  gap: 0.2em;
+  z-index: 1;
+  color: var(--shine);
+  font: italic clamp(4rem, 8vw, 7rem)/1 var(--serif);
+  text-shadow: 0 3px 9px black;
+  transition: opacity 0.3s;
+}
+.tango-proscenium[data-open="true"] > div {
+  opacity: 0;
+}
+.tango .tango-drape,
+.tango .anni-venue button {
+  background: var(--shine);
+  color: var(--ink);
+  font-weight: 800;
+  border: 0;
+  min-height: 50px;
+  padding: 0.85rem 1.85rem;
+  letter-spacing: 0.05em;
+}
+.tango .tango-drape {
+  position: relative;
+  z-index: 1;
+  margin-top: -0.65rem;
+}
+.tango .tango-drape:hover {
+  box-shadow: 0 0 1.8rem #fcab6177;
+}
+.tango .tango-turn {
+  color: var(--shine);
+  border: 0;
+  border-bottom: 1px solid;
+}
+.tango-steps {
+  position: relative;
+  display: block;
+  width: 13rem;
+  height: 7.8rem;
+  margin: 1.4rem auto;
+  color: #eac88d;
+  border-block: 1px solid #ddb57850;
+}
+.tango-steps svg {
+  position: absolute;
+  width: 1.2rem;
+  top: 2.5rem;
+  left: 50%;
+  transition: transform 0.85s cubic-bezier(0.25, 0.02, 0.16, 1);
+}
+.tango-steps svg:nth-child(1) {
+  transform: translate(-3.8rem, 1.5rem) rotate(-10deg);
+}
+.tango-steps svg:nth-child(2) {
+  transform: translate(-1.9rem, -1.4rem) rotate(14deg) scaleX(-1);
+}
+.tango-steps svg:nth-child(3) {
+  transform: translate(0.8rem, -1.5rem) rotate(170deg);
+  color: #ff7585;
+}
+.tango-steps svg:nth-child(4) {
+  transform: translate(2.6rem, 1.2rem) rotate(190deg) scaleX(-1);
+  color: #ff7585;
+}
+.tango-steps[data-step="1"] svg:nth-child(1) {
+  transform: translate(0.1rem, 1.9rem) rotate(-27deg);
+}
+.tango-steps[data-step="1"] svg:nth-child(2) {
+  transform: translate(-1.7rem, 0.8rem) rotate(-8deg) scaleX(-1);
+}
+.tango-steps[data-step="1"] svg:nth-child(3) {
+  transform: translate(0.2rem, -1.88rem) rotate(155deg);
+}
+.tango-steps[data-step="1"] svg:nth-child(4) {
+  transform: translate(-1.45rem, -1.85rem) rotate(164deg) scaleX(-1);
+}
+.tango-steps[data-step="2"] svg:nth-child(1) {
+  transform: translate(-1.8rem, 1.4rem) rotate(-5deg);
+}
+.tango-steps[data-step="2"] svg:nth-child(2) {
+  transform: translate(0.05rem, 1.4rem) rotate(6deg) scaleX(-1);
+}
+.tango-steps[data-step="2"] svg:nth-child(3) {
+  transform: translate(0.5rem, -1.42rem) rotate(175deg);
+}
+.tango-steps[data-step="2"] svg:nth-child(4) {
+  transform: translate(-1.4rem, -1.42rem) rotate(184deg) scaleX(-1);
+}
+.tango-dance h3 {
+  font-style: italic;
+}
+.tango-dance [role="status"] p {
+  animation: tango-bow 0.65s ease-out;
+}
+@keyframes tango-bow {
+  from {
+    opacity: 0.15;
+    filter: blur(4px);
+  }
+}
+.tango-program {
+  background: var(--sheet);
+  color: var(--ink);
+  outline: 4px double #60272d;
+  outline-offset: -0.65rem;
+}
+.tango-program .anni-note {
+  color: #871329;
+}
+.tango-program .anni-venue button {
+  background: #85192b;
+  color: var(--sheet);
+}
+.tango-program aside {
+  text-align: center;
+}
+.tango-program img {
+  max-width: 13rem;
+}
+.tango .anni-gift {
+  font: italic 1.67rem/1.1 var(--serif);
+  margin-top: 1rem;
+}
+.tango-end {
+  text-align: center;
+  background: radial-gradient(ellipse at 0 50%, #660c25, transparent 65%);
+}
+.tango-end aside p {
+  margin: 2rem auto;
+  font: italic clamp(2.6rem, 5.8vw, 6rem)/0.94 var(--serif);
+  color: var(--shine);
+}
+.tango .route-clock {
+  justify-content: center;
+}
+.tango .guest-confirmation {
+  border: 6px double #ae875c;
+}
+@media (min-width: 740px) {
+  .tango-scene,
+  .tango-program,
+  .tango-end {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tango-program aside {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+@media (min-width: 1050px) {
+  .tango-program {
+    grid-template-columns: 1fr 1.08fr 0.75fr;
+  }
+  .tango-program aside {
+    grid-column: auto;
+    display: block;
+  }
+}

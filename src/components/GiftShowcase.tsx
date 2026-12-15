@@ -3,10 +3,10 @@ import { gifts, giftPath, type Gift } from "../gifts";
 import { giftPrice } from "../pricing";
 import { whatsAppUrl } from "../lib/request";
 import { Icon } from "./Icon";
-import { GiftExperience } from "./gifts";
+import { useState } from "react";
 import "./gift-showcase.css";
 
-function OrderGift({ gift }: { gift?: Gift }) {
+export function OrderGift({ gift }: { gift?: Gift }) {
   const message = [
     "¡Hola, Preludia! Quiero encargar un regalo digital de " +
       giftPrice +
@@ -41,7 +41,16 @@ function OrderGift({ gift }: { gift?: Gift }) {
   );
 }
 
+const filters = {
+  Todos: gifts.map((g) => g.id),
+  "En pareja": ["lunas", "faros", "besos"],
+  Familia: ["canela", "barrilete", "album", "ventanas", "cajita"],
+  Amistad: ["ramo", "telefono"],
+} satisfies Record<string, readonly Gift["id"][]>;
+type Filter = keyof typeof filters;
 export function GiftShowcase() {
+  const [filter, setFilter] = useState<Filter>("Todos");
+  const ids: readonly string[] = filters[filter];
   return (
     <section id="regalos" className="gift-showcase section-spacing">
       <div className="section-shell">
@@ -53,36 +62,56 @@ export function GiftShowcase() {
             </h2>
           </div>
           <p>
-            Hay historias que se cuentan mejor jugando. Abre estas tres muestras
-            ficticias y descubre lo que podemos crear para alguien especial.
+            Una canción que cantaban en el carro, la receta de mamá o ese
+            «llegué bien» de todas las noches. Prueba estos diez regalos de
+            muestra e imagina el tuyo.
           </p>
         </div>
-        <div className="gift-shelf">
-          {gifts.map((g) => (
-            <a
-              key={g.id}
-              href={giftPath(g.id)}
-              aria-label={"Abrir regalo: " + g.title}
+        <div
+          className="gift-filters"
+          role="group"
+          aria-label="Para quién es el regalo"
+        >
+          {(Object.keys(filters) as Filter[]).map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={name === filter}
+              onClick={() => setFilter(name)}
             >
-              <div className="gift-illustration">
-                <img
-                  src={asset("images/gifts/" + g.id + ".webp")}
-                  width={960}
-                  height={720}
-                  alt=""
-                  loading="lazy"
-                />
-                <span>
-                  <Icon name="arrow" />
-                </span>
-              </div>
-              <small>{g.type}</small>
-              <h3>{g.title}</h3>
-              <p>{g.description}</p>
-            </a>
+              {name}
+            </button>
           ))}
+          <a href="#precio-regalo">Desde {giftPrice} COP ↓</a>
         </div>
-        <div className="gift-price">
+        <div className="gift-shelf">
+          {gifts
+            .filter((g) => ids.includes(g.id))
+            .map((g) => (
+              <a
+                key={g.id}
+                href={giftPath(g.id)}
+                aria-label={"Abrir regalo: " + g.title}
+              >
+                <div className="gift-illustration">
+                  <img
+                    src={asset("images/gifts/" + g.id + ".webp")}
+                    width={960}
+                    height={720}
+                    alt=""
+                    loading="lazy"
+                  />
+                  <span>
+                    <Icon name="arrow" />
+                  </span>
+                </div>
+                <small>{g.type}</small>
+                <h3>{g.title}</h3>
+                <p>{g.description}</p>
+              </a>
+            ))}
+        </div>
+        <div id="precio-regalo" className="gift-price">
           <div>
             <strong>{giftPrice}</strong> COP por regalo
           </div>
@@ -95,31 +124,5 @@ export function GiftShowcase() {
         </div>
       </div>
     </section>
-  );
-}
-
-export function GiftPage({ gift }: { gift: Gift }) {
-  return (
-    <main className="gift-page">
-      <nav aria-label="Regalos de Preludia">
-        <a href={asset("#regalos")}>← Preludia</a>
-        <span>Regalo de muestra</span>
-        <a href="#encargo">Pedir el mío ↓</a>
-      </nav>
-      <GiftExperience id={gift.id} />
-      <footer id="encargo">
-        <span className="eyebrow">REGALOS DIGITALES · {giftPrice} COP</span>
-        <h2>¿A quién quieres sorprender?</h2>
-        <p>
-          Imaginamos una historia con tu dedicatoria y una interacción especial.
-          Incluye una ronda de ajustes. Antes de empezar acordamos las fechas de
-          entrega y publicación.
-        </p>
-        <OrderGift gift={gift} />
-        <a className="underlined-link" href={asset("#regalos")}>
-          Ver todos los regalos
-        </a>
-      </footer>
-    </main>
   );
 }

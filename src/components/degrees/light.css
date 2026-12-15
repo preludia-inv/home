@@ -1,0 +1,409 @@
+/* Two-pass screen print: a roller follows the freshly transferred layer. */
+.silk {
+  --blue: #22335c;
+  background: #f9d762;
+  color: var(--blue);
+}
+.silk-poster,
+.silk-shop,
+.silk-dates,
+.silk-sign {
+  display: grid;
+  gap: 1.5rem var(--space);
+  padding: var(--space) var(--inset);
+  align-items: center;
+}
+.silk-poster > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.3rem;
+  justify-content: space-between;
+  border-top: 4px solid;
+  padding-top: 0.8rem;
+  font-weight: 720;
+}
+.silk-poster > div,
+.silk-poster h2,
+.silk-dates h3 {
+  grid-column: 1/-1;
+}
+.silk-poster h2,
+.silk-shop h3,
+.silk-dates h3 {
+  font: 790 clamp(3.2rem, 9vw, 8.35rem)/0.92 var(--sans);
+  letter-spacing: -0.08em;
+  margin: 0;
+}
+.silk-poster h2 {
+  color: #b42c24;
+  text-shadow: 3px 3px #fff8df;
+}
+.silk-poster figure {
+  margin: auto;
+  padding: 0.74rem;
+  background: #fff9e3;
+  box-shadow: 0.45rem 0.5rem 0 var(--blue);
+  width: min(95%, 25rem);
+  rotate: -2.5deg;
+}
+.silk-poster figcaption {
+  font-size: 1.25rem;
+  font-weight: 760;
+  margin-top: 0.65rem;
+}
+.silk-poster section p {
+  font-size: clamp(1.08rem, 2.6vw, 1.68rem);
+  line-height: 1.45;
+  letter-spacing: -0.045em;
+  font-weight: 620;
+}
+.silk-poster section a {
+  background: var(--blue);
+  border-radius: 100px;
+  color: #fff8df;
+  text-decoration: none;
+  padding: 0.95rem 1.4rem;
+  margin-top: 0.8rem;
+}
+.silk-shop {
+  background: #23345d;
+  color: #fff9df;
+}
+.silk-press {
+  width: min(92%, 23rem);
+  margin: auto;
+  position: relative;
+  box-shadow: 0.45rem 0.5rem 0 #0806196e;
+  border: 0.8rem solid #cc8b69;
+  outline: 1px solid #ffd593;
+  outline-offset: -0.55rem;
+}
+.silk-press svg {
+  width: 100%;
+  display: block;
+}
+.silk-pass {
+  animation: silk-paint 1.1s ease-in-out both;
+}
+@keyframes silk-paint {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.silk-press > i {
+  position: absolute;
+  inset: 0 -7% auto;
+  height: 2rem;
+  opacity: 0;
+  border: 4px solid #101d3d;
+  box-shadow: 0 0.3rem 0.4rem #262e4040;
+  animation: silk-roll 1.1s ease-in-out;
+}
+@keyframes silk-roll {
+  0% {
+    top: -4%;
+    opacity: 0;
+  }
+  13%,
+  84% {
+    opacity: 1;
+  }
+  to {
+    top: 94%;
+    opacity: 0;
+  }
+}
+.silk-shop h3,
+.silk-dates h3 {
+  font-size: clamp(2.3rem, 5.5vw, 4.35rem);
+  margin-bottom: 1rem;
+}
+.silk-shop nav {
+  gap: 0.55rem;
+}
+.silk-shop nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 2rem;
+  padding: 0.48rem 0.85rem;
+}
+.silk-shop nav i {
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid #fff;
+  border-radius: 50%;
+}
+.silk .silk-shop nav button[aria-pressed="true"] {
+  background: #ffda69;
+  color: #141f3f;
+}
+.silk-shop aside > button {
+  margin: 1rem 0.75rem 0.5rem 0;
+  padding: 0.8rem 1.08rem;
+  font-weight: 740;
+}
+.silk-shop .silk-draw {
+  background: #fff9df;
+  color: #1f2b53;
+  box-shadow: 0.25rem 0.25rem #e36567;
+}
+.silk-shop [role="status"] {
+  margin-top: 1rem;
+  min-height: 7.5rem;
+}
+.silk-shop [role="status"] strong {
+  font-size: 1.18rem;
+  color: #f7dc81;
+}
+.silk-dates {
+  background: #fff9e4;
+  align-items: start;
+}
+.silk-dates .degree-venue button {
+  border: 2px solid;
+  box-shadow: 0.25rem 0.25rem var(--blue);
+}
+.silk-sign .guest-confirmation {
+  --corner: 0;
+  box-shadow: 0.45rem 0.5rem 0 var(--blue);
+  position: relative;
+  z-index: 1;
+}
+.silk-sign .guest-confirmation h3 {
+  font: 790 clamp(1.95rem, 4vw, 2.9rem)/1 var(--sans);
+}
+.silk-sign > div {
+  display: none;
+}
+@media (min-width: 740px) {
+  .silk-poster,
+  .silk-shop,
+  .silk-dates {
+    grid-template-columns: 1fr 1fr;
+  }
+  .silk-poster figure {
+    grid-area: 3/2/4/3;
+  }
+  .silk-sign {
+    grid-template-columns: 1.35fr 0.65fr;
+  }
+  .silk-sign > div {
+    display: block;
+    color: #ba2b22;
+    font-size: min(28vw, 24rem);
+    line-height: 1;
+  }
+}
+
+/* A ribbon of colour crosses the dome. */
+.refraction {
+  --ice: #addefb;
+  color: #f1f6ff;
+  background: radial-gradient(circle at 50% 3%, #1e3155, #0c1126 24rem);
+}
+.refr-dome {
+  display: grid;
+  text-align: center;
+  gap: 0.6rem;
+  padding: clamp(2.2rem, 6vw, 5.7rem) var(--inset) 2rem;
+  position: relative;
+  isolation: isolate;
+}
+.refr-dome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse 55% 100% at 50% 108%,
+      transparent 98%,
+      #99bff958 98.5%,
+      #141b3166 99%
+    ),
+    radial-gradient(circle, #c4d2fa55 1px, transparent 1px) 50%/53px 73px;
+}
+.refr-dome span {
+  font: 650 0.77rem/1.6 var(--sans);
+  color: var(--ice);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.refr-dome h2 {
+  font: 400 clamp(3.65rem, 8.2vw, 7rem)/0.95 var(--serif);
+  margin: 1rem auto;
+}
+.refr-dome strong {
+  font-size: clamp(1.15rem, 2.7vw, 1.65rem);
+  letter-spacing: 0.06em;
+}
+.refr-dome time {
+  color: var(--ice);
+  font-weight: 530;
+}
+.refr-beam {
+  display: grid;
+  height: 1.35rem;
+  width: min(68%, 35rem);
+  isolation: isolate;
+  filter: drop-shadow(0 0 14px #e1eeff66);
+  margin: 0 auto 1rem;
+}
+.refr-beam i {
+  animation: refr-sweep 1.7s cubic-bezier(0.17, 0.65, 0.3, 1) both;
+}
+.refr-beam i:nth-child(odd) {
+  animation-delay: 0.2s;
+}
+@keyframes refr-sweep {
+  from {
+    scale: 0 1;
+    translate: -15% 0;
+  }
+  to {
+    scale: 1 1;
+    translate: 0 0;
+  }
+}
+.refr-note {
+  padding: 0.8rem max(var(--space), calc(50% - 28rem)) var(--space);
+  display: grid;
+  gap: 1.45rem var(--space);
+  align-items: center;
+}
+.refr-note figure {
+  width: min(88%, 22rem);
+  margin: auto;
+}
+.refr-note .degree-print {
+  border: 1px solid #92b9d7;
+  padding: 0.32rem;
+  box-shadow: 0 0 3.4rem #5384d35c;
+}
+.refr-note figcaption {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  margin-top: 0.75rem;
+  color: var(--ice);
+  text-align: center;
+}
+.refr-note p {
+  font: italic clamp(1.5rem, 3.35vw, 2.05rem)/1.22 var(--serif);
+}
+.refr-note a {
+  color: var(--ice);
+}
+.refr-lab {
+  background: radial-gradient(ellipse at center, #152445, #080c1b 70%);
+  margin: 0 var(--inset);
+  padding: var(--space) clamp(0.75rem, 4vw, 3rem);
+  text-align: center;
+  border: 1px solid #667eaf;
+  border-radius: 1.5rem;
+  box-shadow: 0 0 3rem #24407155;
+}
+.refr-lab h3,
+.refr-finish h3 {
+  font-size: clamp(2.1rem, 5vw, 4.1rem);
+}
+.refr-lab svg {
+  display: block;
+  max-width: 36rem;
+  width: 100%;
+  margin: auto;
+  filter: drop-shadow(0 0 0.6rem #5478bf88);
+}
+.refr-lab svg > :is(g, polygon, path) {
+  transition: transform 0.24s ease-out;
+}
+.refr-lab label {
+  display: block;
+  width: min(90%, 18rem);
+  margin: auto;
+  font-size: 0.86rem;
+  font-weight: 720;
+}
+.refr-lab output {
+  margin-left: 0.6rem;
+  color: #add7ff;
+}
+.refr-lab input[type="range"] {
+  display: block;
+  max-width: 100%;
+  accent-color: #bbd9ec;
+  margin: 0.6rem 0;
+}
+.refr-lab nav {
+  justify-content: center;
+  gap: 0.5rem;
+}
+.refr-lab nav button {
+  border-radius: 1.5rem;
+  padding: 0.44rem 1rem;
+}
+.refraction .refr-lab nav button[aria-pressed="true"] {
+  background: #c4dbff;
+  color: #172244;
+}
+.refraction .refr-lab nav button:first-child[aria-pressed="true"] {
+  background: #ffb199;
+}
+.refraction .refr-lab nav button:nth-child(2)[aria-pressed="true"] {
+  background: #ffdd92;
+}
+.refr-lab blockquote {
+  max-width: 45ch;
+  margin: 1.2rem auto 0;
+  min-height: 9rem;
+  animation: degree-ink-in 0.55s ease both;
+}
+.refr-lab blockquote strong {
+  display: block;
+  font: italic 1.8rem/1.3 var(--serif);
+  color: var(--ice);
+  margin-bottom: 0.6rem;
+}
+.refr-time {
+  padding: 1.8rem var(--inset);
+  text-align: center;
+}
+.refr-time .route-clock {
+  justify-content: center;
+  gap: 1.5rem;
+}
+.refr-time b {
+  display: block;
+  font: 400 clamp(2rem, 5vw, 3rem)/1 var(--serif);
+}
+.refr-finish {
+  padding: var(--space) var(--inset);
+  display: grid;
+  gap: 2.3rem var(--space);
+  align-items: center;
+}
+.refr-finish .degree-venue button {
+  color: #0e1428;
+  background: var(--ice);
+  border-radius: 100px;
+}
+.refr-finish .guest-confirmation {
+  border-radius: 1.5rem;
+  box-shadow: 0 0 2rem #579af551;
+  --corner: 1rem;
+}
+@media (min-width: 760px) {
+  .refr-note {
+    grid-template-columns: 1fr 1fr;
+  }
+  .refr-note figure {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .refr-finish {
+    grid-template-columns: 0.9fr 1.05fr;
+  }
+}

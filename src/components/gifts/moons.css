@@ -1,0 +1,74 @@
+.lunar {
+  background: #251947;
+  color: #fff5d9;
+  text-align: center;
+}
+.lunar h1 {
+  margin: 0.8rem 0;
+  color: #fff6de;
+}
+.lunar em,
+.lunar small {
+  color: #e4c0ff;
+}
+.lunar-telescope {
+  display: grid;
+  width: min(100%, 76rem);
+  align-items: center;
+  justify-items: center;
+}
+.lunar-telescope svg {
+  max-width: 42rem;
+  mask-image: radial-gradient(ellipse closest-side, #000 94%, transparent 151%);
+}
+.lunar-letter {
+  max-width: 28rem;
+  padding-top: 1rem;
+}
+.lunar label {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  color: #ffd0b0;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+.lunar input {
+  width: 100%;
+  accent-color: #ffcfa2;
+  margin: 0;
+  cursor: pointer;
+  height: 36px;
+}
+.lunar p {
+  margin: 0.8rem auto 1.4rem;
+}
+.lunar button {
+  background: #ffd0b0;
+  color: #321745;
+  border-radius: 50px;
+  --ring: #ffcfa2;
+}
+@media (min-width: 875px) {
+  .lunar-telescope {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 2rem;
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lunar-bunny,
+  .lunar-shadow {
+    transition: transform 0.85s cubic-bezier(0.22, 0.61, 0.24, 1.1);
+  }
+  .lunar article {
+    animation: lunar-phase 0.7s ease both;
+  }
+}
+@keyframes lunar-phase {
+  from {
+    opacity: 0.2;
+    transform: translateY(0.65rem);
+  }
+}

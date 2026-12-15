@@ -1,0 +1,248 @@
+.experience-cafe {
+  --scene-base: #183e32;
+  --scene-ink: #ffffdf;
+  --scene-accent: #ffd879;
+  --scene-paper: #fff6df;
+  --scene-paper-ink: #3e2a20;
+}
+.fonda > header {
+  background: var(--deep);
+  color: var(--text);
+  text-align: center;
+  padding: var(--space) var(--side) 0;
+  border-top: 1.4rem solid;
+  border-image: repeating-linear-gradient(
+      90deg,
+      #9e3924 0 2rem,
+      #fff1d2 2rem 4rem
+    )
+    32;
+}
+.fonda h2 {
+  font: italic 400 clamp(3.1rem, 10.4vw, 9rem)/0.96 var(--serif);
+  color: var(--shine);
+  margin: 1.2rem auto 2rem;
+}
+.fonda-house,
+.fonda-tray,
+.fonda-board,
+.fonda > footer {
+  display: grid;
+  align-items: center;
+  gap: var(--gap);
+}
+.fonda-house {
+  background: #f4c355;
+  color: var(--ink);
+  text-align: left;
+  border: 6px double #8c371c;
+  padding: 0.85rem;
+  position: relative;
+  margin-top: -1rem;
+  top: 1.3rem;
+}
+.fonda-house article {
+  padding: 0 3% 3%;
+}
+.fonda-house h3 {
+  color: #7a2c15;
+}
+.fonda-house a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.fonda-tray,
+.fonda-board,
+.fonda > footer {
+  padding: var(--space) var(--side);
+}
+.fonda-tray {
+  background:
+    repeating-linear-gradient(90deg, #ab4f1a08 0 1px, transparent 1px 6px),
+    #f7e4bc;
+  padding-top: calc(var(--space) + 2.2rem);
+}
+.fonda-menu {
+  text-align: left;
+  background: #fff6df;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  outline: 1px solid #bb6738;
+  outline-offset: -0.5rem;
+  box-shadow: 0 5px 9px #9e663229;
+}
+.fonda-menu p {
+  font: italic 1.45rem/1.2 var(--serif);
+  margin: 0.85rem 0 0;
+}
+.fonda .fonda-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 0.6rem;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.anni.fonda .fonda-menu button[aria-pressed="true"] {
+  background: #1b4738;
+  color: #fff1ce;
+  font-weight: 700;
+}
+.fonda-menu button span {
+  border-top: 2px dotted;
+  flex: 1;
+}
+.fonda-work {
+  text-align: center;
+}
+.fonda-cup {
+  display: block;
+  width: min(100%, 28rem);
+  margin-inline: auto;
+}
+.fonda-pour {
+  opacity: 0;
+}
+.fonda-stream {
+  opacity: 0;
+  transform-origin: 226px 94px;
+}
+.fonda-cup[data-step="1"] .fonda-crank {
+  transform-origin: 48px -40px;
+  animation: fonda-turn 0.58s ease-in-out 2;
+}
+.fonda-cup[data-step="1"] .fonda-gear {
+  transform-origin: 48px 44px;
+  animation: fonda-rotate 1.16s ease-out;
+}
+.fonda-cup[data-step="2"] .fonda-pot {
+  transform-origin: 181px 92px;
+  animation: fonda-tilt 1.75s ease-in-out;
+}
+.fonda-cup[data-step="2"] .fonda-stream {
+  animation: fonda-drip 1s 0.43s ease;
+}
+.fonda-cup[data-step="2"] .fonda-pour {
+  opacity: 1;
+  transform-origin: 263px 157px;
+  animation: fonda-fill 0.7s 0.65s both;
+}
+.fonda-steam {
+  animation: fonda-steam 2.2s linear infinite;
+}
+@keyframes fonda-turn {
+  50% {
+    scale: -1 1;
+  }
+}
+@keyframes fonda-rotate {
+  to {
+    rotate: 720deg;
+  }
+}
+@keyframes fonda-tilt {
+  25%,
+  75% {
+    transform: translate(-14px, -27px) rotate(58deg);
+  }
+}
+@keyframes fonda-drip {
+  0% {
+    opacity: 0;
+    scale: 1 0.1;
+  }
+  20%,
+  80% {
+    opacity: 1;
+    scale: 1 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+@keyframes fonda-fill {
+  from {
+    opacity: 0;
+    scale: 0.1;
+  }
+}
+@keyframes fonda-steam {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    translate: 8px -35px;
+  }
+}
+.fonda-work button,
+.fonda .anni-venue button {
+  background: #92351c;
+  color: #fff7d8;
+  border-radius: 0.3rem;
+  box-shadow: 0 4px 0 #56230a;
+  border: 0;
+  padding: 0.85rem 1.6rem;
+  font-weight: 700;
+}
+.fonda-work button:hover {
+  translate: 0 -2px;
+}
+.fonda-work p {
+  margin: 0.95rem auto 0;
+  font-size: 0.9rem;
+}
+.fonda-board {
+  background: #183e32;
+  color: var(--text);
+  border-block: 10px double #f3c574;
+}
+.fonda-board aside h3,
+.fonda .route-clock {
+  color: var(--shine);
+}
+.fonda .anni-venue button {
+  color: var(--ink);
+  background: var(--shine);
+}
+.fonda > footer {
+  background:
+    repeating-linear-gradient(90deg, #ce662717 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(#ce662717 0 14px, transparent 14px 28px),
+    var(--sheet);
+}
+.fonda > footer img {
+  max-width: 19rem;
+  padding: 0.5rem;
+  background: white;
+  rotate: -2deg;
+}
+.fonda .anni-gift {
+  font: italic 2rem/1.15 var(--serif);
+  text-align: center;
+  max-width: 22rem;
+  margin: 0 auto 1.3rem;
+}
+@media (min-width: 730px) {
+  .fonda-house,
+  .fonda-tray,
+  .fonda > footer,
+  .fonda-board {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fonda-house article {
+    padding-top: 3%;
+  }
+  .fonda-board aside {
+    border-right: 1px dashed #f5c66c;
+    padding-right: var(--gap);
+  }
+}

@@ -17,7 +17,7 @@ test("gifts are static, shareable pages with a separate order and a return link"
   await page.goto("./");
   await page.locator("#inicio a[href='#regalos']").click();
   const links = page.getByRole("link", { name: /^Abrir regalo:/ });
-  await expect(links).toHaveCount(3);
+  await expect(links).toHaveCount(10);
   await expect(page.locator(".gift-price")).toContainText("$39.000 COP");
   for (const [i, id] of ["cajita", "faros", "ramo"].entries()) {
     const title = await links.nth(i).locator("h3").innerText();
@@ -72,7 +72,9 @@ test("gifts are static, shareable pages with a separate order and a return link"
     "aria-pressed",
     "true",
   );
-  await expect(page.getByRole("link", { name: /^Abrir demo:/ })).toHaveCount(2);
+  await expect(page.getByRole("link", { name: /^Abrir demo:/ })).toHaveCount(
+    10,
+  );
 });
 
 test("each gift reaches its own surprise and can be replayed", async ({

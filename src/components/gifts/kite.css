@@ -1,0 +1,135 @@
+.kite {
+  background: #9cd9ee;
+  color: #15364c;
+  padding-inline: 0;
+  padding-bottom: 0;
+  align-content: end;
+}
+.kite-canvas {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  width: min(100%, 95rem);
+}
+.kite header {
+  text-align: center;
+  grid-column: 1/-1;
+}
+.kite h1 {
+  font-style: italic;
+  margin: 0.4rem 0 1rem;
+}
+.kite-outside {
+  width: min(100%, 54rem);
+}
+.kite-kit {
+  background: #fffced;
+  padding: clamp(1.25rem, 3.2vw, 3rem);
+  width: min(100%, 54rem);
+  box-shadow: 0 8px 0 #40606929;
+  align-self: center;
+}
+.kite p {
+  margin: 0.85rem auto 1rem;
+}
+.kite-swatches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  border-top: 1px dashed #39616666;
+  padding-top: 0.7rem;
+}
+.kite-swatches strong {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.kite-swatches button {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0.25rem;
+  width: 100%;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 5px;
+}
+.kite-swatches [aria-pressed="true"] {
+  border-color: #124153;
+  background: #eaf5ed;
+}
+.kite-swatches i {
+  display: block;
+  width: 1.12rem;
+  height: 1.12rem;
+  rotate: 45deg;
+  scale: 0.76;
+}
+.kite-launch {
+  margin-top: 1rem;
+  width: 100%;
+  background: #173e59;
+  color: #fefeea;
+  --ring: #163447;
+}
+.kite-launch:disabled {
+  background: #c6d9d7;
+  color: #345662;
+}
+@media (min-width: 840px) {
+  .kite-canvas {
+    grid-template-columns: 1fr 1.6fr;
+  }
+  .kite-kit {
+    margin: 1rem 0 3rem 4vw;
+    grid-area: 2/1;
+  }
+  .kite-outside {
+    grid-area: 2/2;
+    align-self: center;
+  }
+}
+.kite-unfurl {
+  transform-origin: 0 166px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kite-unfurl {
+    transition: transform 1s ease-in-out;
+  }
+  .kite-thread {
+    transition: d 1s ease;
+  }
+  .kite-rise {
+    transition: transform 1s ease-out;
+  }
+  .kite-tail {
+    transform-origin: 0 167px;
+    animation: kite-flap 1.5s ease-in-out infinite alternate;
+  }
+  .kite-cloud {
+    animation: kite-drift 12s ease-in-out infinite alternate;
+  }
+  .kite-float {
+    animation: kite-tilt 3s ease-in-out infinite alternate;
+  }
+}
+@keyframes kite-drift {
+  to {
+    transform: translateX(58px);
+  }
+}
+@keyframes kite-tilt {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+@keyframes kite-flap {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(25deg);
+  }
+}

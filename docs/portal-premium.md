@@ -1,6 +1,6 @@
 # Portal privado de Preludia Premium
 
-El Home y el portafolio se compilan para GitHub Pages. El portal se despliega por separado en Cloudflare Workers, que sirve su interfaz y API del mismo origen. D1 guarda los eventos, cupos, respuestas, mesas, ingresos y fotos. La cuenta de Cloudflare y sus credenciales se administran fuera del repositorio.
+El Home y el portafolio se compilan para Cloudflare Pages. El portal se despliega por separado en Cloudflare Workers, que sirve su interfaz y API del mismo origen. D1 guarda los eventos, cupos, respuestas, mesas, ingresos y fotos. La cuenta de Cloudflare y sus credenciales se administran fuera del repositorio.
 
 ## Operación del piloto
 
@@ -44,4 +44,4 @@ Las llaves se generan con 256 bits aleatorios, viajan por HTTPS en el encabezado
 
 Una base Free admite hasta 500 MB. Diez álbumes de hasta 160 fotos de 256 KiB ocupan como máximo 400 MiB de archivos antes de metadatos y capacidad de recuperación. Workers Free incluye 100.000 invocaciones y D1 Free 5 millones de filas leídas y 100.000 escritas por día. Las cuotas de la cuenta se comparten con los otros proyectos. Al agotarlas se pueden rechazar operaciones. El piloto usa D1 y los archivos estáticos de Workers. [Workers](https://developers.cloudflare.com/workers/platform/pricing/) · [D1](https://developers.cloudflare.com/d1/platform/limits/) · [Precios de D1](https://developers.cloudflare.com/d1/platform/pricing/)
 
-GitHub Pages aloja el portafolio estático. Sus términos limitan el uso para operar un negocio o un servicio comercial. El portal y los datos se publican en Cloudflare. [Límites de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+El [Home en Cloudflare Pages](https://preludia.pages.dev/) enlaza el portal mediante la variable pública `VITE_PREMIUM_PORTAL_URL`. Cada servicio se publica y revierte de forma independiente.

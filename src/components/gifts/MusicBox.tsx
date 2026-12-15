@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { useChimes } from "./useChimes";
 import type { CSSProperties } from "react";
 import "./music-box.css";
 
@@ -19,7 +20,6 @@ const tracks = [
     tune: [3, 5, 4, 2, 1, 3, 2, 0],
   },
 ];
-const octaves = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
 const keys = ["Do", "Re", "Mi", "Sol", "La", "Do alto"];
 const mane = "#a15036";
 
@@ -317,75 +317,10 @@ export function Carousel({ turns }: { turns: number }) {
   );
 }
 
-// A short score written for the demo, with a quiet upper partial on each tine.
-function useChimes() {
-  const context = useRef<AudioContext | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [current, setCurrent] = useState(-1);
-  const timeouts = useRef<number[]>([]);
-  const players = useRef<OscillatorNode[]>([]);
-  function silence() {
-    for (const source of players.current) source.stop();
-    players.current = [];
-    for (const t of timeouts.current) window.clearTimeout(t);
-    timeouts.current = [];
-  }
-  useEffect(
-    () => () => {
-      silence();
-      void context.current?.close();
-    },
-    [],
-  );
-  function stop() {
-    silence();
-    setPlaying(false);
-    setCurrent(-1);
-  }
-  function play(notes: number[]) {
-    stop();
-    setFailed(false);
-    try {
-      const audio = (context.current ??= new AudioContext());
-      void audio.resume().catch(() => {
-        setFailed(true);
-        stop();
-      });
-      setPlaying(true);
-      notes.forEach((note, i) => {
-        timeouts.current.push(
-          window.setTimeout(() => setCurrent(note), i * 358),
-        );
-        const start = audio.currentTime + i * 0.358;
-        [1, 2, 3.01].forEach((harmonic, h) => {
-          const wave = audio.createOscillator();
-          const amp = audio.createGain();
-          wave.frequency.value = octaves[note] * harmonic;
-          amp.gain.setValueAtTime(0, start);
-          amp.gain.linearRampToValueAtTime(
-            [0.12, 0.055, 0.014][h],
-            start + 0.009,
-          );
-          amp.gain.exponentialRampToValueAtTime(0.0001, start + 1.3);
-          wave.connect(amp).connect(audio.destination);
-          wave.start(start);
-          wave.stop(start + 1.4);
-          players.current.push(wave);
-        });
-      });
-      timeouts.current.push(window.setTimeout(stop, notes.length * 358 + 600));
-    } catch {
-      setFailed(true);
-      stop();
-    }
-  }
-  return { failed, playing, current, play, stop };
-}
-
 export function MusicBox() {
   const [turns, setTurns] = useState(0);
   const [sound, setSound] = useState(false);
+  const [coda, setCoda] = useState<number[]>([]);
   const chimes = useChimes();
   const started = turns > 0;
   const finished = turns === 3;
@@ -398,8 +333,10 @@ export function MusicBox() {
       requestAnimationFrame(() =>
         score.current?.scrollIntoView({ block: "nearest" }),
       );
-    if (!next) chimes.stop();
-    else if (sound) chimes.play(tracks[next - 1].tune);
+    if (!next) {
+      chimes.stop();
+      setCoda([]);
+    } else if (sound) chimes.play(tracks[next - 1].tune);
   }
   return (
     <section
@@ -420,7 +357,7 @@ export function MusicBox() {
             className="calliope-toy"
             aria-label={
               finished
-                ? "Tocar la melodía completa"
+                ? "Reproducir la melodía completa"
                 : "Girar la llave de la caja"
             }
             onClick={() => {
@@ -475,9 +412,38 @@ export function MusicBox() {
           </div>
           {finished && (
             <div className="calliope-score">
+              <svg
+                className="calliope-cherries"
+                viewBox="0 0 128 101"
+                aria-hidden="true"
+              >
+                <path
+                  d="M32 74Q58 46 61 9Q67 42 96 69"
+                  stroke="#4e6432"
+                  fill="none"
+                  strokeWidth="4"
+                />
+                <path
+                  d="M59 14Q41-8 12 26Q41 36 59 14M62 11Q84-9 101 14Q79 25 62 11"
+                  fill="#78833d"
+                />
+                {[31, 95].map((x) => (
+                  <g key={x} transform={"translate(" + x + " 74)"}>
+                    <circle r="23" fill="#ab2532" />
+                    <path
+                      d="M-13-6Q-9-14-4-13"
+                      stroke="#ffcbb4"
+                      strokeWidth="6"
+                      strokeLinecap="round"
+                      fill="none"
+                    />
+                  </g>
+                ))}
+              </svg>
               <p>
-                Hoy tú eliges cómo sigue la canción.{" "}
-                <em>Feliz cumpleaños, hermanita.</em>Con amor, Lara
+                Todavía me dejas la cereza de tu porción. Hoy te guardé las dos.
+                Toca las teclas y terminemos juntas la canción.
+                <em>Feliz cumpleaños, hermanita.</em>Tu hermana, Lara
               </p>
               <button
                 type="button"
@@ -503,6 +469,7 @@ export function MusicBox() {
                     data-sounding={chimes.current === i}
                     onClick={() => {
                       setSound(true);
+                      setCoda((previous) => [...previous, i].slice(-12));
                       chimes.play([i]);
                     }}
                   >
@@ -510,7 +477,32 @@ export function MusicBox() {
                   </button>
                 ))}
               </div>
-              <small>Toca las teclas para improvisar</small>
+              <small>Toca hasta 12 notas para crear tu final</small>
+              {coda.length > 0 && (
+                <section className="calliope-coda">
+                  <p aria-live="polite">
+                    {coda.map((n) => (n === 5 ? "Do′" : keys[n])).join(" · ")}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSound(true);
+                      chimes.play([...tracks[2].tune, ...coda]);
+                    }}
+                  >
+                    Oír nuestro final ♫
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCoda([]);
+                      chimes.stop();
+                    }}
+                  >
+                    Borrar mis notas
+                  </button>
+                </section>
+              )}
             </div>
           )}
           {chimes.failed && (

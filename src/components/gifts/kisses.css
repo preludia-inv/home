@@ -1,0 +1,106 @@
+.postcat {
+  background: #cc4b52;
+  color: #692c3c;
+}
+.postcat-sheet {
+  background:
+    linear-gradient(#ffd9cd, #ffd9cd) padding-box,
+    repeating-linear-gradient(
+        45deg,
+        #a6293c 0 14px,
+        #fff1dd 14px 23px,
+        #18565c 23px 37px,
+        #fff1dd 37px 46px
+      )
+      border-box;
+  border: 8px solid transparent;
+  padding: clamp(0.65rem, 3vw, 3rem);
+  width: min(100%, 76rem);
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 1.1rem;
+  box-shadow: 0 5px 20px #8024324a;
+  outline: 1px solid #ffe6ca;
+  outline-offset: 3px;
+}
+.postcat header {
+  text-align: center;
+  grid-column: 1/-1;
+}
+.postcat h1 {
+  margin: 0.55rem auto;
+  letter-spacing: -0.055em;
+}
+.postcat em {
+  color: #a7243f;
+}
+.postcat-portrait {
+  width: min(100%, 34rem);
+}
+.postcat-address {
+  width: min(100%, 29rem);
+}
+.postcat-stamps {
+  display: flex;
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+}
+.postcat-stamps button {
+  flex: 1;
+  color: #fffbed;
+  border: 2px dashed #fff8cb;
+  font-size: 1.28rem;
+  padding: 0.35rem 0.15rem 0.55rem;
+  --ring: #6a1838;
+}
+.postcat-stamps button[aria-pressed="true"] {
+  border-style: solid;
+  rotate: 3deg;
+}
+.postcat-stamps span {
+  display: block;
+  font-size: clamp(0.78rem, 1.35vw, 1rem);
+}
+.postcat-address p {
+  margin: 0.68rem 0 0.5rem;
+}
+.postcat-collect {
+  background: #942337;
+  color: #fff8cb;
+  border-radius: 6px;
+  --ring: #942337;
+  margin-top: 0.35rem;
+}
+@media (min-width: 840px) {
+  .postcat-sheet {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .postcat-address {
+    border-left: 1px solid #8525336e;
+    padding-left: 2rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .postcat-tail {
+    transform-origin: 532px 465px;
+    animation: postcat-tail 2s ease infinite alternate;
+  }
+  .postcat-arrived {
+    animation: postcat-push 0.9s ease;
+    transform-origin: 400px 400px;
+  }
+}
+@keyframes postcat-tail {
+  from {
+    transform: rotate(-15deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+@keyframes postcat-push {
+  45% {
+    transform: translateY(-42px) scale(1.17);
+  }
+}

@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
   if (!/^\/(?:[\w.-]+\/)*$/.test(base))
     throw new Error("VITE_BASE_PATH must be / or a path such as /home/.");
   const site = new URL(
-    env.VITE_SITE_URL || new URL(base, "https://preludia-inv.github.io/"),
+    env.VITE_SITE_URL || new URL(base, "https://preludia.pages.dev/"),
   );
   if (site.protocol !== "https:" || site.search || site.hash)
     throw new Error(
@@ -39,6 +39,6 @@ export default defineConfig(({ mode }) => {
         },
       },
     ],
-    build: { target: "es2022", sourcemap: false },
+    build: { target: "es2022", sourcemap: false, cssCodeSplit: false },
   };
 });

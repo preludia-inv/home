@@ -318,6 +318,39 @@ export function Seascape({
       </g>
       {warm && (
         <g>
+          <g transform="translate(424 108)">
+            <path
+              className="beacon-stars"
+              d="M0 62L-67 5L-54-31L-20-36L0-16L20-36L54-31L67 5Z"
+              fill="none"
+              stroke="#ffe5aa"
+              strokeWidth="2"
+              pathLength="1"
+            />
+            {[
+              [0, 62],
+              [-67, 5],
+              [-54, -31],
+              [-20, -36],
+              [0, -16],
+              [20, -36],
+              [54, -31],
+              [67, 5],
+            ].map(([x, y], i) => (
+              <g key={i} transform={"translate(" + x + " " + y + ")"}>
+                <g
+                  className="beacon-wish"
+                  style={{ animationDelay: i * 0.18 + "s" }}
+                >
+                  <circle r="20" fill={"url(#" + id + "-glow)"} />
+                  <path
+                    d="M0-11L3-2L8 0L3 2L0 11L-3 2L-8 0L-3-2Z"
+                    fill="#fff9d8"
+                  />
+                </g>
+              </g>
+            ))}
+          </g>
           {[0, 1, 2].map((i) => (
             <circle
               key={i}
@@ -383,7 +416,7 @@ export function Crossing() {
               <h2>{done ? "Te amo, Violeta" : page.heading}</h2>
               <p>
                 {done
-                  ? "El próximo viernes llego en el primer bus. Guárdame tu lado del balcón. Llevo café para dos y una semana entera para aprender a silbar."
+                  ? "Llego el viernes en el primer bus, mi vida. Deja mi silla junto a la tuya en el balcón. Llevo café para dos y una semana entera para aprender a silbar."
                   : page.line}
               </p>
             </article>

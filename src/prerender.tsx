@@ -1,8 +1,9 @@
 import { renderToString } from "react-dom/server";
-import App, { StandaloneInvitation } from "./App";
+import App from "./App";
+import { StandaloneInvitation } from "./components/StandaloneInvitation";
 import { demos, occasion } from "./demos";
 import { gifts, giftPath } from "./gifts";
-import { GiftPage } from "./components/GiftShowcase";
+import { GiftPage } from "./components/GiftPage";
 import { demoPagePath } from "./lib/demo-pages";
 import type { DemoId } from "./lib/demo-pages";
 import type { Gift } from "./gifts";

@@ -7,9 +7,12 @@ import { PremiumDemo } from "./PremiumDemo";
 import { Jump } from "./demo-parts";
 import { asset } from "../config";
 import { demoPagePath } from "../lib/demo-pages";
-import { Blueprint, Tassel } from "./Graduation";
-import { Timepiece, Toast } from "./Anniversaries";
+import { Blueprint, Tassel, graduationRoutes } from "./Graduation";
+import { Timepiece, Toast, anniversaryRoutes } from "./Anniversaries";
+import { graduationSoundtracks } from "../graduations";
+import { anniversarySoundtracks } from "../anniversaries";
 import { Picnic, Dice } from "./Reunions";
+import { gatheringRoutes } from "./Gatherings";
 import {
   Garden,
   Cinema,
@@ -36,6 +39,9 @@ import {
 } from "./QuinceRoutes";
 
 const routes = {
+  ...gatheringRoutes,
+  ...graduationRoutes,
+  ...anniversaryRoutes,
   plano: Blueprint,
   birrete: Tassel,
   reloj: Timepiece,
@@ -65,6 +71,16 @@ const routes = {
 } satisfies Record<(typeof demos)[number]["id"], ComponentType<DemoProps>>;
 
 const soundtracks: Readonly<Record<string, string>> = {
+  fogata: "Tras la montaña",
+  pasta: "Amasar el domingo",
+  pista: "Neón en la pista",
+  club: "Una página más",
+  terraza: "Tarde de patio",
+  karaoke: "En el último coro",
+  huerta: "Sol de balcón",
+  ruta: "Kilómetro cero",
+  ...graduationSoundtracks,
+  ...anniversarySoundtracks,
   plano: "Luz de estudio",
   birrete: "Primer latido",
   reloj: "Bolero del domingo",

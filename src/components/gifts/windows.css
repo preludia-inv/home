@@ -1,0 +1,91 @@
+.windows {
+  background: #173b4c;
+  color: #ffefbd;
+  padding-inline: 0;
+}
+.windows header {
+  text-align: center;
+  padding: 0 1rem;
+}
+.windows h1 {
+  margin: 0.7rem auto 1.2rem;
+}
+.windows-street {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  width: min(100%, 78rem);
+}
+.windows-house {
+  position: relative;
+  width: min(100%, 43rem);
+  mask-image: linear-gradient(#000 90%, transparent);
+}
+.windows .windows-peek {
+  position: absolute;
+  width: 17%;
+  height: 25%;
+  border-radius: 4px;
+  background: none;
+  color: #fff7db;
+  padding: 0;
+  font-size: clamp(0.8rem, 2.45vw, 1.36rem);
+  font-weight: 800;
+  text-shadow: 0 1px 2px #000;
+}
+.windows-peek[aria-pressed="false"]::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 28% 1%;
+  background: #173e44;
+  border-radius: 6px;
+  z-index: -1;
+}
+.windows-peek[aria-pressed="false"] {
+  isolation: isolate;
+}
+.windows-voice {
+  text-align: center;
+  padding: 1rem 1.4rem;
+  width: min(100%, 29rem);
+}
+.windows h2 {
+  margin: 0.7rem 0;
+}
+.windows p {
+  color: #fff5db;
+}
+.windows-lights {
+  color: #163449;
+  background: #f7d18a;
+  --ring: #ffefbd;
+  margin-top: 1.15rem;
+  border-radius: 0.35rem;
+}
+@media (min-width: 920px) {
+  .windows-street {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.65rem;
+  }
+  .windows-voice {
+    text-align: left;
+  }
+}
+.windows-shutter {
+  transform-origin: 62px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .windows-shutter {
+    transition: transform 0.63s ease-in-out;
+  }
+  .windows article {
+    animation: windows-voice 0.6s ease;
+  }
+}
+@keyframes windows-voice {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}

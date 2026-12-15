@@ -1,0 +1,196 @@
+/* Poster, score and darkroom all use the same factual blocks, sized to their own grids. */
+.experience-pentagrama {
+  --scene-base: #38111b;
+  --scene-ink: #fff4de;
+  --scene-accent: #f2cb91;
+  --scene-paper: #fff7e7;
+  --scene-paper-ink: #501c26;
+}
+.experience-foco {
+  --scene-base: #191a19;
+  --scene-ink: #faf9f3;
+  --scene-accent: #ffa969;
+  --scene-paper: #f7f6ee;
+  --scene-paper-ink: #222;
+}
+.experience-sentencia {
+  --scene-base: #222438;
+  --scene-ink: #fcf5e6;
+  --scene-accent: #f6d590;
+  --scene-paper: #fbf4e7;
+  --scene-paper-ink: #242336;
+}
+.experience-semilla {
+  --scene-base: #183e30;
+  --scene-ink: #fcfcec;
+  --scene-accent: #f5dd87;
+  --scene-paper: #f5f1db;
+  --scene-paper-ink: #183f2e;
+}
+.experience-receta {
+  --scene-base: #722711;
+  --scene-ink: #fff6d1;
+  --scene-accent: #ffd773;
+  --scene-paper: #fff9de;
+  --scene-paper-ink: #5f240c;
+}
+.experience-codigo {
+  --scene-base: #14142a;
+  --scene-ink: #f4f5ff;
+  --scene-accent: #c6ff59;
+  --scene-paper: #f6f3ff;
+  --scene-paper-ink: #251e3d;
+}
+.experience-tinta {
+  --scene-base: #202b38;
+  --scene-ink: #fff6e9;
+  --scene-accent: #ffcd62;
+  --scene-paper: #fffae9;
+  --scene-paper-ink: #232636;
+}
+.experience-cosmos {
+  --scene-base: #0d1229;
+  --scene-ink: #fbfaff;
+  --scene-accent: #9de0fc;
+  --scene-paper: #f0f6ff;
+  --scene-paper-ink: #121831;
+}
+.degree-art {
+  --space: clamp(1.25rem, 6.4vw, 5.25rem);
+  --inset: max(var(--space), calc((100% - 69rem) / 2));
+  --rule: 1px solid color-mix(in srgb, currentColor 33%, transparent);
+  --sans: "Manrope Variable", sans-serif;
+  font-weight: 500;
+  line-height: 1.54;
+  background: var(--scene-paper);
+  color: var(--scene-paper-ink);
+}
+.degree-art
+  :where(figure, section, article, div, aside, header, nav, span, strong) {
+  min-width: 0;
+}
+.degree-art :where(figure, blockquote) {
+  margin: 0;
+}
+.degree-art :where(.degree-print) {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  max-width: 600px;
+  object-fit: contain;
+}
+.degree-art :where(p, a, time, li, strong, h2, h3, figcaption) {
+  overflow-wrap: anywhere;
+}
+.degree-art :where(a, button, input, summary):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.degree-art [tabindex="-1"]:focus-visible {
+  outline: 2px dashed currentColor;
+  outline-offset: 5px;
+}
+.degree-art :where(h2, h3) {
+  text-wrap: balance;
+  line-height: 1.02;
+}
+.degree-art :where(p) {
+  line-height: 1.67;
+}
+.degree-art :where(a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.35em;
+  font-size: 0.89rem;
+  font-weight: 730;
+  text-underline-offset: 0.35em;
+}
+.degree-art :where(button) {
+  transition:
+    transform 0.22s,
+    background-color 0.22s,
+    color 0.22s;
+}
+.degree-art :where(button:enabled:not(.album-print)):active {
+  transform: scale(0.97);
+}
+.degree-art .degree-venue > strong {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1.2rem;
+  line-height: 1.24;
+}
+.degree-art .degree-venue button {
+  margin-top: 0.65rem;
+  padding: 0.82rem 1.1rem;
+  font-weight: 740;
+  font-size: 0.9rem;
+}
+.degree-art .wed-directions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.degree-art .degree-setlist {
+  padding: 0;
+  list-style: none;
+  margin: 1.6rem 0;
+}
+.degree-art .degree-setlist li {
+  display: grid;
+  grid-template-columns: 6.3rem 1fr;
+  gap: 0.35rem 1rem;
+  border-top: var(--rule);
+  padding: 0.85rem 0;
+}
+.degree-art .degree-setlist li:last-child {
+  border-bottom: var(--rule);
+}
+.degree-art .degree-setlist time {
+  font-variant-numeric: tabular-nums;
+}
+.degree-art .route-clock {
+  column-gap: clamp(8px, 2vw, 1.4rem);
+}
+.degree-art .guest-confirmation {
+  width: min(100%, 39rem);
+  margin: auto;
+}
+@keyframes degree-ink-in {
+  from {
+    opacity: 0;
+    translate: 0 0.8rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.degree-art h2 {
+  animation: degree-ink-in 0.8s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .degree-art *,
+  .degree-art *::after,
+  .degree-art *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (hover: hover) {
+  .degree-art a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .degree-art button:enabled:not(.album-print):hover {
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 410px) {
+  .degree-art .degree-setlist li {
+    grid-template-columns: 1fr;
+  }
+}

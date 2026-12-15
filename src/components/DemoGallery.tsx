@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { asset } from "../config";
 import type { Demo } from "../demos";
+import { albums, StoryAlbum } from "./StoryAlbum";
 
 type Frame = { key: string; label: string; note: string };
 
@@ -372,7 +373,8 @@ export function DemoGallery({ demo }: { demo: Demo }) {
   const [developed, setDeveloped] = useState(false);
   const start = useRef<{ x: number; y: number } | null>(null);
   const viewer = useRef<HTMLDialogElement>(null);
-  const [label, title] = editions[demo.id];
+  const extra = albums[demo.id];
+  const [label, title] = extra ?? editions[demo.id];
   const frames: Frame[] = [
     {
       key: "",
@@ -391,7 +393,13 @@ export function DemoGallery({ demo }: { demo: Demo }) {
       label: "El ambiente de la celebración",
       note: "Dirección visual de esta invitación",
     },
-    ...stories[demo.id],
+    ...(extra
+      ? [2, 3].map((n) => ({
+          key: "-story-" + (n - 1),
+          label: extra[n],
+          note: extra[n] + " · " + demo.names,
+        }))
+      : stories[demo.id]),
   ];
   const current = frames[photo];
   const source = (index: number) =>
@@ -430,6 +438,8 @@ export function DemoGallery({ demo }: { demo: Demo }) {
   );
   // Preserve each composition at phone width without masking the photographic edges.
   function composition() {
+    if (extra)
+      return <StoryAlbum id={demo.id} print={print} heading={heading} />;
     switch (demo.id) {
       case "plano":
         return (

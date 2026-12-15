@@ -1,0 +1,206 @@
+.experience-faro {
+  --scene-base: #0b2036;
+  --scene-ink: #f9f3e5;
+  --scene-accent: #ffcb94;
+  --scene-paper: #eef5f6;
+  --scene-paper-ink: #1a2c42;
+}
+.silver > header,
+.silver > footer,
+.silver-shore,
+#silver-view {
+  display: grid;
+  align-items: center;
+  gap: var(--gap);
+  padding: var(--space) var(--side);
+}
+.silver > header,
+.silver > footer {
+  background: var(--deep);
+  color: var(--text);
+}
+.silver > header {
+  background:
+    radial-gradient(ellipse at 95% 50%, #31546a, transparent 70%), #0b2036;
+}
+.silver .anni-note,
+.silver-names,
+.silver > header a,
+#silver-view a {
+  color: var(--shine);
+}
+.silver > header h2 {
+  font-style: italic;
+  font-size: clamp(3.85rem, 8.3vw, 8rem);
+  letter-spacing: -0.06em;
+  margin: 0 0 1rem;
+}
+.silver-names {
+  font: 400 clamp(1.6rem, 2.4vw, 2.6rem)/1 var(--serif);
+}
+.silver-post {
+  position: relative;
+  display: grid;
+  justify-self: center;
+  max-width: 29rem;
+  padding: 0.7rem 0.7rem 1.25rem;
+  color: var(--ink);
+  background: #fff6e6;
+  gap: 1rem;
+  text-align: center;
+  rotate: 2deg;
+  box-shadow: 0 1.6rem 2rem #07152766;
+  animation: silver-arrive 1s ease-out;
+}
+.silver-post time {
+  font: italic 400 1.65rem/1 var(--serif);
+}
+.silver a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+.silver > header a {
+  text-decoration: none;
+  border-bottom: 1px solid;
+  letter-spacing: 0.04em;
+}
+.silver > header a:hover {
+  translate: 0 3px;
+}
+#silver-view {
+  background: #153653;
+  color: #fff8e7;
+  position: relative;
+}
+.silver-sunset {
+  display: block;
+  max-width: 100%;
+  border-radius: 45% 45% 0 0 / 44% 44% 0 0;
+}
+.silver-ripples {
+  animation: silver-glow 2.7s ease-in-out infinite alternate;
+}
+.silver-beam {
+  animation: silver-light 4.3s ease-in-out infinite alternate;
+  transform-origin: 554px 76px;
+}
+.silver-sail {
+  animation: silver-bob 3s ease-in-out infinite;
+}
+@keyframes silver-arrive {
+  from {
+    rotate: -4deg;
+    translate: 0 1rem;
+  }
+}
+@keyframes silver-glow {
+  to {
+    opacity: 0.44;
+    translate: 8px;
+  }
+}
+@keyframes silver-bob {
+  50% {
+    rotate: 7deg;
+    translate: 0 4px;
+  }
+}
+@keyframes silver-light {
+  to {
+    scale: 0.27 1.2;
+  }
+}
+#silver-view figcaption {
+  background: #0b2036;
+  padding: 1rem;
+  font-size: 0.86rem;
+}
+#silver-view input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--shine);
+}
+#silver-view figcaption div {
+  display: flex;
+  justify-content: space-between;
+}
+#silver-view button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+  padding: 0 0.7rem;
+  background: transparent;
+}
+#silver-view button[aria-pressed="true"] {
+  color: var(--shine);
+  border-color: currentColor;
+}
+#silver-view h3 {
+  font: italic clamp(3.2rem, 6vw, 6rem)/1 var(--serif);
+}
+#silver-view p {
+  animation: silver-words 0.6s ease-out;
+}
+@keyframes silver-words {
+  from {
+    opacity: 0.25;
+    translate: 0 0.8rem;
+  }
+}
+.silver-night {
+  background: #e4dbce;
+  color: var(--ink);
+  padding: 1.7rem;
+}
+.silver .route-clock {
+  margin: 0;
+  justify-content: center;
+  text-align: center;
+}
+.silver .anni-venue button {
+  background: var(--ink);
+  color: var(--sheet);
+}
+.silver-shore article {
+  border-block: 1px solid #43687e;
+  padding: 1.2rem 0;
+}
+.silver > footer aside {
+  text-align: center;
+}
+.silver > footer img {
+  max-width: 20rem;
+}
+.silver > footer .anni-gift {
+  font: italic 1.65rem/1.2 var(--serif);
+  margin: 1.3rem auto 0;
+  max-width: 26rem;
+}
+.silver .guest-confirmation {
+  border: 4px double #846239;
+}
+@media (min-width: 750px) {
+  .silver > header,
+  .silver-shore {
+    grid-template-columns: 1fr 1fr;
+  }
+  .silver > header > div:first-child {
+    align-self: end;
+  }
+  .silver > header > div:last-child {
+    align-self: start;
+  }
+  .silver-post {
+    grid-area: 1/2/3/3;
+  }
+  #silver-view {
+    grid-template-columns: 1.45fr 1fr;
+  }
+  .silver > footer {
+    grid-template-columns: 0.8fr 1fr;
+  }
+}

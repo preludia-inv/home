@@ -203,6 +203,41 @@
   outline-color: #126965;
   outline-offset: 1px;
 }
+.calliope-cherries {
+  width: 4rem;
+  display: block;
+  margin: 0 auto 0.5rem;
+}
+.calliope-coda {
+  padding-top: 0.75rem;
+}
+.calliope-coda p {
+  font-weight: 750;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+.calliope-coda button {
+  background: none;
+  border-bottom: 1px solid currentColor;
+  font-weight: 700;
+  font-size: 0.85rem;
+  min-height: 44px;
+  margin: 0.5rem 0.25rem 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .calliope-cherries {
+    animation: calliope-duo 1.8s ease-in-out infinite alternate;
+    transform-origin: 50% 8%;
+  }
+}
+@keyframes calliope-duo {
+  from {
+    transform: rotate(7deg);
+  }
+  to {
+    transform: rotate(-7deg);
+  }
+}
 .calliope-tools button:focus-visible {
   outline-color: var(--butter);
 }

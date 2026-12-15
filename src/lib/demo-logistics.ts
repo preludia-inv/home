@@ -25,6 +25,149 @@ type LogisticsFixture = {
 // Offsets are minutes relative to the first main itinerary item in demos.ts.
 // The addresses identify real venues; all times, plans and celebrations are fictional.
 const fixtures = {
+  pentagrama: {
+    area: "Carrera 7 #22-47 · Las Nieves",
+    access: "Mi hermano te espera en el vestíbulo con una partitura roja.",
+    gifts: "Escribe una canción para mi próxima audición.",
+    minutes: [0, 45, 105],
+  },
+  foco: {
+    area: "Calle 24 #6-00 · Centro",
+    access:
+      "Nos encontramos junto a la taquilla. Busca al grupo de cámaras antiguas.",
+    gifts: "Trae tu foto favorita de los años de estudio.",
+    minutes: [0, 45, 105],
+  },
+  sentencia: {
+    area: "Avenida Carrera 60 #57-60",
+    access: "Sigue la rampa hasta la entrada y busca las cintas marfil.",
+    gifts: "Un consejo para mi primer caso será el regalo perfecto.",
+    minutes: [0, 45, 105],
+  },
+  semilla: {
+    area: "Avenida Calle 63 #68-95",
+    access: "Te espero en la entrada principal junto al mapa de los jardines.",
+    gifts: "Me haría ilusión una nota con el nombre de tu árbol favorito.",
+    minutes: [0, 45, 105],
+  },
+  receta: {
+    area: "Avenida Calle 63 #68-95",
+    access: "La familia te acompaña desde la entrada hasta el comedor.",
+    gifts: "Comparte una receta de tu casa para mi primer recetario.",
+    minutes: [0, 45, 105],
+  },
+  codigo: {
+    area: "Carrera 68D #24A-51 · Ciudad Salitre",
+    access: "Nos vemos antes del ingreso, en la plaza del museo.",
+    gifts: "Déjame una idea para ese primer proyecto que tanto sueño.",
+    minutes: [0, 45, 105],
+  },
+  tinta: {
+    area: "Calle 11 #5-60 · La Candelaria",
+    access: "Busca los pinceles de colores en el patio central.",
+    gifts: "Dibuja algo en mi libreta, aunque sea un garabato.",
+    minutes: [0, 45, 105],
+  },
+  cosmos: {
+    area: "Calle 26B #5-93",
+    access:
+      "Mi familia te recibe en la entrada junto al parque de la Independencia.",
+    gifts: "Regálame un deseo para mi próxima vuelta al sol.",
+    minutes: [0, 45, 105],
+  },
+  faro: {
+    area: "Playa de la Artillería · Centro Histórico",
+    access: "Busca el farol al final de la rampa de la muralla.",
+    gifts: "Nos gustaría una postal de una costa que ames.",
+    minutes: [0, 45, 105],
+  },
+  hilo: {
+    area: "Calle 73 #51D-14 · Carabobo Norte",
+    access: "Encuentra el bastidor de flores junto a la entrada.",
+    gifts: "Un retazo de tela con historia para nuestra colcha.",
+    minutes: [0, 45, 105],
+  },
+  cafe: {
+    area: "Vía al Valle de Cocora · Salento",
+    access:
+      "Desde el pueblo ven en el transporte del grupo. Nos vemos en el mirador.",
+    gifts: "Trae un recuerdo escrito en una servilleta de café.",
+    minutes: [0, 45, 105],
+  },
+  tango: {
+    area: "Carrera 44 #19A-100 · Ciudad del Río",
+    access: "Busca las rosas rojas en el vestíbulo y subamos juntos.",
+    gifts: "Anota tu tango favorito para nuestra última tanda.",
+    minutes: [0, 45, 105],
+  },
+  tren: {
+    area: "Avenida Carrera 60 #57-60",
+    access: "Nos veremos al final de la rampa, junto a la maleta azul.",
+    gifts: "Regálanos la próxima parada de nuestro viaje en un papel.",
+    minutes: [0, 45, 105],
+  },
+  cerezo: {
+    area: "Avenida Calle 63 #68-95",
+    access: "Del acceso principal saldremos juntos a la sombra de los árboles.",
+    gifts: "Nos haría ilusión una flor prensada en un libro.",
+    minutes: [0, 45, 105],
+  },
+  vitrola: {
+    area: "Avenida Colombia #5-105 Oeste",
+    access: "Nos encontramos en la plazoleta con la radio de madera.",
+    gifts: "Elige una canción que te haga bailar sin pensarlo.",
+    minutes: [0, 45, 105],
+  },
+  cometa: {
+    area: "Avenida Carrera 60 #57-60",
+    access:
+      "Busca al grupo de cometas en la explanada exterior de la biblioteca.",
+    gifts: "Déjanos una cinta de color para la cola de nuestra cometa.",
+    minutes: [0, 45, 105],
+  },
+  fogata: {
+    area: "Vía al Valle de Cocora",
+    access:
+      "La camioneta del grupo nos deja en el mirador. Nos reunimos en la zona de camping.",
+    minutes: [0, 45, 105],
+  },
+  pasta: {
+    area: "Calle 11 #5-60 · La Candelaria",
+    access: "Los delantales de rayas estarán en la entrada del patio.",
+    minutes: [0, 45, 105],
+  },
+  pista: {
+    area: "Carrera 60 · Parque Metropolitano",
+    access: "Nos vemos junto al ingreso de la pista con los cordones rosa.",
+    minutes: [0, 45, 105],
+  },
+  club: {
+    area: "Avenida Carrera 60 #57-60",
+    access:
+      "Sube por la rampa con tu libro. Te guardamos una silla en el café.",
+    minutes: [0, 45, 105],
+  },
+  terraza: {
+    area: "Vía al Valle de Cocora",
+    access:
+      "Saldremos juntos desde el parque principal de Salento hacia la finca.",
+    minutes: [0, 45, 105],
+  },
+  karaoke: {
+    area: "Carrera 44 #19A-100 · Ciudad del Río",
+    access: "Busca al grupo del micrófono dorado en la plaza de acceso.",
+    minutes: [0, 45, 105],
+  },
+  huerta: {
+    area: "Calle 73 #51D-14 · Carabobo Norte",
+    access: "Nos reunimos a la sombra del árbol de la entrada.",
+    minutes: [0, 45, 105],
+  },
+  ruta: {
+    area: "Avenida Calle 63 #68-95",
+    access: "Punto de partida al lado del cicloparqueadero exterior.",
+    minutes: [0, 15, 90],
+  },
   plano: {
     minutes: [0, 45, 120],
     area: "Avenida Carrera 60 #57-60 · Parque Simón Bolívar",

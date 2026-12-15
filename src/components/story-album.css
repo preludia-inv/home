@@ -1,0 +1,340 @@
+.demo-album .story-prints {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+  container-name: prints;
+  overflow-wrap: anywhere;
+}
+.story-prints :is(figure, div) {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  gap: clamp(0.5rem, 1.4cqi, 1.35rem);
+}
+.story-prints figure {
+  padding: clamp(4px, 1cqi, 13px);
+  border: 1px solid color-mix(in srgb, currentColor 47%, transparent);
+}
+.story-prints .mini-prints,
+.story-prints .movements {
+  grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
+}
+.story-prints .mini-prints:has(> button:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.demo-album .story-prints .album-print img {
+  width: 100%;
+  max-width: min(100%, 600px);
+  object-fit: contain;
+  aspect-ratio: 1;
+}
+.demo-album .story-prints .album-print span {
+  padding: 0.75em 0.2em 0.25em;
+  overflow-wrap: anywhere;
+}
+.demo-album .story-prints .print-heading h3 {
+  font-size: clamp(1.5rem, 3.8cqi, 3rem);
+}
+.demo-album .story-prints .print-heading small {
+  letter-spacing: 0.1em;
+}
+.demo-album
+  :is(
+    .prints-wheel,
+    .prints-chef,
+    .prints-breeze,
+    .prints-bistro,
+    .prints-crop,
+    .prints-pot,
+    .prints-rail,
+    .prints-bike
+  ) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.demo-album :is(.prints-blossom, .prints-feast, .prints-atelier) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.demo-album
+  :is(.prints-salon, .prints-negatives, .prints-paper, .prints-patio) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+.demo-album .prints-salon .duo-prints,
+.demo-album .prints-sail .duo-prints,
+.demo-album .prints-patio .mini-prints {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.prints-salon .album-print:last-child img {
+  max-height: 300px;
+}
+.prints-score > * {
+  grid-column: 1/-1;
+}
+.prints-score .movements {
+  border-block: 4px double;
+  padding-block: 1rem;
+}
+.prints-score figure {
+  border: none;
+  gap: 0.5rem;
+}
+.prints-negatives .mini-prints {
+  border-block: 7px dashed #aaa;
+  padding: 0.8rem;
+  background: #121212;
+}
+.prints-negatives > button img {
+  border: 1rem solid #faf8ee;
+}
+.prints-ledger figure {
+  border: 4px double;
+}
+.prints-plant .duo-prints,
+.prints-plant > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.prints-plant header {
+  grid-column: 1/-1;
+  grid-row: 1;
+}
+.prints-plant figure {
+  border-radius: 50% 50% 0.4rem 0.4rem;
+  padding-top: 15%;
+}
+.prints-plant figure img {
+  border-radius: 4% !important;
+}
+.prints-bistro figure {
+  box-shadow: 6px 5px 0 #0003;
+  background: #fff9e9;
+  color: #373027;
+  rotate: -3deg;
+}
+.prints-bistro figure + figure {
+  rotate: 4deg;
+}
+.prints-console > div {
+  padding: 1rem;
+  background: #080918;
+  box-shadow: 0 0 0 1px #ad8dfa;
+  color: #c7aeff;
+  font-family: monospace;
+}
+.prints-atelier figure {
+  rotate: 3deg;
+  border: 0;
+  background: #f9ce2f;
+  color: #2b182e;
+  box-shadow: 5px 6px 0 #110f1a;
+}
+.prints-atelier figure ~ figure {
+  background: #ff9385;
+  rotate: -3deg;
+}
+.prints-night .mini-prints {
+  grid-template-columns: 1fr 1fr;
+}
+.prints-night .mini-prints button:last-child {
+  grid-column: 1/-1;
+  width: 65%;
+  margin: auto;
+}
+.prints-night > button {
+  outline: 1px dashed;
+  outline-offset: 5px;
+}
+.prints-sail {
+  border-block: 3px double;
+  padding-block: 2rem;
+}
+.prints-sail figure {
+  rotate: -4deg;
+}
+.prints-stitch > div {
+  border: 2px dashed;
+  padding: 1rem;
+}
+.prints-stitch .duo-prints:first-child {
+  rotate: -2deg;
+}
+.prints-stitch .duo-prints:last-child {
+  rotate: 2deg;
+}
+.prints-crop figure {
+  background: #fff9e9;
+  color: #314932;
+  box-shadow: 0 8px 15px #0002;
+}
+.prints-salon > figure {
+  outline: 1px solid;
+  outline-offset: 4px;
+}
+.prints-salon > div {
+  justify-items: center;
+}
+.prints-rail {
+  border-block: 2px dashed;
+  padding-block: 1rem;
+}
+.prints-rail > div:first-child {
+  padding: 1rem;
+  border: 1px solid;
+}
+.prints-blossom figure {
+  rotate: -4deg;
+  background: #ffe1dd;
+  color: #662539;
+}
+.prints-blossom figure:last-child {
+  rotate: 3deg;
+}
+.prints-patio .mini-prints > button:first-child {
+  grid-column: 1/-1;
+}
+.prints-patio .album-print {
+  box-shadow: 4px 4px #e98944;
+}
+.prints-breeze figure {
+  background: #ffdc80;
+  color: #1f3b31;
+  rotate: 3deg;
+}
+.prints-camp {
+  padding-block: 2rem;
+  border-block: 1px dashed;
+}
+.prints-camp > button {
+  rotate: -4deg;
+  box-shadow:
+    0 0 0 6px #fff9ec,
+    0 10px 28px #0005;
+}
+.demo-album .prints-chef {
+  grid-template-columns: 1.1fr 0.6fr 1fr;
+}
+.prints-chef figure {
+  border: 6px double;
+  padding: 1rem;
+}
+.prints-wheel .duo-prints {
+  gap: 0;
+}
+.prints-wheel > button {
+  box-shadow: 6px -6px 0 #ef6ebb;
+}
+.prints-paper > figure {
+  border: 0;
+  box-shadow:
+    2px 4px 0 #847043,
+    4px 8px 0 #dbc693;
+  background: #fff9e9;
+  color: #403024;
+}
+.prints-feast figure {
+  border: 6px solid #fcf1dc;
+  box-shadow: 2px 4px 7px #0002;
+  rotate: 4deg;
+}
+.prints-feast figure + figure {
+  rotate: -3deg;
+}
+.prints-stage {
+  background: linear-gradient(110deg, #cc36b829, transparent, #534fc42e);
+  padding: 2rem;
+}
+.prints-stage figure {
+  border-color: #ff79e8;
+  box-shadow: 0 0 32px #ff6de032;
+}
+.prints-pot figure {
+  border-radius: 6px 6px 25px 25px;
+  background: #bc6343;
+  color: white;
+}
+.prints-bike {
+  border-block: 5px double;
+  padding-block: 1rem;
+}
+.prints-bike > .mini-prints {
+  grid-template-columns: 1fr !important;
+}
+@container (max-width:740px) {
+  .demo-album .story-prints {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding-inline: 0.3rem;
+  }
+  .demo-album .story-prints > .print-heading {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .demo-album .story-prints > .movements {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .demo-album .story-prints > :last-child:nth-child(3):not(header),
+  .demo-album
+    .story-prints:has(> header):has(> :nth-child(4):last-child)
+    > .duo-prints,
+  .demo-album
+    .story-prints:has(> header):has(> :nth-child(4):last-child)
+    > .mini-prints {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .demo-album .story-prints > .mini-prints:has(> button:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .prints-night .mini-prints button:last-child {
+    grid-column: auto;
+    width: 100%;
+  }
+  .demo-album .story-prints:has(> div > .print-heading) > .print-heading,
+  .demo-album .story-prints > div:has(> .print-heading) {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .demo-album
+    .story-prints
+    > div:has(> .print-heading)
+    > :is(figure, .album-print) {
+    max-width: 74%;
+    margin: auto;
+  }
+  .demo-album
+    .story-prints:is(
+      .prints-paper,
+      .prints-negatives,
+      .prints-salon,
+      .prints-patio
+    )
+    > :first-child,
+  .demo-album
+    .story-prints:is(
+      .prints-paper,
+      .prints-negatives,
+      .prints-salon,
+      .prints-patio
+    )
+    > :last-child {
+    grid-column: 1/-1;
+  }
+  .demo-album .story-prints .duo-prints {
+    padding: 0;
+  }
+  .demo-album
+    .story-prints
+    > div.duo-prints:last-child:nth-child(3):not(:has(~ *)) {
+    grid-column: auto;
+    grid-template-columns: 1fr !important;
+  }
+  .demo-album .story-prints.prints-stitch > .duo-prints {
+    grid-column: auto;
+    grid-template-columns: 1fr !important;
+    padding: 5px;
+  }
+  .demo-album .story-prints.prints-ledger > div.duo-prints {
+    grid-column: auto;
+    grid-template-columns: 1fr !important;
+  }
+  .demo-album .story-prints .print-heading h3 {
+    font-size: clamp(1.35rem, 7cqi, 2.35rem);
+  }
+}

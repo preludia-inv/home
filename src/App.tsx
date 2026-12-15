@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { config } from "./config";
 import {
   essentialFeatures,
@@ -17,8 +17,13 @@ import { GiftShowcase } from "./components/GiftShowcase";
 import { Icon } from "./components/Icon";
 import { Modal } from "./components/Modal";
 import { RequestForm } from "./components/RequestForm";
-import { InvitationDemo } from "./components/InvitationDemo";
 import { demoPagePath } from "./lib/demo-pages";
+
+const InvitationDemo = import.meta.env.SSR
+  ? null
+  : lazy(async () => ({
+      default: (await import("./components/InvitationDemo")).InvitationDemo,
+    }));
 
 function WhatsAppLink({
   className = "",
@@ -565,14 +570,16 @@ function App() {
         </div>
       </footer>
 
-      {preview && (
+      {preview && InvitationDemo && (
         <Modal
           key={preview.id}
           title={`Invitación demo: ${preview.title}`}
           onClose={closeDemo}
           className="demo-modal"
         >
-          <InvitationDemo demo={preview} onStart={closeDemo} />
+          <Suspense fallback={<p role="status">Abriendo invitación…</p>}>
+            <InvitationDemo demo={preview} onStart={closeDemo} />
+          </Suspense>
         </Modal>
       )}
       {notice && (
@@ -627,18 +634,6 @@ function App() {
         </Modal>
       )}
     </>
-  );
-}
-
-export function StandaloneInvitation({ demoId }: { demoId: string }) {
-  const demo = demos.find(({ id }) => id === demoId);
-
-  if (!demo) return <App />;
-
-  return (
-    <main className="standalone-invitation" aria-label={demo.title}>
-      <InvitationDemo demo={demo} standalone />
-    </main>
   );
 }
 

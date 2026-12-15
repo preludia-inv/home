@@ -1,0 +1,134 @@
+.anni {
+  --ink: var(--scene-paper-ink);
+  --sheet: var(--scene-paper);
+  --text: var(--scene-ink);
+  --deep: var(--scene-base);
+  --shine: var(--scene-accent);
+  --space: clamp(2.4rem, 6.8vw, 6.5rem);
+  --gap: clamp(1.4rem, 4.6vw, 4.2rem);
+  --side: max(5%, (100% - 69rem) / 2);
+  --sans: "Manrope Variable", sans-serif;
+  background: var(--sheet);
+  color: var(--ink);
+  font: 475 clamp(0.94rem, 1.2vw, 1.03rem)/1.55 var(--sans);
+  overflow-wrap: break-word;
+}
+.anni :where(header, article, aside, div, section, footer, figure) {
+  min-width: 0;
+}
+.anni :where(figure, blockquote) {
+  margin: 0;
+}
+.anni :where(h2, h3) {
+  text-wrap: balance;
+}
+.anni :where(h2) {
+  font-size: clamp(2.8rem, 6.9vw, 6.3rem);
+}
+.anni :where(h3) {
+  font-size: clamp(1.95rem, 3.7vw, 3.4rem);
+  line-height: 1.04;
+}
+.anni :where(p) {
+  text-wrap: pretty;
+  line-height: 1.7;
+}
+.anni :where(button:enabled, a) {
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s,
+    background-color 0.3s;
+}
+.anni :where(button:enabled, a):active {
+  translate: 0 2px;
+}
+.anni :where(button, a, input):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.anni .anni-print {
+  display: block;
+  width: min(100%, 600px);
+  height: auto;
+  object-fit: contain;
+  margin: auto;
+}
+.anni .anni-note {
+  display: block;
+  font: 800 0.74rem/1.5 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-block: 0 0.9rem;
+}
+.anni .anni-venue > time {
+  display: block;
+  text-wrap: balance;
+}
+.anni .anni-venue p {
+  margin-top: 0.45rem;
+}
+.anni .anni-venue button {
+  font-size: 0.88rem;
+  font-weight: 700;
+  min-height: 46px;
+  padding: 0.65rem 1.3rem;
+}
+.anni .wed-directions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.3rem;
+  margin: 0.35rem 0 0.65rem;
+}
+.anni .wed-directions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.4rem;
+}
+.anni .anni-program {
+  list-style: none;
+  padding: 0;
+  margin: 0.8rem 0 1.2rem;
+  text-align: left;
+}
+.anni-program li {
+  padding: 0.8rem 0;
+  display: grid;
+  grid-template-columns: minmax(5.4rem, auto) 1fr;
+  align-items: baseline;
+  gap: 0.7rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 33%, transparent);
+}
+.anni-program time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88rem;
+}
+.anni .route-clock {
+  gap: clamp(0.65rem, 2vw, 2.2rem);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.anni .route-clock b {
+  display: block;
+  font-size: clamp(1.45rem, 3.35vw, 2.6rem);
+  line-height: 1.1;
+}
+.anni .guest-confirmation {
+  max-width: 38rem;
+  width: 100%;
+  margin-inline: auto;
+  text-align: left;
+}
+.anni .guest-confirmation h3 {
+  font-size: clamp(1.9rem, 3.1vw, 2.7rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .anni *,
+  .anni ::before,
+  .anni ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

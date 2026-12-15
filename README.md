@@ -2,7 +2,7 @@
 
 **Todo gran momento tiene un comienzo.** Invitaciones web y regalos digitales personalizados.
 
-Este repositorio es el **Home oficial de Preludia**. El portafolio reúne 26 invitaciones ficticias (10 bodas, 10 quince años, 2 grados, 2 aniversarios y 2 reuniones) y 3 regalos interactivos. WhatsApp es el contacto inicial. El formulario detallado es opcional para invitaciones.
+Este repositorio es el **Home oficial de Preludia**. El portafolio reúne 50 invitaciones ficticias (diez por categoría de bodas, quince años, grados, aniversarios y reuniones) y 10 regalos interactivos. WhatsApp es el contacto inicial. El formulario detallado es opcional para invitaciones.
 
 Los regalos tienen sección propia en `#regalos`, páginas en `regalos/{id}/` y consulta directa con la referencia elegida. El precio de lanzamiento de $39.000 COP cubre una historia corta, una interacción a medida, una dedicatoria y una ronda de ajustes. Ver [decisión de producto](docs/regalos-digitales.md) y [estrategia de alojamiento y dominio](docs/alojamiento.md).
 
@@ -29,13 +29,13 @@ src/styles.css          Identidad y responsive
 scripts/                Prerender y servidores aislados de pruebas
 tests/                  Unitarias y navegador
 public/                 Fotografía, favicon y tarjeta social
-.github/workflows/      Validación y GitHub Pages
+.github/workflows/      Validación, Cloudflare Pages y enlaces antiguos
 premium/                Portal de eventos desplegado aparte en Cloudflare
 ```
 
-El Home usa anclas. Cada demo también tiene una página estática, por ejemplo `/home/demos/orbita/`, con metadatos y portada propios para compartir. Los enlaces anteriores como `/home/#demo-jardin` siguen abriendo la vista de portafolio. Cada recorrido conserva su navegación y ofrece un acceso directo a fecha, mapa, calendario, programa con horas y vista previa de confirmación por WhatsApp. Cuando hay varias sedes, la demo muestra el horario y acceso de cada una. Las respuestas de prueba quedan en pantalla y los mapas abren lugares de referencia.
+El Home usa anclas. Cada demo también tiene una página estática, por ejemplo `/demos/orbita/`, con metadatos y portada propios para compartir. Los enlaces anteriores como `/home/#demo-jardin` siguen abriendo la vista de portafolio. Cada recorrido conserva su navegación y ofrece un acceso directo a fecha, mapa, calendario, programa con horas y vista previa de confirmación por WhatsApp. Cuando hay varias sedes, la demo muestra el horario y acceso de cada una. Las respuestas de prueba quedan en pantalla y los mapas abren lugares de referencia.
 
-La [dirección fotográfica de las demos](docs/fotografia-demos.md) identifica el origen de las imágenes ficticias. Las 26 pistas instrumentales son originales y se reproducen a petición. Los [escenarios de capacidad de Premium](docs/premium.md) documentan el alcance de la oferta y el tiempo que requiere cada pedido. Las páginas y el sitemap se generan desde los catálogos de `src/demos.ts` y `src/gifts.ts`. Los precios se centralizan en `src/pricing.ts`.
+La [dirección fotográfica de las demos](docs/fotografia-demos.md) identifica el origen de las imágenes ficticias. Las 50 pistas instrumentales son originales y se reproducen a petición. Los [escenarios de capacidad de Premium](docs/premium.md) documentan el alcance de la oferta y el tiempo que requiere cada pedido. Las páginas y el sitemap se generan desde los catálogos de `src/demos.ts` y `src/gifts.ts`. Los precios se centralizan en `src/pricing.ts`.
 
 ## Desarrollo y validación
 
@@ -56,6 +56,7 @@ npm test
 npx playwright install chromium
 npm run test:e2e
 npm run build
+npm run check:pages
 npm run preview
 ```
 
@@ -66,7 +67,7 @@ Las pruebas de navegador compilan dos sitios aislados: raíz sin número y `/hom
 | Variable pública          | Uso                                                                                                                                      |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `VITE_WHATSAPP_NUMBER`    | Número comercial internacional, solo dígitos: indicativo + número, sin `+`, espacios ni cero inicial. Obligatorio para recibir clientes. |
-| `VITE_BASE_PATH`          | `/` local o dominio propio; `/home/` en este repositorio de Pages.                                                                       |
+| `VITE_BASE_PATH`          | `/` en Cloudflare Pages. También se prueba `/home/` en local.                                                                       |
 | `VITE_SITE_URL`           | URL HTTPS completa publicada, con subruta y `/` final. Canonical, Open Graph, robots y sitemap.                                          |
 | `VITE_PREMIUM_PORTAL_URL` | URL HTTPS pública del portal. Comparte los pases de cada evento por un canal privado.                                                   |
 
@@ -87,33 +88,13 @@ El futuro `preludia-invitation-starter` reunirá utilidades en otro repositorio.
 
 El [manual de operación de Premium](docs/portal-premium.md) describe el backend, la activación, la atención el día del evento y la política de fotos. El operador crea un evento y entrega el acceso del anfitrión por un canal privado. Cada invitación personalizada puede enlazar al portal, y cada pase individual se distribuye directamente a su familia.
 
-## GitHub Pages
+## Publicación
 
-1. Subir el proyecto a `main` en `preludia-inv/home`.
-2. En **Settings → Pages → Source**, elegir **GitHub Actions**.
-3. En **Settings → Secrets and variables → Actions → Variables**, configurar `VITE_WHATSAPP_NUMBER` con el contacto comercial real.
-4. El workflow deduce `/home/` y `https://preludia-inv.github.io/home/`. Para otro destino, definir `VITE_BASE_PATH` y `VITE_SITE_URL` juntas.
-5. Push a `main` o ejecutar **Validate and deploy Preludia**. Pull requests solo validan, nunca publican.
+El código vive en [GitHub](https://github.com/preludia-inv/home). El Home y las demos se publican en [Cloudflare Pages](https://preludia.pages.dev/) con Direct Upload. Los enlaces compartidos antes de la migración siguen funcionando mediante HTML de redirección en GitHub Pages.
 
-El workflow ejecuta lint, TypeScript, tests unitarios, navegador, build y publicación de `dist/`. Para dominio propio, configurar el dominio en Pages, verificar DNS y usar base `/` + URL canónica real. Repositorios `usuario.github.io` también deben configurar explícitamente base `/` y URL raíz. Las demos profundas tienen su propio `index.html` y no necesitan un fallback de rutas. Fuentes, imágenes, scripts, favicon y metadatos respetan la subruta.
+- En `main`, Actions valida el código y guarda el artefacto `preludia-static`. Para publicar automáticamente se requiere la variable `CLOUDFLARE_ACCOUNT_ID` y el secreto `CLOUDFLARE_API_TOKEN` con permiso Cloudflare Pages Edit para la cuenta. Los pull requests solo validan.
+- Sin token, Actions informa que la publicación es manual. Con Wrangler autenticado, configurar las variables públicas anteriores, compilar con `npm run build` y publicar con `npm run deploy:cloudflare`. El comando comprueba rutas, portadas, número comercial y tamaño de los archivos antes de subirlos.
+- El flujo publica únicamente `.legacy/` en GitHub Pages tras verificar el sitemap en Cloudflare. Los enlaces conservan la ruta, los parámetros y las anclas. Si se añadieron páginas y se desplegó a mano después del flujo, volver a ejecutarlo.
+- [Cuotas, dominio y operación](docs/alojamiento.md). El portal Premium se despliega aparte y requiere su propia revisión antes de activar eventos reales.
 
-Referencia: [deploy estático de Vite](https://vite.dev/guide/static-deploy#github-pages).
-
-## Costos y condiciones de hosting
-
-El proyecto no requiere servicios de pago: dependencias libres, almacenamiento en Git, build estático y enlace de WhatsApp, sin API de WhatsApp, uploads, base de datos ni correo automático del Home. GitHub Free permite Pages en repositorios públicos; Actions tiene condiciones y cuotas según visibilidad/plan. Un dominio propio es opcional y normalmente tiene costo anual.
-
-**Revisar antes del lanzamiento comercial:** [las limitaciones de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) prohíben usarlo como hosting gratuito para operar un negocio online o sitios principalmente dirigidos a facilitar transacciones comerciales. Este Home promociona planes y capta solicitudes; la compatibilidad técnica con Pages no implica permiso de uso comercial. Evaluar esos términos antes de publicarlo para clientes. El mismo `dist/` puede publicarse en otro hosting estático compatible con uso comercial, sin cambiar la aplicación (ajustando base y URL).
-
-Límites publicados de Pages: sitio de hasta 1 GB, ancho de banda blando de 100 GB/mes y despliegues con límite de 10 minutos. El portal privado usa Workers y D1 con cuotas gratuitas y límites propios. Consulta el manual antes de activar eventos reales.
-
-## Antes de recibir clientes
-
-- Configurar WhatsApp real y verificar un envío manual desde teléfono.
-- Resolver destino de hosting y sus condiciones comerciales; publicar y verificar la URL final, canonical y preview al compartir.
-- Confirmar condiciones de entrega/publicación y disponibilidad de funciones Premium antes de aceptar pedidos.
-- Sustituir o ampliar conceptos con trabajos autorizados cuando existan.
-
-Roadmap: validar Home y briefs → crear invitaciones en repos independientes → construir utilidades comunes → integrar RSVP y Premium aislado por evento → evaluar automatización y pagos. Sin checkout, generador, editor visual ni CRM en esta versión.
-
-Foto conceptual de boda: [archivo fuente de Unsplash](https://images.unsplash.com/photo-1519741497674-611481863552). Las fuentes incluyen sus licencias OFL en sus paquetes npm.
+Foto conceptual de boda de [Unsplash](https://images.unsplash.com/photo-1519741497674-611481863552). Las fuentes incluyen sus licencias OFL en los paquetes npm.

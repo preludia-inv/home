@@ -34,17 +34,47 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || format('/{0}/', github.event.repository.name) }}
-          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+          VITE_BASE_PATH: /
+          VITE_SITE_URL: https://preludia.pages.dev/
           VITE_WHATSAPP_NUMBER: ${{ vars.VITE_WHATSAPP_NUMBER }}
           VITE_PREMIUM_PORTAL_URL: ${{ vars.VITE_PREMIUM_PORTAL_URL }}
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
+      - name: Check production output and generate compatibility pages
+        run: npm run check:pages
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
+          name: preludia-static
           path: dist
+          retention-days: 7
+      - name: Publish to Cloudflare Pages if configured
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [[ -z "$CLOUDFLARE_API_TOKEN" ]]; then
+            echo "::notice::Cloudflare requiere despliegue local mientras falte el secreto CLOUDFLARE_API_TOKEN."
+            echo "Publicación automática de Cloudflare pendiente del secreto CLOUDFLARE_API_TOKEN. Artefacto listo para publicar con Wrangler." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          npm run deploy:cloudflare -- --commit-hash "$GITHUB_SHA"
+      - name: Check published routes before redirecting old links
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          for attempt in {1..8}; do
+            if curl -fsS "https://preludia.pages.dev/sitemap.xml?version=$GITHUB_SHA" -o "$RUNNER_TEMP/live.xml" && cmp -s dist/sitemap.xml "$RUNNER_TEMP/live.xml"; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::El mapa de rutas de Cloudflare aún no coincide con el build."
+          exit 1
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: .legacy
 
-  deploy:
-    if: github.event_name != 'pull_request'
+  legacy-redirects:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -54,10 +84,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Deploy
+      - name: Publish only redirect pages for old links
         id: deployment
         uses: actions/deploy-pages@v4

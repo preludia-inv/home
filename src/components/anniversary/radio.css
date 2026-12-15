@@ -1,0 +1,253 @@
+.experience-vitrola {
+  --scene-base: #074041;
+  --scene-ink: #fff4ca;
+  --scene-accent: #ffb95c;
+  --scene-paper: #fff4cb;
+  --scene-paper-ink: #093c3b;
+}
+.patio > header,
+#patio-fm,
+#datos-vitrola,
+.patio-dedicate {
+  display: grid;
+  align-items: center;
+  gap: var(--gap);
+  padding: var(--space) var(--side);
+}
+.patio > header {
+  color: var(--text);
+  background:
+    repeating-radial-gradient(
+      ellipse at 5% 95%,
+      #1a6a631f 0 24px,
+      transparent 25px 55px
+    ),
+    #064341;
+}
+.patio h2 {
+  font: 800 clamp(3.9rem, 9.25vw, 8.8rem)/0.89 var(--sans);
+  max-width: 7.7ch;
+  letter-spacing: -0.074em;
+  color: #ffbc58;
+  text-shadow: 0.052em 0.058em #b03620;
+}
+.patio-cover p {
+  font: italic 2.15rem/1 var(--serif);
+  margin: 1.8rem 0 0.6rem;
+}
+.patio-cover a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 48px;
+  background: #ffbf57;
+  color: #153a2d;
+  padding: 0.55rem 1.3rem;
+  font-weight: 800;
+  border-radius: 2rem;
+  margin-top: 1.4rem;
+  text-decoration: none;
+}
+.patio > header figure {
+  width: 95%;
+  max-width: 28rem;
+  justify-self: center;
+  padding: 0.6rem;
+  background: #ffe3a9;
+  rotate: 3deg;
+  box-shadow: -0.7rem 0.7rem #ec6546;
+  animation: patio-swing 1.2s ease-out;
+}
+@keyframes patio-swing {
+  0% {
+    rotate: -5deg;
+  }
+  65% {
+    rotate: 6deg;
+  }
+}
+.patio > blockquote {
+  padding: 2.2rem var(--side);
+  background: #ffa95f;
+  color: #202a25;
+  font: italic clamp(1.9rem, 3.3vw, 3.1rem)/1.08 var(--serif);
+}
+#patio-fm {
+  background: #ffedc1;
+}
+.patio-box {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr;
+  background:
+    repeating-linear-gradient(4deg, #6a3827 0 1px, #8b473233 1px 3px), #7c3921;
+  padding: clamp(0.6rem, 2vw, 1.8rem);
+  gap: 0.7rem;
+  box-shadow:
+    inset 0 0 0 4px #c98348,
+    0 0.6rem #432214,
+    0 0.8rem 2rem #7d301d4f;
+  border: 4px solid #4b2c19;
+  border-radius: 1.4rem;
+  max-width: 33rem;
+  margin: 0 auto;
+  width: 100%;
+}
+.patio-speaker {
+  background:
+    radial-gradient(#40271b 1px, transparent 2px) 50%/6px 6px,
+    #b78c54;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  box-shadow: inset 0 0 0 3px #44251d;
+  min-height: 8rem;
+}
+.patio-speaker i {
+  height: 100%;
+  width: 6px;
+  background: linear-gradient(to right, #804731, #c78d63, #6e3923);
+  justify-self: center;
+  box-shadow: 1px 0 2px #381b12;
+}
+.patio-box[data-playing="true"] .patio-speaker {
+  animation: patio-beat 0.26s ease infinite alternate;
+}
+@keyframes patio-beat {
+  to {
+    scale: 1.035;
+    filter: brightness(1.27);
+  }
+}
+.patio-tuner {
+  display: grid;
+  align-content: center;
+  gap: 0.75rem;
+}
+.patio-band {
+  display: flex;
+  justify-content: space-evenly;
+  padding: 0.65rem 0 1.5rem;
+  background: #ffda8f;
+  color: #49251b;
+  position: relative;
+  font: 700 clamp(0.76rem, 2vw, 1.15rem) monospace;
+  border: 2px solid #5c2621;
+}
+.patio-band:after {
+  content: "";
+  position: absolute;
+  inset: auto 0.45rem 0.25rem;
+  height: 0.7rem;
+  background: repeating-linear-gradient(
+    90deg,
+    #673622 0 1px,
+    transparent 1px 5px
+  );
+}
+.patio-band i {
+  height: 60%;
+  width: 4px;
+  position: absolute;
+  bottom: 0;
+  background: #bb2711;
+  transition: left 0.65s cubic-bezier(0.2, 0.76, 0.48, 1.24);
+  z-index: 1;
+}
+.patio-dial {
+  display: flex;
+  align-items: center;
+  gap: 0.18rem;
+  justify-content: space-between;
+}
+.patio-dial button {
+  width: 44px;
+  flex-shrink: 0;
+  font-size: 1.7rem;
+  border-radius: 50%;
+  background: #fff1cb;
+  color: #37291b;
+  border: 0;
+  padding: 0;
+  box-shadow: 0 3px 0 #492719;
+}
+.patio-dial i {
+  display: block;
+  width: min(9vw, 4.2rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(#302d29 0% 49%, #ccac80 49% 52%, #302d29 52%);
+  border: 3px double #e2b779;
+  transition: rotate 0.55s ease;
+}
+#patio-fm article button,
+.patio .anni-venue button {
+  background: #ad351d;
+  color: #fff2cb;
+  font-weight: 800;
+  border: 0;
+  border-radius: 2rem;
+  padding: 0.75rem 1.35rem;
+}
+#patio-fm [role="status"] p {
+  animation: patio-song 0.4s ease-out;
+}
+@keyframes patio-song {
+  from {
+    translate: 0 5px;
+    opacity: 0.2;
+  }
+}
+#datos-vitrola {
+  background: #ffe2a2;
+}
+.patio-gig {
+  background: var(--deep);
+  color: var(--text);
+  padding: clamp(1.1rem, 3.2vw, 2.8rem);
+  border-radius: 2.8rem 0;
+  box-shadow: 0.35rem 0.45rem #eb7441;
+}
+.patio-gig h3 {
+  font: 800 2rem var(--sans);
+  letter-spacing: -0.06em;
+}
+.patio .route-clock {
+  color: var(--shine);
+}
+.patio-dedicate {
+  background: #f6b56a;
+}
+.patio-dedicate img {
+  max-width: 15rem;
+  rotate: -4deg;
+  outline: 6px solid var(--sheet);
+}
+.patio .anni-gift {
+  font: italic 1.9rem/1.14 var(--serif);
+  margin-top: 2rem;
+}
+.patio-dedicate aside label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 750;
+}
+.patio-dedicate aside input {
+  font-size: 1rem;
+  padding: 0.65rem;
+  border: 1px solid;
+  border-radius: 0.45rem;
+  background: #fffaf0;
+  width: 100%;
+  min-width: 0;
+}
+.patio .guest-confirmation {
+  border-radius: 1rem;
+}
+@media (min-width: 760px) {
+  .patio > header,
+  #patio-fm,
+  #datos-vitrola,
+  .patio-dedicate {
+    grid-template-columns: 1fr 1fr;
+  }
+}

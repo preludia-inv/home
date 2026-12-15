@@ -8,6 +8,7 @@ import { Directions, Time, WeddingDate } from "./wedding-parts";
 import { DemoConfirmation } from "./DemoGuestDetails";
 import { DemoGallery } from "./DemoGallery";
 import "./anniversaries.css";
+export { anniversaryRoutes } from "./anniversary/routes";
 
 function Photograph({
   demo,

@@ -1,0 +1,226 @@
+.experience-cometa {
+  --scene-base: #114738;
+  --scene-ink: #fff9d6;
+  --scene-accent: #ffcd69;
+  --scene-paper: #fff9de;
+  --scene-paper-ink: #123f39;
+}
+.wind > header,
+.wind-couple,
+.wind-map,
+.wind-knot {
+  display: grid;
+  align-items: center;
+  gap: var(--gap);
+  padding: var(--space) var(--side);
+}
+.wind > header {
+  background: linear-gradient(#fffde6, #c0e5e8);
+  text-align: center;
+  gap: 1rem;
+  padding-bottom: 2rem;
+}
+.wind > header h2 {
+  font: 800 clamp(3rem, 7.8vw, 7.8rem)/0.95 var(--sans);
+  margin: 0;
+  letter-spacing: -0.065em;
+}
+.wind > header p {
+  font: italic clamp(2.25rem, 4.5vw, 4rem)/1 var(--serif);
+  margin: 0;
+}
+.wind > header time {
+  display: block;
+  font: 700 0.97rem/1.5 var(--sans);
+  margin-top: 0.75rem;
+}
+.wind-park {
+  background: linear-gradient(#c0e5e8 0 40%, #fff9de 40%);
+  padding: 0 var(--side);
+}
+.wind-scene {
+  display: block;
+  width: 100%;
+  max-width: 59rem;
+  margin: auto;
+  border-radius: 2rem 2rem 0 0;
+}
+.wind-cloud {
+  animation: wind-drift 12s ease-in-out infinite alternate;
+}
+.wind-kite {
+  animation: wind-rock 4s ease-in-out infinite alternate;
+}
+@keyframes wind-drift {
+  to {
+    translate: -39px 2px;
+  }
+}
+@keyframes wind-rock {
+  from {
+    rotate: -9deg;
+  }
+  to {
+    rotate: 15deg;
+  }
+}
+.wind-reel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 0.35rem;
+  background: #174a3a;
+  color: var(--text);
+  padding: 1rem;
+  max-width: 59rem;
+  margin: auto;
+  border-radius: 0 0 2rem 2rem;
+}
+.wind-reel label {
+  grid-column: 1/-1;
+  grid-row: 1;
+  text-align: center;
+  font-weight: 750;
+  font-size: 0.9rem;
+}
+.wind-reel input[type="range"] {
+  width: 100%;
+  margin: 0 auto;
+  display: block;
+  accent-color: #ffc76a;
+}
+.wind-reel button {
+  background: var(--shine);
+  color: var(--ink);
+  border: 0;
+  border-radius: 1.5rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 0.65rem 0.36rem;
+}
+.wind-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  margin: 1.35rem auto 0;
+}
+.wind-choice b {
+  flex-basis: 100%;
+  text-align: center;
+  margin-bottom: 0.45rem;
+}
+.wind .wind-choice button {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 4px;
+  text-align: center;
+  border: 1px dashed currentColor;
+  padding: 0.52rem;
+  font-size: 0.84rem;
+}
+.anni.wind .wind-choice button[aria-pressed="true"] {
+  color: var(--ink);
+  background: #fff;
+  border-style: solid;
+  box-shadow: 0 0 0 1.5px currentColor;
+}
+.wind-choice i {
+  display: inline-block;
+  width: 0.85rem;
+  height: 1rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0% 100%);
+}
+.wind-couple blockquote p,
+.wind-knot .anni-gift {
+  font: italic clamp(1.8rem, 3vw, 2.45rem)/1.12 var(--serif);
+}
+.wind-couple blockquote p {
+  animation: wind-breeze 0.48s ease-out;
+}
+@keyframes wind-breeze {
+  from {
+    translate: -0.6rem;
+    opacity: 0.15;
+  }
+}
+.wind-couple img {
+  outline: 2px dashed var(--deep);
+  outline-offset: 5px;
+  max-width: 22rem;
+}
+.wind-couple a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+}
+.wind-map {
+  background: var(--deep);
+  color: var(--text);
+}
+.wind .anni-venue button {
+  background: var(--shine);
+  color: var(--deep);
+  border-radius: 2rem;
+}
+.wind-start {
+  background: #b2c76a;
+  padding: 1.75rem var(--side);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.wind-start > span {
+  font-weight: 800;
+}
+.wind-start .route-clock {
+  margin: 0;
+}
+.wind-knot aside {
+  text-align: center;
+}
+.wind-knot img {
+  max-width: 18rem;
+  rotate: 2deg;
+}
+.wind-knot .anni-gift {
+  margin-top: 1.6rem;
+}
+.wind .guest-confirmation {
+  border-radius: 1rem;
+  border: 2px dashed var(--ink);
+}
+@media (min-width: 690px) {
+  .wind-reel {
+    grid-template-columns: 1fr 1.85fr 1fr;
+    gap: 1.2rem;
+  }
+  .wind-reel label {
+    grid-area: auto;
+  }
+  .wind-choice b {
+    flex-basis: auto;
+    margin: 0 1rem 0 0;
+  }
+  .wind-map,
+  .wind-knot {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wind-couple {
+    grid-template-columns: 1fr 1.25fr 1fr;
+  }
+}
+.wind-scene > g:nth-last-child(2),
+.wind-scene > g:last-child > g {
+  transition:
+    transform 0.45s ease-out,
+    rotate 0.45s ease-out;
+}
+.wind-scene > path:nth-last-child(3) {
+  transition: d 0.45s ease-out;
+}

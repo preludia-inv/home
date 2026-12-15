@@ -1,0 +1,426 @@
+/* Sunday table checked cloth and silver service. */
+.citrus {
+  --red: #8f2f16;
+  --green: #194037;
+  background: #fff7d9;
+}
+.citrus-coverlet {
+  padding: var(--space) var(--inset);
+  background:
+    linear-gradient(#fff5d4a8, #fff5d4a8),
+    repeating-linear-gradient(transparent 0 26px, #ed83374f 26px 52px),
+    repeating-linear-gradient(90deg, transparent 0 26px, #e9782850 26px 52px);
+}
+.citrus-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  border-block: 4px double var(--red);
+  padding-block: 0.85rem;
+}
+.citrus-label span {
+  background: var(--red);
+  color: #fff5d4;
+  font: italic 1.5rem/2.6rem var(--serif);
+  padding: 0 0.45rem;
+  width: 3.6rem;
+  text-align: center;
+  border-radius: 50%;
+  rotate: -9deg;
+}
+.citrus-label strong {
+  font: italic clamp(1.75rem, 4vw, 2.9rem)/1 var(--serif);
+}
+.citrus h2 {
+  text-align: center;
+  font: italic clamp(3.65rem, 10.1vw, 9rem)/0.94 var(--serif);
+  color: var(--red);
+  margin: clamp(1.2rem, 3vw, 2.7rem) auto;
+}
+.citrus-card {
+  background: #fff9e9;
+  color: var(--green);
+  display: grid;
+  padding: clamp(0.75rem, 2.5vw, 1.3rem);
+  border: 1px solid var(--red);
+  max-width: 54rem;
+  margin: auto;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: 0 0.42rem 0 var(--red);
+}
+.citrus-card aside {
+  text-align: center;
+  padding: clamp(0.5rem, 1.4vw, 1.3rem);
+}
+.citrus-card h3,
+.citrus-menu h3,
+.citrus-supper h3 {
+  font: italic clamp(2.22rem, 4.1vw, 3.4rem)/1 var(--serif);
+  margin-bottom: 1.2rem;
+}
+.citrus-card aside a {
+  color: var(--red);
+}
+.citrus-menu {
+  padding: var(--space) var(--inset);
+  text-align: center;
+  color: var(--green);
+  display: grid;
+  align-items: center;
+  gap: 1.2rem 6%;
+}
+.citrus-menu header {
+  grid-column: 1/-1;
+}
+.citrus-menu header span {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.citrus-menu h3 {
+  font-size: clamp(2.4rem, 5.7vw, 4.8rem);
+  margin-bottom: 0.5rem;
+}
+.citrus-menu nav {
+  justify-content: center;
+  gap: 0.45rem 1rem;
+}
+.citrus-menu nav button {
+  border: 0;
+  border-bottom: 1px solid;
+  border-radius: 0;
+  padding-inline: 0.3rem;
+  font-weight: 700;
+}
+.citrus .citrus-menu nav button[aria-pressed="true"] {
+  background: transparent;
+  color: var(--red);
+  box-shadow: inset 0 -0.36rem #ffd764;
+}
+.citrus-dish {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+  overflow: visible;
+  margin: auto;
+}
+.citrus-cover {
+  transform-origin: 35px 185px;
+  transition: transform 0.8s cubic-bezier(0.2, 1, 0.28, 1);
+}
+.citrus-cover[data-lifted="true"] {
+  transform: translate(-8px, -72px) rotate(-12deg) scale(0.84);
+}
+.citrus-vapor {
+  opacity: 0;
+  animation: citrus-vapor 1.32s ease-out 2;
+}
+@keyframes citrus-vapor {
+  10% {
+    opacity: 0.55;
+  }
+  to {
+    translate: 0 -40px;
+    opacity: 0;
+  }
+}
+.citrus-menu .citrus-table button,
+.citrus .degree-venue button {
+  border-radius: 2rem;
+  padding: 0.9rem 1.5rem;
+  font-weight: 750;
+  background: var(--red);
+  color: #fffbe0;
+  border: 0;
+}
+.citrus-menu aside {
+  max-width: 42ch;
+  margin: auto;
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+}
+.citrus-menu aside strong {
+  font: italic 1.95rem/1 var(--serif);
+  animation: degree-ink-in 0.7s ease;
+}
+.citrus-menu aside button {
+  background: var(--green);
+  border-radius: 0.25rem;
+  color: #fff8dc;
+  border: none;
+  padding-inline: 1.15rem;
+  font-weight: 730;
+}
+.citrus-menu aside p {
+  margin-bottom: 0.35rem;
+}
+.citrus-supper {
+  display: grid;
+  gap: 2.5rem var(--space);
+  align-items: center;
+  padding: var(--space) var(--inset);
+  background: #1c4536;
+  color: #fff6cd;
+}
+.citrus .citrus-supper .degree-venue button {
+  background: #ffd769;
+  color: #3d2608;
+  margin-bottom: 1.5rem;
+}
+.citrus-supper .guest-confirmation {
+  outline: 2px dotted #ecd79d;
+  outline-offset: 6px;
+  --corner: 1rem;
+}
+@media (min-width: 745px) {
+  .citrus-card {
+    grid-template-columns: 0.92fr 1fr;
+  }
+  .citrus-menu,
+  .citrus-supper {
+    grid-template-columns: 1fr 1fr;
+  }
+  .citrus-menu nav {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .citrus-table {
+    grid-row: 2/4;
+    grid-column: 1;
+  }
+  .citrus-menu aside {
+    min-height: 15rem;
+    align-content: center;
+  }
+}
+
+/* Three switches control three traces, then the LED matrix lights up. */
+.circuit {
+  background: #17152c;
+  color: #faf8ff;
+  --lime: #c6ff59;
+  --mono: "Courier New", monospace;
+}
+.circuit-banner,
+.circuit-panel,
+.circuit-event,
+.circuit-out {
+  padding: var(--space) var(--inset);
+}
+.circuit-banner {
+  background: radial-gradient(
+    ellipse at 75% 40%,
+    #64499b,
+    #282045 40%,
+    #17152c 80%
+  );
+  padding-top: 1.5rem;
+}
+.circuit-banner nav {
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: var(--space);
+  border-bottom: var(--rule);
+  font: 700 0.87rem/1.5 var(--mono);
+}
+.circuit-banner nav a {
+  color: var(--lime);
+}
+.circuit-banner section {
+  display: grid;
+  gap: 1.6rem;
+}
+.circuit-banner h2,
+.circuit-panel h3,
+.circuit-event h3 {
+  font: 760 clamp(2.97rem, 7.7vw, 6.4rem)/0.99 var(--sans);
+  letter-spacing: -0.069em;
+  margin-bottom: 1.35rem;
+}
+.circuit-banner h2::after {
+  content: "_";
+  color: var(--lime);
+  animation: circuit-caret 1.2s steps(2) 4;
+}
+@keyframes circuit-caret {
+  50% {
+    opacity: 0.1;
+  }
+}
+.circuit-banner strong {
+  display: block;
+  font-size: clamp(1.15rem, 2.7vw, 1.65rem);
+  color: var(--lime);
+}
+.circuit-banner time,
+.circuit-banner figcaption {
+  font: 600 0.9rem/1.5 var(--mono);
+}
+.circuit-banner figure {
+  position: relative;
+  max-width: 29rem;
+  margin: auto;
+  background: #1a162e;
+  box-shadow: 8px 8px 0 var(--lime);
+  border: 1px solid var(--lime);
+  padding: 0.8rem;
+}
+.circuit-banner figcaption {
+  padding: 0.75rem 0 0;
+  color: var(--lime);
+}
+.circuit-banner section > p {
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  line-height: 1.55;
+}
+.circuit-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 1rem 6%;
+  background:
+    radial-gradient(#d8c8f255 1px, transparent 1px) 0 0/21px 21px,
+    #0e0d1c;
+}
+.circuit-panel h3,
+.circuit-event h3 {
+  font-size: clamp(2.1rem, 4.8vw, 4rem);
+  margin-bottom: 0.1em;
+}
+.circuit-panel > p {
+  margin: 0;
+}
+.circuit-board {
+  background: #211e38;
+  border: 1px solid #716b9e;
+  border-radius: 0.6rem;
+  padding: clamp(0.4rem, 2vw, 1.4rem) 0.45rem;
+  box-shadow: 0 0.7rem 2.2rem #0e0d1c;
+}
+.circuit-board svg {
+  display: block;
+  width: 100%;
+  color: #d7d6fa;
+}
+.circuit-board svg text {
+  font: 700 1.78rem var(--mono);
+}
+.circuit-board svg g path {
+  transition: transform 0.35s;
+}
+.circuit-flux {
+  stroke-dasharray: 6 19;
+  animation: circuit-signal 0.63s linear 5;
+}
+@keyframes circuit-signal {
+  to {
+    stroke-dashoffset: -50;
+  }
+}
+.circuit-panel[data-live="true"] .circuit-board svg text {
+  fill: var(--lime);
+  filter: drop-shadow(0 0 4px #c6ff5988);
+  animation: circuit-live 0.5s steps(4);
+}
+@keyframes circuit-live {
+  from {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.circuit-board > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.circuit-board button {
+  margin: 0.3rem;
+  border: 0;
+  padding: 0.45rem 0.12rem;
+  font-size: clamp(0.78rem, 2vw, 0.95rem);
+  font-weight: 700;
+  border-radius: 0.45rem;
+  background: #464461;
+  box-shadow: 0 0.3rem #121125;
+}
+.degree-art.circuit .circuit-board button[aria-pressed="true"] {
+  color: #121328;
+  background: var(--lime);
+  box-shadow: 0 1px #574f8a;
+  translate: 0 3px;
+}
+.circuit-log {
+  align-self: center;
+  display: grid;
+  gap: 0.8rem;
+  min-height: 11.4rem;
+  align-content: start;
+  background: #0e0d1c;
+}
+.circuit-log span {
+  font: 700 1rem/1.4 var(--mono);
+  color: var(--lime);
+}
+.circuit-log strong {
+  font-size: 1.2rem;
+}
+.circuit-event {
+  display: grid;
+  gap: 1.45rem;
+  background: #d9d0ff;
+  color: #19152d;
+}
+.circuit-event header {
+  grid-column: 1/-1;
+}
+.circuit-event h3 {
+  margin-bottom: 1rem;
+}
+.circuit-event .degree-setlist {
+  margin: 0;
+}
+.circuit-event .degree-venue button {
+  background: #1a162e;
+  color: #d2fd85;
+}
+.circuit-out .guest-confirmation {
+  box-shadow: 0.55rem 0.55rem 0 var(--lime);
+  --corner: 0.25rem;
+}
+.circuit-out .guest-confirmation h3 {
+  font: 760 clamp(1.8rem, 4vw, 2.45rem)/1.1 var(--sans);
+}
+@media (min-width: 775px) {
+  .circuit-banner section,
+  .circuit-panel,
+  .circuit-event {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5%;
+  }
+  .circuit-banner figure {
+    grid-area: 1/2/3/3;
+  }
+  .circuit-banner header {
+    align-self: end;
+  }
+  .circuit-panel h3,
+  .circuit-panel > p {
+    grid-column: 1/-1;
+  }
+  .circuit-log {
+    padding: 1rem;
+  }
+}

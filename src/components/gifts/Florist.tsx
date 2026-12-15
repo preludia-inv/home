@@ -57,9 +57,36 @@ const memories = [
 ];
 
 const ribbons = [
-  { name: "Granate", ink: "#92253b", shadow: "#5c1428", light: "#df5c52" },
-  { name: "Azul", ink: "#204887", shadow: "#15235b", light: "#7095b2" },
-  { name: "Oliva", ink: "#55683c", shadow: "#30492b", light: "#9aa06c" },
+  {
+    name: "Granate",
+    ink: "#92253b",
+    shadow: "#5c1428",
+    light: "#df5c52",
+    note: [
+      "Todavía pongo tu mantel de cuadros",
+      "cuando quiero sentirme en casa.",
+    ],
+  },
+  {
+    name: "Azul",
+    ink: "#204887",
+    shadow: "#15235b",
+    light: "#7095b2",
+    note: [
+      "Si vuelve a llover, que nos encuentre",
+      "corriendo y riéndonos juntas.",
+    ],
+  },
+  {
+    name: "Oliva",
+    ink: "#55683c",
+    shadow: "#30492b",
+    light: "#9aa06c",
+    note: [
+      "Gracias por cuidar esta amistad",
+      "incluso los días en que no florezco.",
+    ],
+  },
 ];
 
 function Blossom({ index }: { index: number }) {
@@ -339,7 +366,7 @@ export function Bouquet({
   );
 }
 
-async function makeCard(svg: SVGSVGElement) {
+async function makeCard(svg: SVGSVGElement, ribbon: number) {
   const url = URL.createObjectURL(
     new Blob([new XMLSerializer().serializeToString(svg)], {
       type: "image/svg+xml;charset=utf-8",
@@ -360,13 +387,14 @@ async function makeCard(svg: SVGSVGElement) {
     ctx.strokeStyle = "#67743f";
     ctx.lineWidth = 2;
     ctx.strokeRect(40, 40, 1120, 1400);
-    ctx.fillStyle = "#384735";
+    ctx.fillStyle = ribbons[ribbon].shadow;
     ctx.textAlign = "center";
     ctx.font = "italic 81px Georgia,serif";
     ctx.fillText("Para Alma", 600, 1097);
     ctx.font = "44px Georgia, serif";
-    ctx.fillText("Gracias por cuidar esta amistad", 600, 1210);
-    ctx.fillText("incluso los días en que no florezco.", 600, 1270);
+    ribbons[ribbon].note.forEach((line, i) =>
+      ctx.fillText(line, 600, 1210 + i * 60, 1040),
+    );
     ctx.font = "bold 27px sans-serif";
     ctx.fillText("CON CARIÑO, CATA", 600, 1370);
     const link = document.createElement("a");
@@ -407,10 +435,10 @@ export function Florist() {
   }
   async function download() {
     const svg = bouquet.current?.querySelector("svg");
-    if (!svg) return;
+    if (!svg || ribbon === null) return;
     try {
       setError(false);
-      await makeCard(svg);
+      await makeCard(svg, ribbon);
     } catch {
       setError(true);
     }
@@ -463,8 +491,8 @@ export function Florist() {
               </article>
             ) : (
               <p>
-                Amiga, te debía unas flores. Cada una guarda una historia y tú
-                decides en qué orden abrirlas.
+                Almita, dejé estas flores en tu ventana favorita. Elige cuál
+                abrir primero. Cada una guarda un pedacito de nosotras.
               </p>
             )}
           </div>
@@ -472,8 +500,8 @@ export function Florist() {
             <div className="florist-ribbons">
               <h3>
                 {tied
-                  ? "Cambia el color de la cinta"
-                  : "Elige una cinta para atar el ramo"}
+                  ? "Cada cinta lleva una carta distinta"
+                  : "Elige una cinta para descubrir tu carta"}
               </h3>
               <div role="group" aria-label="Cinta del ramo">
                 {ribbons.map(({ name, ink }, i) => (
@@ -507,8 +535,8 @@ export function Florist() {
       {tied && (
         <footer tabIndex={-1} ref={card} className="florist-card">
           <h2>Para Alma</h2>
-          <p>
-            Gracias por cuidar esta amistad incluso los días en que no florezco.
+          <p aria-live="polite" style={{ color: ribbons[ribbon].shadow }}>
+            {ribbons[ribbon].note.join(" ")}
           </p>
           <small>Con cariño, Cata</small>
           <div>
