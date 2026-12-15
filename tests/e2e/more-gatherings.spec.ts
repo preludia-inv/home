@@ -58,6 +58,32 @@ test("la salsa elegida sustituye el plato anterior en la confirmación", async (
   await expect(reply(page)).not.toContainText("limón y mantequilla");
 });
 
+test("el patín recorre el ancho de la pista y regresa al punto de partida", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./demos/pista/");
+  await action(page, /Dar una vuelta/).click();
+  const travel = await page.locator(".lap-skate").evaluate(async (skate) => {
+    const [animation] = skate.getAnimations();
+    await animation.ready;
+    animation.pause();
+    const width = skate.parentElement!.getBoundingClientRect().width;
+    const duration = Number(animation.effect!.getTiming().duration);
+    const positions = Array.from({ length: 21 }, (_, i) => {
+      animation.currentTime = (duration * i) / 20;
+      return skate.getBoundingClientRect().x;
+    });
+    animation.finish();
+    return {
+      coverage: (Math.max(...positions) - Math.min(...positions)) / width,
+      gap: Math.abs(positions[0] - positions[20]),
+    };
+  });
+  expect(travel.coverage).toBeGreaterThan(0.7);
+  expect(travel.gap).toBeLessThan(2);
+});
+
 test("el patín suma vueltas en el marcador y la respuesta", async ({
   page,
 }) => {

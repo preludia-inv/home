@@ -383,44 +383,64 @@ function Rink(props: DemoProps) {
           <div className="roller-sign">
             <strong>{laps.toString().padStart(2, "0")}</strong> vueltas
           </div>
-          <svg
+          <span
+            className="lap-skate"
             aria-hidden="true"
-            viewBox="0 0 100 95"
             style={{ offsetDistance: laps * 100 + "%" }}
           >
-            <path
-              fill="#ffdd33"
-              stroke="#170d57"
-              strokeWidth="5"
-              d="M10 7H52L57 39 88 49Q98 60 90 69H12Z"
-            />
-            <path
-              stroke="#170d57"
-              strokeWidth="4"
-              d="M38 19H56M38 29H58M39 39H62M6 65H92"
-            />
-            <circle
-              fill="#ee388b"
-              stroke="#170d57"
-              strokeWidth="4"
-              cx="25"
-              cy="80"
-              r="10"
-            />
-            <circle
-              fill="#ee388b"
-              stroke="#170d57"
-              strokeWidth="4"
-              cx="72"
-              cy="80"
-              r="10"
-            />
-          </svg>
+            <svg viewBox="0 0 100 95">
+              <path
+                fill="#ffdd33"
+                stroke="#170d57"
+                strokeWidth="5"
+                d="M10 7H52L57 39 88 49Q98 60 90 69H12Z"
+              />
+              <path
+                stroke="#170d57"
+                strokeWidth="4"
+                d="M38 19H56M38 29H58M39 39H62M6 65H92"
+              />
+              <circle
+                fill="#ee388b"
+                stroke="#170d57"
+                strokeWidth="4"
+                cx="25"
+                cy="80"
+                r="10"
+              />
+              <circle
+                fill="#ee388b"
+                stroke="#170d57"
+                strokeWidth="4"
+                cx="72"
+                cy="80"
+                r="10"
+              />
+            </svg>
+          </span>
         </div>
         <div>
           <small>Calentamiento</small>
           <h3>Sigue el patín</h3>
-          <button className="meet-btn" onClick={() => skate(laps + 1)}>
+          <button
+            className="meet-btn"
+            onClick={(event) => {
+              const section = event.currentTarget.closest(".skate");
+              const track = section
+                ?.querySelector(".roller-track")
+                ?.getBoundingClientRect();
+              if (
+                track &&
+                (track.top < 95 || track.bottom > window.innerHeight - 35)
+              ) {
+                section?.scrollIntoView({
+                  block: "center",
+                  behavior: "instant",
+                });
+              }
+              skate(laps + 1);
+            }}
+          >
             {laps ? "Otra vuelta" : "Dar una vuelta"} ↻
           </button>
           <p aria-live="polite">

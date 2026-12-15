@@ -391,12 +391,17 @@
     0 0 0 5px #ffe985,
     inset 0 0 0 4px #fff;
 }
-.roller-track svg {
+.roller-track .lap-skate {
   position: absolute;
-  width: 24%;
-  offset-path: inset(0 round 400px);
+  width: 20%;
+  inset: 0 auto auto 0;
+  offset-path: inset(0 round 400px) padding-box;
   offset-rotate: 0deg;
   transition: offset-distance 2.1s cubic-bezier(0.4, 0.03, 0.45, 1);
+}
+.lap-skate svg {
+  display: block;
+  width: 100%;
 }
 .roller-track .roller-sign {
   color: #fff0a2;
