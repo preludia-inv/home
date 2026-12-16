@@ -84,7 +84,13 @@ Fotografías y música se coordinan después por WhatsApp. Evitamos subir archiv
 
 El piloto Premium añade pases familiares, cupos, mesas, panel, registro de ingreso y álbum moderado. Disponibilidad, plazo y alcance se acuerdan antes del pedido. El portafolio público conserva su simulación con datos ficticios. “Acceso anfitriones” enlaza el portal independiente cuando se configura su URL.
 
-El futuro `preludia-invitation-starter` reunirá utilidades en otro repositorio. Cada invitación tendrá libertad de estructura, layout, tipografía, animación y experiencia, sin renderer obligatorio.
+## Invitaciones y regalos de clientes
+
+Cada entrega tiene su propio repositorio privado en GitHub y su propio proyecto en Cloudflare Pages. La [base técnica privada](https://github.com/preludia-inv/preludia-invitation-starter) comparte las comprobaciones de publicación. El diseño, el recorrido y las interacciones se definen en cada proyecto.
+
+Desde una copia de esa base, consulta el cupo con `node scripts/entrega.mjs cupo` y ejecuta `node scripts/entrega.mjs crear invitacion` o `node scripts/entrega.mjs crear regalo`. Añade el repositorio nuevo a la selección de Cloudflare Workers and Pages en GitHub. Usa `conectar` con el identificador que devuelve el alta. Cada cambio en `main` se publica automáticamente y `verificar` comprueba la URL de producción contra el commit actual.
+
+Los sitios publicados son públicos, incluso con un repositorio privado y `noindex`. Revisa el consentimiento, los archivos, los metadatos y la vigencia antes de entregar. Mantén originales, datos de gestión y pases de Premium fuera de Git y del sitio. Los proyectos comparten los [límites de Pages Free](https://developers.cloudflare.com/pages/platform/limits/). El Home conserva su flujo de despliegue independiente.
 
 El [manual de operación de Premium](docs/portal-premium.md) describe el backend, la activación, la atención el día del evento y la política de fotos. El operador crea un evento y entrega el acceso del anfitrión por un canal privado. Cada invitación personalizada puede enlazar al portal, y cada pase individual se distribuye directamente a su familia.
 
