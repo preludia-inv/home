@@ -88,6 +88,8 @@ test("Cómo funciona distingue el pago, el acceso privado y la entrega", async (
     "Al confirmar tu pago",
   );
   await expect(page.locator("#como-funciona")).toContainText("el enlace final");
+  await expect(page.locator("#como-funciona")).toContainText("Cuando apruebes");
+  await expect(page.locator(".premium-card")).toContainText("40 cambios rápidos");
   await expect(page.locator("footer a[href='#studio']")).toBeVisible();
   await page.getByRole("link", { name: "Ya tengo mi acceso" }).click();
   await expect(page.locator("#studio img")).toHaveJSProperty("complete", true);

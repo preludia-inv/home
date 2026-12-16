@@ -201,7 +201,7 @@ test("complete portfolio demos, accessible dialog focus and grouped plan details
     .getByText("¿Qué es una ronda de ajustes?", { exact: true })
     .click();
   await expect(
-    page.getByText(/no son solo 2 o 3 cambios individuales/),
+    page.getByText(/Las ediciones rápidas del chat Premium tienen su propio límite de 40 cambios/),
   ).toBeVisible();
 });
 

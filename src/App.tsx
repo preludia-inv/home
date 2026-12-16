@@ -292,12 +292,12 @@ function App() {
               },
               {
                 title: "Entra a Preludia Studio",
-                text: "Te enviamos un enlace privado por WhatsApp. Al confirmar tu pago, activamos el acceso para que nos cuentes tu historia, elijas un estilo y subas tus fotos.",
+                text: "Al confirmar tu pago, activamos el enlace privado que recibes por WhatsApp. Cuéntanos tu historia, sube tus fotos y aclara los últimos detalles en el chat.",
                 icon: "sparkle",
               },
               {
                 title: "Revisa y comparte",
-                text: "Diseñamos tu página desde cero. La revisas con nosotros y, tras los ajustes, recibes el enlace final para compartir con tus invitados o con esa persona especial.",
+                text: "Explora el diseño en privado y reúne tus ajustes en Studio. Cuando apruebes la versión que te gusta, la publicamos y recibes el enlace final para compartir.",
                 icon: "link",
               },
             ].map((step, index) => (
@@ -408,7 +408,10 @@ function App() {
                     constelación para explorar o una galería por capítulos.
                     También cuidamos la portada que aparece al compartir el
                     enlace. Si activamos el portal para tu evento, cada familia
-                    confirma desde su pase privado.
+                    confirma desde su pase privado. En Studio puedes probar
+                    hasta 40 cambios rápidos en los detalles editables de tu
+                    diseño. Las interacciones nuevas pasan al equipo para
+                    revisar su alcance.
                   </p>
                   <a href={demoPagePath("orbita")}>
                     Ver Órbita de Valentina <Icon name="arrow" />

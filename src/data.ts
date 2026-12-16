@@ -22,6 +22,7 @@ export const premiumFeatures = [
   "Portada personalizada para compartir el enlace",
   "Itinerario con mapas por sede cuando hay varios lugares",
   "Código QR para compartir el enlace general",
+  "Edición en vivo en tu vista previa de Studio",
   "Hasta 3 rondas de ajustes",
 ];
 
@@ -70,7 +71,7 @@ export const faqs = [
   {
     question: "¿Qué es una ronda de ajustes?",
     answer:
-      "Es una entrega de comentarios agrupados. En una misma ronda puedes pedir varios cambios de textos, fotos, colores, música u organización. Esencial incluye hasta 2 rondas y Premium hasta 3; no son solo 2 o 3 cambios individuales.",
+      "Agrupa varios comentarios sobre textos, fotos, colores o música y envíalos juntos desde Studio. Incluimos una ronda para regalos, hasta 2 para Esencial y hasta 3 para Premium. Las ediciones rápidas del chat Premium tienen su propio límite de 40 cambios. Antes de hacer algo que amplíe el alcance, lo acordamos contigo.",
   },
   {
     question: "¿Cómo funciona la confirmación de asistencia?",
