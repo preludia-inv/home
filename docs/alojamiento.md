@@ -2,7 +2,7 @@
 
 ## Decisión
 
-El Home público usa [Cloudflare Pages](https://preludia.pages.dev/) con HTTPS y el subdominio gratuito asignado al proyecto. El repositorio y las comprobaciones continúan en GitHub. El portal de anfitriones usa Workers y D1 por separado. No hay que migrar ningún proyecto de Firebase ni activar facturación para el sitio estático.
+El [Home](https://preludia.pages.dev/), [Studio](https://preludia-studio.pages.dev/) y [Premium](https://preludia-premium.pages.dev/) usan tres proyectos de Cloudflare Pages con HTTPS. GitHub conserva el código. El Home sigue siendo estático. Los otros dos proyectos sirven sus interfaces y conectan únicamente `/api/*` al Worker correspondiente mediante [bindings de servicio](https://developers.cloudflare.com/pages/functions/bindings/#service-bindings). Se conservan las bases D1, los permisos y las credenciales. Los hostnames temporales de cada despliegue no pueden consultar los datos. No se usa Firebase para esta integración.
 
 Las [condiciones de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) limitan su uso comercial. En el origen anterior solo se publican avisos de traslado, nunca el catálogo. No hay un segundo backend de pedidos.
 

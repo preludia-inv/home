@@ -1,6 +1,6 @@
 # Portal privado de Preludia Premium
 
-El Home y el portafolio se compilan para Cloudflare Pages. El portal se despliega por separado en Cloudflare Workers, que sirve su interfaz y API del mismo origen. D1 guarda los eventos, cupos, respuestas, mesas, ingresos y fotos. La cuenta de Cloudflare y sus credenciales se administran fuera del repositorio.
+El [portal](https://preludia-premium.pages.dev/) se despliega en Cloudflare Pages por separado del Home. Pages sirve la interfaz y conecta `/api/*` al Worker mediante el binding `API` de producción. El navegador siempre usa el mismo origen. D1 guarda los eventos, cupos, respuestas, mesas, ingresos y fotos. La cuenta de Cloudflare y sus credenciales se administran fuera del repositorio.
 
 ## Operación del piloto
 
@@ -23,14 +23,14 @@ npm run premium:dev
 
 El comando de evento imprime un enlace de anfitrión local. El identificador solo admite letras minúsculas, números y guiones. Las pruebas `npm run premium:test` crean una base efímera, distinta de la utilizada al desarrollar o publicar.
 
-## Despliegue en Workers Free
+## Despliegue en Pages y Workers Free
 
 1. Usa `npx wrangler whoami` para comprobar la cuenta. Verifica que Workers esté en Free en la sección de facturación y que tengas permisos de Worker y D1. Crea la base una vez con `npx wrangler d1 create preludia-premium`.
-2. Ejecuta `npm run premium:deploy`. Localiza la base por nombre, aplica migraciones y publica su interfaz web. El comando genera `premium/wrangler.production.json` para futuros comandos administrativos.
-3. Verifica que `/api/health` responda `{"ok":true}`. En el navegador abre la raíz del portal y comprueba el acceso con un evento ficticio. El subdominio `workers.dev` sirve para el piloto.
-4. Para otro dominio, usa `VITE_PREMIUM_PORTAL_URL` con la URL HTTPS del portal y recompila el Home. Nunca pongas un pase en esa variable.
+2. El proyecto de Pages `preludia-premium` debe existir en la cuenta con rama de producción `main`. Ejecuta `npm run premium:deploy`. Comprueba el dominio, localiza la base por nombre, aplica las migraciones pendientes, publica el Worker y después Pages. El comando genera `premium/wrangler.production.json` para futuros comandos administrativos.
+3. Verifica que `/api/health` responda `{"ok":true}` en el dominio oficial y que la API esté bloqueada en las vistas previas. Comprueba el acceso con un evento ficticio. Los enlaces de anfitrión o familia emitidos por el Worker se pueden pegar en Premium si el navegador impide abrirlos directamente.
+4. En el Home configura `VITE_PREMIUM_PORTAL_URL=https://preludia-premium.pages.dev/` y recompila. Nunca pongas un pase en esa variable.
 
-En PowerShell, configura `$env:PRELUDIA_PREMIUM_URL` con la URL del portal antes de crear o rotar accesos remotos. En otras terminales, exporta esa misma variable. Estos comandos imprimen enlaces privados al crear o rotar.
+El operador usa Pages de forma predeterminada. Si cambias de dominio actualiza también los orígenes admitidos en el portal, la función de Pages, Studio y el Home antes de configurar `PRELUDIA_PREMIUM_URL`. Estos comandos imprimen enlaces privados al crear o rotar.
 
 ```sh
 npm run premium:event -- create --remote id-evento "Nombre del evento"
@@ -42,6 +42,6 @@ Las llaves se generan con 256 bits aleatorios, viajan por HTTPS en el encabezado
 
 ## Cuotas y disponibilidad
 
-Una base Free admite hasta 500 MB. Diez álbumes de hasta 160 fotos de 256 KiB ocupan como máximo 400 MiB de archivos antes de metadatos y capacidad de recuperación. Workers Free incluye 100.000 invocaciones y D1 Free 5 millones de filas leídas y 100.000 escritas por día. Las cuotas de la cuenta se comparten con los otros proyectos. Al agotarlas se pueden rechazar operaciones. El piloto usa D1 y los archivos estáticos de Workers. [Workers](https://developers.cloudflare.com/workers/platform/pricing/) · [D1](https://developers.cloudflare.com/d1/platform/limits/) · [Precios de D1](https://developers.cloudflare.com/d1/platform/pricing/)
+Una base Free admite hasta 500 MB. Diez álbumes de hasta 160 fotos de 256 KiB ocupan como máximo 400 MiB de archivos antes de metadatos y capacidad de recuperación. Workers Free incluye 100.000 invocaciones y D1 Free 5 millones de filas leídas y 100.000 escritas por día. Las cuotas de la cuenta se comparten con los otros proyectos. Al agotarlas se pueden rechazar operaciones. Los archivos estáticos de Pages se sirven gratis. Las peticiones de la API comparten la cuota de Workers Free según la [tarifa de Pages Functions](https://developers.cloudflare.com/pages/functions/pricing/). [Workers](https://developers.cloudflare.com/workers/platform/pricing/) · [D1](https://developers.cloudflare.com/d1/platform/limits/) · [Precios de D1](https://developers.cloudflare.com/d1/platform/pricing/)
 
 El [Home en Cloudflare Pages](https://preludia.pages.dev/) enlaza el portal mediante la variable pública `VITE_PREMIUM_PORTAL_URL`. Cada servicio se publica y revierte de forma independiente.

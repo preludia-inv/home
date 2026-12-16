@@ -3,9 +3,16 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { getPlatformProxy, unstable_splitSqlQuery } from "wrangler";
+import {
+  familyPassUrl,
+  parsePrivateLink,
+  premiumPortal,
+  premiumPortalUrl,
+} from "../links.mjs";
 import worker, { sha256Hex } from "../worker/index.mjs";
 
 const base = "https://portal.example/";
+const legacy = "https://preludia-premium.invitacionesweb.workers.dev/";
 const webp = Buffer.from(
   "UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=",
   "base64",
@@ -71,6 +78,112 @@ async function createFamily(host, body, key = randomUUID()) {
     201,
   ).json();
 }
+
+test("el operador y los dos portales emiten nuevos pases en Pages", () => {
+  assert.equal(premiumPortal, "https://preludia-premium.pages.dev/");
+  for (const address of [legacy, premiumPortal]) {
+    assert.equal(premiumPortalUrl(address), premiumPortal);
+    const location = new URL(address + "?campana=prueba#host=anterior");
+    assert.equal(
+      familyPassUrl(location, "demo"),
+      premiumPortal + "#family=demo",
+    );
+  }
+  assert.equal(premiumPortalUrl(base), base);
+  const local = "http://127.0.0.1:8787/";
+  assert.equal(familyPassUrl(new URL(local), "demo"), local + "#family=demo");
+  for (const value of [
+    undefined,
+    "",
+    local,
+    "correo",
+    "https://user:pass@portal.example",
+    premiumPortal + "#host=secreto",
+    legacy + "?host=secreto",
+  ])
+    assert.equal(premiumPortalUrl(value), null);
+});
+
+test("el formulario acepta enlaces privados completos de ambos portales", () => {
+  const key = token();
+  for (const portal of [legacy, premiumPortal]) {
+    const origin = new URL(portal).origin;
+    for (const role of ["host", "family"]) {
+      for (const address of [legacy, premiumPortal]) {
+        const link = address + "#" + role + "=" + key;
+        assert.deepEqual(parsePrivateLink(" " + link + " ", origin), {
+          role,
+          token: key,
+        });
+      }
+    }
+    for (const value of [
+      key,
+      "#host=" + key,
+      base + "#host=" + key,
+      portal + "#acceso=" + key,
+      portal + "#equipo=" + key,
+      portal + "#host=" + key.slice(1),
+      portal + "#family=" + key + "x",
+      portal + "#host=" + key + "&extra=1",
+      portal + "?extra=1#host=" + key,
+      portal + "x/../#host=" + key,
+      portal + "/#family=" + key,
+      portal.replace("https:", "http:") + "#family=" + key,
+      portal.replace("://", "://user@") + "#host=" + key,
+      origin + ".example.org/#host=" + key,
+      origin + ":8443/#family=" + key,
+    ])
+      assert.equal(parsePrivateLink(value, origin), null);
+  }
+});
+
+test("los enlaces de producción no se procesan en previews ni simuladores", () => {
+  const local = "http://127.0.0.1:8787";
+  const preview = "https://test.preludia-premium.pages.dev";
+  const key = token();
+  const fragment = "#family=" + key;
+  for (const origin of [local, preview, "https://otro.example"]) {
+    assert.equal(parsePrivateLink(premiumPortal + fragment, origin), null);
+    assert.equal(parsePrivateLink(legacy + fragment, origin), null);
+  }
+  assert.equal(parsePrivateLink(preview + "/" + fragment, preview), null);
+  assert.deepEqual(parsePrivateLink(local + "/" + fragment, local), {
+    role: "family",
+    token: key,
+  });
+});
+
+test("los pases siguen vigentes en ambos portales sin habilitar CORS", async () => {
+  const host = await event("Prueba de cambio de dominio");
+  const { token: guest } = await createFamily(host, {
+    name: "Familia de prueba",
+    seats: 1,
+    table: null,
+  });
+  for (const address of [legacy, premiumPortal]) {
+    const headers = {
+      origin: new URL(address).origin,
+      "sec-fetch-site": "same-origin",
+    };
+    const response = await request(address + "api/host", host, { headers });
+    expectStatus(response, 200);
+    assert.equal(response.headers.get("access-control-allow-origin"), null);
+    expectStatus(
+      await request(address + "api/guest/rsvp", guest, {
+        method: "PUT",
+        headers,
+        body: { count: 1 },
+      }),
+      200,
+    );
+    const otherOrigin = address === legacy ? premiumPortal : legacy;
+    expectStatus(
+      await request(otherOrigin + "api/host", host, { headers }),
+      403,
+    );
+  }
+});
 
 test("private passes, concurrent RSVP and check-in persist in D1", async () => {
   const host = await event("Boda privada");

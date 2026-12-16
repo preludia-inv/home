@@ -175,8 +175,8 @@ main {
 }
 
 .entry-card {
-  margin: clamp(2rem, 10vw, 8rem) auto 0;
-  padding: clamp(1.2rem, 6vw, 4rem);
+  margin: clamp(1rem, 6svh, 5rem) auto 0;
+  padding: clamp(1.2rem, 5vw, 3rem);
   max-width: 680px;
   border: 1px solid var(--sand);
   background: var(--white);
@@ -191,6 +191,7 @@ main {
 .entry-card h1 {
   font-size: clamp(2.65rem, 8vw, 5.25rem);
   letter-spacing: -0.05em;
+  text-wrap: balance;
 }
 .entry-card p {
   margin: 0.9rem auto 0;
@@ -199,6 +200,25 @@ main {
 }
 .entry-card button {
   margin-top: 1rem;
+}
+.pass-form {
+  max-width: 25rem;
+  margin: 1.6rem auto 0;
+  text-align: left;
+}
+.pass-form button,
+.pass-form .field input {
+  width: 100%;
+  min-height: 3.1rem;
+  border-radius: 0.55rem;
+  padding-inline: 0.9rem;
+}
+.pass-form input[aria-invalid] {
+  border-color: var(--rose);
+}
+.pass-form .message {
+  max-width: none;
+  margin-top: 0.4rem;
 }
 .fallback {
   margin: 1rem;

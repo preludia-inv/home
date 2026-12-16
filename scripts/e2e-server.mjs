@@ -9,7 +9,8 @@ const env = {
   VITE_SITE_URL:
     mode === "pages" ? "https://example.org/home/" : "https://example.org/",
   VITE_WHATSAPP_NUMBER: mode === "pages" ? "573001234567" : "disabled",
-  VITE_PREMIUM_PORTAL_URL: "",
+  VITE_PREMIUM_PORTAL_URL:
+    mode === "pages" ? "https://preludia-premium.pages.dev/" : "",
 };
 function run(args) {
   const result = spawnSync(process.execPath, args, { env, stdio: "inherit" });

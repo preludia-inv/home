@@ -1,6 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
+import { premiumPortal } from "./links.mjs";
 import {
   database,
   localConfig,
@@ -10,6 +12,23 @@ import {
 } from "./cli.mjs";
 
 const config = JSON.parse(readFileSync(join(root, localConfig), "utf8"));
+const pages = JSON.parse(
+  wrangler(["pages", "project", "list", "--json"], {
+    stdio: ["ignore", "pipe", "inherit"],
+  }),
+);
+if (
+  !pages.some(
+    (page) =>
+      page["Project Name"] === database &&
+      page["Project Domains"]
+        ?.split(",")
+        .map((host) => host.trim())
+        .includes(new URL(premiumPortal).hostname),
+  )
+) {
+  throw new Error("Verifica el dominio del proyecto de Premium en Pages.");
+}
 const databases = JSON.parse(
   wrangler(["d1", "list", "--json"], { stdio: ["ignore", "pipe", "inherit"] }),
 );
@@ -43,3 +62,31 @@ wrangler([
   productionConfig,
 ]);
 wrangler(["deploy", "--config", productionConfig]);
+wrangler([
+  "pages",
+  "deploy",
+  "--cwd",
+  "premium/pages",
+  "--branch",
+  "main",
+  "--project-name",
+  database,
+]);
+for (let attempt = 0; attempt < 8; attempt++) {
+  try {
+    const response = await fetch(new URL("api/health", premiumPortal), {
+      headers: { Origin: new URL(premiumPortal).origin },
+      cache: "no-store",
+      redirect: "error",
+      signal: AbortSignal.timeout(10000),
+    });
+    if (response.ok && (await response.json()).ok === true) {
+      console.log("Premium publicado y verificado en " + premiumPortal);
+      break;
+    }
+  } catch {
+    // A new Pages deployment may still be propagating.
+  }
+  if (attempt === 7) throw new Error("Revisa el binding de Premium en Pages.");
+  await sleep(5000);
+}

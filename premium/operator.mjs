@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { localConfig, productionConfig, wrangler } from "./cli.mjs";
+import { premiumPortal, premiumPortalUrl } from "./links.mjs";
 
 const [operation, mode, id, value] = process.argv.slice(2);
 const remote = mode === "--remote";
@@ -47,21 +48,15 @@ if (operation === "delete") {
   ) {
     throw new Error("Usa un título de 1 a 100 caracteres en una sola línea.");
   }
-  const portal = new URL(
-    remote ? process.env.PRELUDIA_PREMIUM_URL : "http://127.0.0.1:8787/",
-  );
-  if (
-    remote &&
-    (portal.protocol !== "https:" ||
-      portal.username ||
-      portal.password ||
-      portal.search ||
-      portal.hash)
-  ) {
+  const address = remote
+    ? premiumPortalUrl(process.env.PRELUDIA_PREMIUM_URL ?? premiumPortal)
+    : "http://127.0.0.1:8787/";
+  if (!address) {
     throw new Error(
       "PRELUDIA_PREMIUM_URL debe ser la dirección HTTPS del portal.",
     );
   }
+  const portal = new URL(address);
   const token = randomBytes(32).toString("base64url");
   const hash = quote(createHash("sha256").update(token).digest("hex"));
   const [result] = execute(

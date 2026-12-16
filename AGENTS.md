@@ -8,7 +8,8 @@ Lo mismo aplica a los regalos de clientes. El Home solo admite muestras ficticia
 - React + TypeScript + Vite; landing estática prerenderizada, sin servidor ni base de datos.
 - Mantener una experiencia comercial en español, premium y mobile-first. Portafolio conceptual identificado; no inventar testimonios.
 - `src/config.ts` centraliza WhatsApp, assets y los enlaces de Premium y Studio. Todo `VITE_*` es público. Nunca introducir secretos.
-- `#studio` admite enlaces y códigos de cliente solo hacia el origen fijo de Studio por fragmento. No registrar ni almacenar accesos. El enlace se activa al verificar el pago en el repositorio independiente de Studio. No deducir pagos de la URL.
+- `#studio` admite el código o enlace de cliente, incluido el dominio anterior exacto. El destino siempre es `https://preludia-studio.pages.dev/` por fragmento. No registrar ni almacenar accesos. El enlace se activa al verificar el pago en el repositorio independiente de Studio. No deducir pagos de la URL.
+- Premium se publica aparte en `https://preludia-premium.pages.dev/` con `npm run premium:deploy`. Solo `/api/*` usa el binding de servicio al Worker de producción. Mantener aisladas las vistas previas y no mover D1 ni las credenciales al Home.
 - Solicitudes: formulario → mensaje estructurado → WhatsApp. No almacenar pedidos ni fotografías, ni afirmar que un mensaje preparado fue enviado.
 - Esencial: $49.000 COP, 2 rondas de ajustes. Premium: $99.000 COP, 3 rondas. Una ronda agrupa varios cambios.
 - Regalos digitales en `#regalos` y `regalos/{id}/`, con su propio mensaje de WhatsApp. Lanzamiento a $39.000 COP por una historia breve con dedicatoria, una interacción y una ronda de ajustes. Centralizar precios en `src/pricing.ts`.

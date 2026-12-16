@@ -1,5 +1,11 @@
 import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource-variable/manrope/wght.css";
+import {
+  familyPassUrl,
+  parsePassFragment,
+  parsePrivateLink,
+  passOrigins,
+} from "../links.mjs";
 import "./style.css";
 
 type Role = "host" | "family";
@@ -26,6 +32,9 @@ type FamilyFields = { name: string; seats: number; table: string };
 
 const sessionKey = "preludia.premium.session";
 const sessionAge = 4 * 60 * 60 * 1000;
+const canPastePass = passOrigins(location.origin).length > 0;
+const isPreview =
+  !canPastePass && /\.(pages|workers)\.dev$/.test(location.hostname);
 const tokenPattern = /^[A-Za-z0-9_-]{43}$/;
 const maxFileBytes = 12 * 1024 * 1024;
 const maxUploadBytes = 256 * 1024;
@@ -129,16 +138,59 @@ function closeSession(message?: string) {
   renderEntry(message);
 }
 
-function renderEntry(
-  message = "Abre el enlace privado que recibiste para acceder a tu evento.",
-) {
+function passForm() {
+  const form = node("form", "pass-form");
+  form.autocomplete = "off";
+  // No name: a native form submission can never serialize a pass into the URL.
+  const input = node("input");
+  input.type = "password";
+  input.autocomplete = "off";
+  input.placeholder = "Pega aquí el enlace completo";
+  input.spellcheck = false;
+  input.required = true;
+  const error = feedback();
+  error.id = "pass-error";
+  error.dataset.error = "";
+  input.setAttribute("aria-describedby", error.id);
+  const submit = action("Abrir mi evento");
+  submit.type = "submit";
+  form.append(textField("Enlace privado", input), error, submit);
+  input.addEventListener("input", () => {
+    input.removeAttribute("aria-invalid");
+    error.textContent = "";
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const pass = parsePrivateLink(input.value, location.origin);
+    input.value = "";
+    if (!pass) {
+      error.textContent =
+        "Revisa que hayas copiado el enlace completo de anfitrión o familia.";
+      input.setAttribute("aria-invalid", "true");
+      input.focus();
+      return;
+    }
+    void openPortal({ ...pass, expires: Date.now() + sessionAge });
+  });
+  return form;
+}
+
+function renderEntry(message?: string) {
   const entry = node("section", "entry-card");
   entry.append(
     node("span", "entry-star", "✦"),
     node("h1", "", "Tu evento en Preludia"),
-    node("p", "", message),
+    node(
+      "p",
+      "",
+      message ??
+        (canPastePass
+          ? "Pega el enlace de anfitrión o el pase de tu familia. También puedes usar el que recibiste antes del cambio de dirección."
+          : "Abre el enlace privado que recibiste para acceder a tu evento."),
+    ),
   );
   entry.firstElementChild?.setAttribute("aria-hidden", "true");
+  if (canPastePass) entry.append(passForm());
   replaceContent(entry);
   document.title = "Preludia · Acceso privado";
 }
@@ -324,10 +376,6 @@ function localDate(value: string) {
   }).format(new Date(value));
 }
 
-function familyLink(token: string) {
-  return `${location.origin}${location.pathname}#family=${token}`;
-}
-
 function linkBox(familyId: string) {
   const url = issuedLinks.get(familyId);
   if (!url) return null;
@@ -399,7 +447,7 @@ function hostFamilies(state: HostData) {
       );
       if (hostState)
         hostState.families = [...hostState.families, result.family];
-      issuedLinks.set(result.family.id, familyLink(result.token));
+      issuedLinks.set(result.family.id, familyPassUrl(location, result.token));
       renderHost(result.family.id);
       setNotice("Familia creada. Su enlace privado está listo para copiar.");
     });
@@ -482,7 +530,7 @@ function editFamilyCard(family: Family) {
           undefined,
           (rotationKey ??= crypto.randomUUID()),
         );
-        issuedLinks.set(family.id, familyLink(result.token));
+        issuedLinks.set(family.id, familyPassUrl(location, result.token));
         renderHost(family.id);
         setNotice("El enlace anterior quedó reemplazado.");
       }),
@@ -1250,22 +1298,22 @@ async function openPortal(value: Session) {
 }
 
 function sessionFromLink() {
-  const fragment = location.hash.slice(1);
-  if (!/^(host|family)(?:=|$)/.test(fragment)) return false;
-  const match = /^(host|family)=([A-Za-z0-9_-]{43})$/.exec(fragment);
+  if (isPreview) {
+    if (location.hash) history.replaceState(null, "", location.pathname);
+    closeSession("El acceso privado está desactivado en esta vista previa.");
+    return true;
+  }
+  if (!/^#(host|family)(?:=|$)/.test(location.hash)) return false;
+  const pass = parsePassFragment(location.hash);
   history.replaceState(null, "", `${location.pathname}${location.search}`);
   closeSession();
-  if (!match) {
+  if (!pass) {
     renderEntry(
       "El enlace privado no tiene el formato correcto. Usa el enlace completo que recibiste.",
     );
     return true;
   }
-  void openPortal({
-    role: match[1] === "host" ? "host" : "family",
-    token: match[2],
-    expires: Date.now() + sessionAge,
-  });
+  void openPortal({ ...pass, expires: Date.now() + sessionAge });
   return true;
 }
 

@@ -454,15 +454,24 @@ test("every demo has a distinct local portrait and scene, and the album loads bo
   ).toBeGreaterThan(0);
 });
 
-test("future portal and privacy are honest and keyboard accessible", async ({
+test("Premium portal, fallback and privacy are keyboard accessible", async ({
   page,
-}) => {
+}, info) => {
   await page.goto("./");
-  await page.getByRole("button", { name: "Acceso anfitriones" }).click();
-  await expect(page.getByRole("dialog")).toContainText(
-    "usa el acceso privado que recibiste",
-  );
-  await page.keyboard.press("Escape");
+  if (info.project.name === "root") {
+    await page.getByRole("button", { name: "Acceso anfitriones" }).click();
+    await expect(page.getByRole("dialog")).toContainText(
+      "usa el acceso privado que recibiste",
+    );
+    await page.keyboard.press("Escape");
+  } else {
+    const portal = page.getByRole("link", { name: "Acceso anfitriones" });
+    await expect(portal).toHaveAttribute(
+      "href",
+      "https://preludia-premium.pages.dev/",
+    );
+    await expect(portal).toHaveAttribute("rel", "noopener noreferrer");
+  }
   await page.getByRole("button", { name: "Privacidad", exact: true }).click();
   await expect(page.getByRole("dialog")).toContainText(
     "no almacena tu solicitud",

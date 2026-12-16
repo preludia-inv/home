@@ -16,7 +16,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "check:pages": "node scripts/check-pages.mjs",
     "deploy:cloudflare": "npm run check:pages && wrangler pages deploy dist --project-name preludia --branch main",
-    "premium:build": "vite build premium/client --config premium/vite.config.ts",
+    "premium:build": "vite build premium/client --config premium/vite.config.ts && wrangler pages functions build --cwd premium/pages --outdir ../.wrangler/pages-build",
     "premium:dev": "wrangler dev --config premium/wrangler.json --ip 127.0.0.1 --port 8787",
     "premium:db:local": "wrangler d1 migrations apply DB --local --config premium/wrangler.json",
     "premium:event": "node premium/operator.mjs",

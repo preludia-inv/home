@@ -69,13 +69,15 @@ Las pruebas de navegador compilan dos sitios aislados: raíz sin número y `/hom
 | `VITE_WHATSAPP_NUMBER`    | Número comercial internacional, solo dígitos: indicativo + número, sin `+`, espacios ni cero inicial. Obligatorio para recibir clientes. |
 | `VITE_BASE_PATH`          | `/` en Cloudflare Pages. También se prueba `/home/` en local.                                                                       |
 | `VITE_SITE_URL`           | URL HTTPS completa publicada, con subruta y `/` final. Canonical, Open Graph, robots y sitemap.                                          |
-| `VITE_PREMIUM_PORTAL_URL` | URL HTTPS pública del portal. Comparte los pases de cada evento por un canal privado.                                                   |
+| `VITE_PREMIUM_PORTAL_URL` | `https://preludia-premium.pages.dev/` en producción. Dejar vacía para ocultar el acceso. |
 
 `src/config.ts` lee estas variables una vez; no duplicar el número en componentes. Se integran durante el build: cualquier cambio requiere recompilar/desplegar. **Son públicas y no pueden contener secretos.**
 
 El cliente completa evento, nombres, fecha, plan, contacto, brief y referencias opcionales. Se valida antes de abrir `wa.me` con el mensaje codificado hacia **+57 313 607 1110**. El usuario debe pulsar **Enviar dentro de WhatsApp**: la web no puede verificar la entrega. Un diálogo conserva el texto, permite copiarlo y ofrece un enlace alternativo si la ventana se bloqueó. El formulario permanece en memoria hasta recargar; no hay persistencia local ni base de datos.
 
 ## Acceso a Preludia Studio
+
+[Studio](https://preludia-studio.pages.dev/) y [Premium](https://preludia-premium.pages.dev/) tienen dominios propios de Pages. Si el navegador cierra una dirección anterior, pega el enlace original en el portal correspondiente. El Home acepta accesos de cliente, Studio separa los accesos de cliente y de equipo, y Premium admite pases completos de anfitrión o familia. El cambio de dominio conserva las claves vigentes.
 
 [Acceso de clientes](https://preludia.pages.dev/#studio) para invitaciones y regalos. El enlace privado del mensaje de WhatsApp abre el proyecto sin escribir un código. El formulario de respaldo acepta el código o el enlace completo de cliente, valida el formato en memoria y dirige al origen fijo de Studio en `src/config.ts`. El código viaja en el fragmento que Studio retira al abrir. El Home no guarda pedidos, fotos ni credenciales. Los pases familiares y de anfitrión pertenecen a Premium.
 

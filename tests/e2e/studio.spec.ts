@@ -1,6 +1,7 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Route } from "@playwright/test";
 const config = {
-  studioUrl: "https://preludia-studio.invitacionesweb.workers.dev/",
+  studioUrl: "https://preludia-studio.pages.dev/",
+  legacyStudioUrl: "https://preludia-studio.invitacionesweb.workers.dev/",
 };
 
 const token = "zX-4_".repeat(8) + "0Ab";
@@ -21,19 +22,24 @@ test("acceso visible y privado desde la cabecera, con enlace o código", async (
     )
       leaks.push("código enviado");
   });
-  await page.route(config.studioUrl + "**", (route) => {
+  const mockStudio = (route: Route) => {
     outbound.push(route.request().url());
     return route.fulfill({
       contentType: "text/html",
       body: "<main>Studio de prueba</main>",
     });
-  });
+  };
+  await page.route(config.studioUrl + "**", mockStudio);
+  await page.route(config.legacyStudioUrl + "**", mockStudio);
   await page.goto("./");
   const entry = page.locator("header .studio-link");
   await expect(entry).toBeVisible();
   await entry.click();
   await expect(page).toHaveURL(/#studio$/);
   const block = page.locator("#studio");
+  await expect(
+    block.getByRole("link", { name: "Ir a Studio" }),
+  ).toHaveAttribute("href", config.studioUrl);
   const field = block.getByLabel("Enlace o código de acceso");
   await expect(field).toHaveAttribute("type", "password");
   await expect(field).not.toHaveAttribute("name", /.+/);
@@ -55,11 +61,13 @@ test("acceso visible y privado desde la cabecera, con enlace o código", async (
     );
     expect(await help.getAttribute("href")).not.toContain(token);
   }
-  await field.fill(
-    info.project.name === "root" || page.viewportSize()?.width === 320
-      ? destination
-      : token,
-  );
+  const input =
+    info.project.name === "root"
+      ? config.legacyStudioUrl + "#acceso=" + token
+      : page.viewportSize()?.width === 320
+        ? destination
+        : token;
+  await field.fill(input);
   await expect(block.getByRole("alert")).toHaveCount(0);
   expect(
     await page.evaluate(() => JSON.stringify([localStorage, sessionStorage])),

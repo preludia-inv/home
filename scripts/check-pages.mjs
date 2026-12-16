@@ -48,10 +48,14 @@ assert(
   "Falta el acceso a Studio.",
 );
 assert(
-  home.includes(
-    'action="https://preludia-studio.invitacionesweb.workers.dev/"',
-  ),
+  home.includes('action="https://preludia-studio.pages.dev/"') &&
+    home.includes('href="https://preludia-studio.pages.dev/"'),
   "Revisa el destino de Studio.",
+);
+assert.doesNotMatch(
+  home,
+  /(?:href|action)="https:\/\/[^"]+\.workers\.dev[/"]/i,
+  "El Home aún dirige a un dominio de Workers.",
 );
 assert(
   !/#(?:acceso|host|equipo|family)=[\w-]{43}/.test(home),
