@@ -46,6 +46,6 @@ export function buildRequestMessage(request: InvitationRequest): string {
     `Información de la celebración: ${request.information.trim() || "Por definir"}`,
     `Referencias: ${request.references.trim() || "Aún no tengo referencias"}`,
     "",
-    "Podemos coordinar el envío de fotografías por aquí.",
+    "Cuando confirmemos el pedido, quiero añadir mis fotografías en Preludia Studio.",
   ].join("\n");
 }

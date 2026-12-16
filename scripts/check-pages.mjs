@@ -43,6 +43,21 @@ assert.equal(
 );
 await access("dist/404.html");
 const home = await readFile("dist/index.html", "utf8");
+assert(
+  home.includes('id="studio"') && home.includes('href="#studio"'),
+  "Falta el acceso a Studio.",
+);
+assert(
+  home.includes(
+    'action="https://preludia-studio.invitacionesweb.workers.dev/"',
+  ),
+  "Revisa el destino de Studio.",
+);
+assert(
+  !/#(?:acceso|host|equipo|family)=[\w-]{43}/.test(home),
+  "No publiques enlaces privados.",
+);
+await access("dist/images/preludia-studio.webp");
 assert.match(
   home,
   /https:\/\/wa\.me\/[1-9]\d{7,14}\?/,

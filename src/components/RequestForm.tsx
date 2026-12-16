@@ -172,8 +172,8 @@ export function RequestForm({
             </label>
           </div>
           <p className="form-note">
-            Las fotografías las coordinamos después por WhatsApp. Los campos con
-            * son obligatorios.
+            Podrás subir las fotos en Preludia Studio cuando confirmemos tu
+            pago. Los campos con * son obligatorios.
           </p>
           {error && (
             <p className="form-error" role="alert">

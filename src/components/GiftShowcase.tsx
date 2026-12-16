@@ -117,8 +117,9 @@ export function GiftShowcase() {
           </div>
           <p>
             Una historia breve con tu dedicatoria, una interacción a medida, una
-            ronda de ajustes y un enlace para compartir. Acordamos contigo la
-            fecha de entrega y el tiempo de publicación.
+            ronda de ajustes y un enlace para compartir. Cuando confirmemos el
+            pago, podrás escribir tu dedicatoria y subir fotos en Preludia
+            Studio.
           </p>
           <OrderGift />
         </div>

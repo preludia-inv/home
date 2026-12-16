@@ -75,7 +75,13 @@ Las pruebas de navegador compilan dos sitios aislados: raíz sin número y `/hom
 
 El cliente completa evento, nombres, fecha, plan, contacto, brief y referencias opcionales. Se valida antes de abrir `wa.me` con el mensaje codificado hacia **+57 313 607 1110**. El usuario debe pulsar **Enviar dentro de WhatsApp**: la web no puede verificar la entrega. Un diálogo conserva el texto, permite copiarlo y ofrece un enlace alternativo si la ventana se bloqueó. El formulario permanece en memoria hasta recargar; no hay persistencia local ni base de datos.
 
-Fotografías y música se coordinan después por WhatsApp. Evitamos subir archivos y pagar almacenamiento en esta etapa. Los nombres de los conceptos son ficticios; no hay testimonios ni eventos reales.
+## Acceso a Preludia Studio
+
+[Acceso de clientes](https://preludia.pages.dev/#studio) para invitaciones y regalos. El enlace privado del mensaje de WhatsApp abre el proyecto sin escribir un código. El formulario de respaldo acepta el código o el enlace completo de cliente, valida el formato en memoria y dirige al origen fijo de Studio en `src/config.ts`. El código viaja en el fragmento que Studio retira al abrir. El Home no guarda pedidos, fotos ni credenciales. Los pases familiares y de anfitrión pertenecen a Premium.
+
+En el [panel independiente de Studio](https://github.com/preludia-inv/studio) usa **Preparar acceso** y **Copiar mensaje para el cliente**. Comparte ese mensaje por WhatsApp en privado. Tras comprobar el abono, busca la reserva en **Pago pendiente** y pulsa **Confirmar pago** y **Activar acceso**. El cliente puede esperar en la página o volver con el mismo enlace. La reserva vence a las 72 horas. Para pagos ya verificados se mantiene **Nuevo pedido**. El cobro y la verificación son externos, sin pasarela integrada.
+
+El cliente reúne sus fotos y respuestas en Studio. Los ejemplos del Home son ficticios. Nunca compartas el enlace de edición como si fuera la invitación o el regalo definitivo.
 
 ## Planes y futuras invitaciones
 

@@ -17,6 +17,7 @@ import { GiftShowcase } from "./components/GiftShowcase";
 import { Icon } from "./components/Icon";
 import { Modal } from "./components/Modal";
 import { RequestForm } from "./components/RequestForm";
+import { StudioAccess } from "./components/StudioAccess";
 import { demoPagePath } from "./lib/demo-pages";
 
 const InvitationDemo = import.meta.env.SSR
@@ -102,9 +103,18 @@ function App() {
           <a href="#como-funciona">Cómo funciona</a>
           <a href="#planes">Planes</a>
         </nav>
-        <a className="header-cta" href="#solicitud">
-          Crear mi invitación <Icon name="arrow" />
-        </a>
+        <div className="header-actions">
+          <a
+            className="studio-link"
+            href="#studio"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Icon name="lock" /> Preludia Studio
+          </a>
+          <a className="header-cta" href="#solicitud">
+            Crear mi invitación <Icon name="arrow" />
+          </a>
+        </div>
         <button
           className="icon-button mobile-menu-button"
           aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
@@ -129,6 +139,7 @@ function App() {
             <a href="#regalos">Regalos digitales</a>
             <a href="#como-funciona">Cómo funciona</a>
             <a href="#planes">Planes</a>
+            <a href="#studio">Entrar a Preludia Studio</a>
             <a href="#solicitud">Crear mi invitación</a>
           </nav>
         )}
@@ -261,45 +272,46 @@ function App() {
         >
           <div className="section-heading">
             <div>
-              <span className="eyebrow">DE UNA IDEA A UN GRAN COMIENZO</span>
+              <span className="eyebrow">CÓMO FUNCIONA</span>
               <h2>
-                Así de sencillo.
+                De tu primera idea
                 <br />
-                <em>Así de especial.</em>
+                <em>al enlace final.</em>
               </h2>
             </div>
-            <a href="#solicitud" className="underlined-link">
-              Empecemos con tu idea <Icon name="arrow" />
+            <a href="#studio" className="underlined-link">
+              Ya tengo mi acceso <Icon name="arrow" />
             </a>
           </div>
           <div className="steps">
             {[
               {
-                title: "Cuéntanos tu idea",
-                text: "Cuéntanos qué vas a celebrar, a quién quieres sorprender y qué detalle no puede faltar.",
+                title: "Hablemos por WhatsApp",
+                text: "Elige una invitación o un regalo digital. Acordamos contigo el precio, la fecha de entrega y cómo pagar.",
+                icon: "whatsapp",
+              },
+              {
+                title: "Entra a Preludia Studio",
+                text: "Te enviamos un enlace privado por WhatsApp. Al confirmar tu pago, activamos el acceso para que nos cuentes tu historia, elijas un estilo y subas tus fotos.",
                 icon: "sparkle",
               },
               {
-                title: "Le damos forma",
-                text: "Damos vida a una experiencia pensada para ti. La revisamos contigo y afinamos los detalles.",
-                icon: "check",
-              },
-              {
-                title: "Comparte la emoción",
-                text: "Recibe el enlace listo para enviarlo a tus invitados o a quien va a abrir tu regalo.",
+                title: "Revisa y comparte",
+                text: "Diseñamos tu página desde cero. La revisas con nosotros y, tras los ajustes, recibes el enlace final para compartir con tus invitados o con esa persona especial.",
                 icon: "link",
               },
             ].map((step, index) => (
               <article className="step" key={step.title}>
                 <div className="step-top">
                   <span>0{index + 1}</span>
-                  <Icon name={step.icon as "sparkle" | "check" | "link"} />
+                  <Icon name={step.icon as "sparkle" | "whatsapp" | "link"} />
                 </div>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
               </article>
             ))}
           </div>
+          <StudioAccess />
         </section>
 
         <section id="planes" className="plans-section section-spacing">
@@ -411,9 +423,9 @@ function App() {
               <div>
                 <h3>Portal privado de Premium</h3>
                 <p>
-                  Consulta la disponibilidad del piloto para tu fecha. En el
-                  portafolio puedes ensayar el pase familiar y el panel con
-                  datos ficticios.
+                  Consulta la disponibilidad del piloto para tu fecha. Con tu
+                  enlace de anfitrión puedes ver las respuestas en Studio y
+                  abrir el panel completo. Prueba la demo con datos ficticios.
                 </p>
               </div>
               <ul>
@@ -544,6 +556,9 @@ function App() {
             <a href="#inspiracion">Invitaciones</a>
             <a href="#regalos">Regalos digitales</a>
             <a href="#planes">Nuestros planes</a>
+            <a href="#studio">
+              <Icon name="lock" /> Preludia Studio
+            </a>
             <WhatsAppLink
               onUnavailable={() => setNotice("whatsapp")}
               text="Contacto"
@@ -619,7 +634,7 @@ function App() {
             {notice === "premium"
               ? "Para abrir el panel, usa el acceso privado que recibiste al activar tu evento. Si te interesa Premium, cuéntanos sobre tu celebración y revisamos disponibilidad."
               : notice === "privacy"
-                ? "Este sitio no almacena tu solicitud ni utiliza cookies de seguimiento. El formulario prepara un mensaje en tu navegador: solo se comparte cuando decides enviarlo en WhatsApp. Las fotografías se coordinan después por ese canal. WhatsApp y el proveedor de alojamiento aplican sus propias políticas de privacidad."
+                ? "Esta página no almacena tu solicitud ni tu código de acceso. Tú decides si envías el mensaje preparado en WhatsApp. Preludia Studio guarda tus respuestas y las fotos que autorices para el diseño hasta la limpieza diaria posterior al vencimiento de tu proyecto. Los datos de asistencia de Premium tienen una vigencia independiente. Conserva tus enlaces privados y comparte solo el enlace final con tus invitados."
                 : "Estamos preparando nuestro canal de WhatsApp. Mientras tanto, puedes completar el formulario y copiar tu idea para conservarla. Ninguna solicitud se enviará hasta que el canal esté disponible."}
           </p>
           {notice !== "privacy" && (

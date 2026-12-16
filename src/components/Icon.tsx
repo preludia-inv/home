@@ -9,11 +9,13 @@ export function Icon({
     | "whatsapp"
     | "close"
     | "menu"
+    | "lock"
     | "plus"
     | "link";
   className?: string;
 }) {
   const paths = {
+    lock: <path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />,
     arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
     check: <path d="m5 12 4 4L19 6" />,
     sparkle: (

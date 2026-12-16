@@ -34,6 +34,16 @@ export const premiumPortalFeatures = [
 
 export const faqs = [
   {
+    question: "¿Cómo entro a Preludia Studio después de pagar?",
+    answer:
+      "Abre el enlace privado que te enviamos por WhatsApp. Si ya lo tienes abierto, tu proyecto aparecerá cuando el equipo verifique el pago. También puedes pegar el enlace o código en Preludia Studio desde esta página. Si lo pierdes o vence, escríbenos por WhatsApp.",
+  },
+  {
+    question: "¿Cuál es el enlace que puedo compartir?",
+    answer:
+      "Comparte solo la invitación o el regalo terminado. El enlace de Studio permite ver y editar tu proyecto. Si contrataste Premium, guarda también el acceso de anfitrión en privado y envía a cada familia únicamente su pase.",
+  },
+  {
     question: "¿Puedo encargar un regalo sin organizar una fiesta?",
     answer: `Sí. Por ${giftPrice} COP creamos una historia corta con tu dedicatoria, una interacción personalizada y una ronda de ajustes. Recibes un enlace para compartir. Si quieres un recorrido más extenso, acordamos su alcance y valor antes de empezar.`,
   },
@@ -55,7 +65,7 @@ export const faqs = [
   {
     question: "¿Qué necesito para empezar?",
     answer:
-      "El tipo de evento, los nombres, la fecha y una idea de lo que imaginas. No necesitas tenerlo todo resuelto: por WhatsApp coordinamos los detalles y el envío de fotografías y música.",
+      "Para empezar, dinos por WhatsApp qué quieres celebrar o a quién quieres sorprender y para cuándo. En Studio te guiaremos para elegir un estilo, contar tu historia y subir las fotos que tengas permiso de usar.",
   },
   {
     question: "¿Qué es una ronda de ajustes?",
@@ -70,7 +80,7 @@ export const faqs = [
   {
     question: "¿Cómo se activa el portal Premium?",
     answer:
-      "Consulta la disponibilidad para tu fecha antes de contratar. Si se activa el portal, el anfitrión reparte los pases privados, consulta las respuestas y decide qué fotos se comparten con los invitados. Puedes ensayar el pase y el panel con datos ficticios en el portafolio.",
+      "Consulta la disponibilidad para tu fecha antes de contratar. Con el portal activo, abre Invitados en Studio e introduce el enlace privado del anfitrión para ver las respuestas. Desde el panel completo puedes crear pases familiares, asignar mesas, registrar ingresos y moderar el álbum.",
   },
   {
     question: "¿Cuánto tarda y por cuánto tiempo estará disponible?",
